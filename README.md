@@ -4,7 +4,7 @@ A research portfolio covering healthcare AI, medical imaging, sensing, causal in
 
 ## Full training portfolio
 
-Browse [64 trained experiments for 32 professor pairs](training-logs/full-scale/README.md), including training source and held-out comparisons.
+Browse the [public-data study index](real-data-projects/README.md) for training code and held-out results.
 
 ## Projects
 
