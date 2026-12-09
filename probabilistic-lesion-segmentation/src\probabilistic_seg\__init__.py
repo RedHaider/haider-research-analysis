@@ -1,1 +1,0 @@
-"""Synthetic ambiguity-aware segmentation."""
