@@ -1,0 +1,93 @@
+{
+  "test": {
+    "f1": 0.7847457627118644,
+    "precision": 0.7652892561983471,
+    "recall": 0.8052173913043478,
+    "accuracy": 0.8844404003639672,
+    "auroc": 0.9398826649521821,
+    "average_precision": 0.8503733500806347,
+    "brier": 0.0938129569354351,
+    "confusion": [
+      [
+        1481,
+        142
+      ],
+      [
+        112,
+        463
+      ]
+    ]
+  },
+  "validation": {
+    "f1": 0.7798537774167343,
+    "precision": 0.732824427480916,
+    "recall": 0.8333333333333334,
+    "accuracy": 0.8758589097572148,
+    "auroc": 0.9363429527069073,
+    "average_precision": 0.8318889751370157,
+    "brier": 0.09952786401827723,
+    "confusion": [
+      [
+        1432,
+        175
+      ],
+      [
+        96,
+        480
+      ]
+    ]
+  },
+  "train": {
+    "f1": 0.8160640876989564,
+    "precision": 0.7821782178217822,
+    "recall": 0.8530189510797708,
+    "accuracy": 0.899816282007119,
+    "auroc": 0.9591767517362014,
+    "average_precision": 0.8924268780318801,
+    "brier": 0.08268539219157589,
+    "confusion": [
+      [
+        11802,
+        1078
+      ],
+      [
+        667,
+        3871
+      ]
+    ]
+  },
+  "threshold": 0.625,
+  "hyperparameters": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 1,
+    "learning_rate": 0.08,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 70,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "validation_leaf_grid": [
+    7,
+    15,
+    31
+  ],
+  "training_seconds": 39.63950549997389,
+  "cpu_seconds": 39.59375,
+  "batch_inference_seconds": 0.08404649998992682,
+  "post_fit_rss_mib": 413.59765625,
+  "process_peak_mib": 800.3515625
+}

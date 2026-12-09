@@ -1,0 +1,251 @@
+{
+  "study": {
+    "id": "F559",
+    "name": "Mark Zhao",
+    "selected": [
+      "cedar: Optimized and Unified Machine Learning Input Data Pipelines",
+      "https://www.vldb.org/pvldb/vol18/p488-zhao.pdf"
+    ],
+    "references": [
+      [
+        "cedar: Optimized and Unified Machine Learning Input Data Pipelines",
+        "https://www.vldb.org/pvldb/vol18/p488-zhao.pdf"
+      ],
+      [
+        "RecD: Deduplication for End-to-End Deep Learning Recommendation Model Training Infrastructure",
+        "https://proceedings.mlsys.org/paper_files/paper/2023/hash/f9b15fec25182f2d70af68a39546d60e-Abstract-mlsys2023.html"
+      ],
+      [
+        "Understanding data storage and ingestion for large-scale deep recommendation model training: industrial product",
+        "https://doi.org/10.1145/3470496.3533044"
+      ]
+    ],
+    "dataset": "shop",
+    "variant": "return",
+    "title": "Purchase prediction across visitor types",
+    "scope": "Remove PageValues and deduplicate sessions. Use non-returning visitors to train and validate, and reserve returning visitors. This tests representation under a population change, with input preparation timed separately. It does not measure training-pipeline throughput improvements."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset",
+    "rows": 12205,
+    "features": 56,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 12205,
+      "class_counts": [
+        10297,
+        1908
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 1383,
+        "class_counts": [
+          1042,
+          341
+        ]
+      },
+      "validation": {
+        "rows": 391,
+        "class_counts": [
+          294,
+          97
+        ]
+      },
+      "test": {
+        "rows": 10431,
+        "class_counts": [
+          8961,
+          1470
+        ]
+      }
+    },
+    "preprocessing_seconds": 0.2114529999671504,
+    "file_sha256": {
+      "online_shoppers_intention.csv": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=0.1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 57,
+    "threshold": 0.5499999999999999,
+    "test": {
+      "f1": 0.31347517730496455,
+      "precision": 0.24021739130434783,
+      "recall": 0.45102040816326533,
+      "accuracy": 0.721599079666379,
+      "auroc": 0.6838363065346662,
+      "average_precision": 0.2450541856126322,
+      "brier": 0.2050064729715068,
+      "confusion": [
+        [
+          6864,
+          2097
+        ],
+        [
+          807,
+          663
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.4835164835164835,
+      "precision": 0.41422594142259417,
+      "recall": 0.5806451612903226,
+      "accuracy": 0.6941431670281996,
+      "auroc": 0.7344493163947068,
+      "average_precision": 0.444127187474214,
+      "brier": 0.21099157029863522,
+      "confusion": [
+        [
+          762,
+          280
+        ],
+        [
+          143,
+          198
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.4890829694323144,
+      "precision": 0.42424242424242425,
+      "recall": 0.5773195876288659,
+      "accuracy": 0.7007672634271099,
+      "auroc": 0.6677536994179116,
+      "average_precision": 0.36211941814575177,
+      "brier": 0.22807181579705915,
+      "confusion": [
+        [
+          218,
+          76
+        ],
+        [
+          41,
+          56
+        ]
+      ]
+    },
+    "training_seconds": 0.07638340000994503,
+    "cpu_seconds": 0.078125,
+    "batch_inference_seconds": 0.010495560010895133,
+    "post_fit_rss_mib": 269.17578125,
+    "process_peak_mib": 276.6328125
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=56, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 216961,
+    "epochs_run": 6,
+    "best_epoch": 2,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.49999999999999994,
+    "test": {
+      "f1": 0.33053221288515405,
+      "precision": 0.21809088932376602,
+      "recall": 0.682312925170068,
+      "accuracy": 0.610487968555268,
+      "auroc": 0.688008201830001,
+      "average_precision": 0.23805822953128375,
+      "brier": 0.24039884569035017,
+      "confusion": [
+        [
+          5365,
+          3596
+        ],
+        [
+          467,
+          1003
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.5174825174825175,
+      "precision": 0.3686176836861768,
+      "recall": 0.8680351906158358,
+      "accuracy": 0.6008676789587852,
+      "auroc": 0.784071912237351,
+      "average_precision": 0.5201155936498261,
+      "brier": 0.2292287739549059,
+      "confusion": [
+        [
+          535,
+          507
+        ],
+        [
+          45,
+          296
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.4397590361445783,
+      "precision": 0.31063829787234043,
+      "recall": 0.7525773195876289,
+      "accuracy": 0.5242966751918159,
+      "auroc": 0.6516586015849638,
+      "average_precision": 0.39610703669785624,
+      "brier": 0.26241540962671955,
+      "confusion": [
+        [
+          132,
+          162
+        ],
+        [
+          24,
+          73
+        ]
+      ]
+    },
+    "training_seconds": 6.0605765000218526,
+    "cpu_seconds": 4.453125,
+    "batch_inference_seconds": 0.3145363399991766,
+    "post_fit_rss_mib": 338.03515625,
+    "process_peak_mib": 341.03125
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": 0.017057035580189506,
+      "relative_pct": 5.441271531236923
+    },
+    "precision": {
+      "absolute": -0.022126501980581803,
+      "relative_pct": -9.211032498703737
+    },
+    "recall": {
+      "absolute": 0.2312925170068027,
+      "relative_pct": 51.28205128205128
+    },
+    "accuracy": {
+      "absolute": -0.11111111111111105,
+      "relative_pct": -15.397900890128861
+    },
+    "auroc": {
+      "absolute": 0.004171895295334793,
+      "relative_pct": 0.6100722139887296
+    },
+    "average_precision": {
+      "absolute": -0.006995956081348453,
+      "relative_pct": -2.8548608806083666
+    },
+    "brier": {
+      "absolute": 0.03539237271884338,
+      "relative_pct": 17.26402693819451
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

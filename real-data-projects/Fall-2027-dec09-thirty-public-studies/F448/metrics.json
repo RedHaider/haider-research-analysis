@@ -1,0 +1,139 @@
+{
+  "study": {
+    "id": "F448",
+    "name": "Hongfeng Yu",
+    "selected": [
+      "Ringmo-SenseV2: Remote Sensing Foundation Model for Spatiotemporal Prediction Based on Multisource Heterogeneous Time-Series Data",
+      "https://doi.org/10.1109/TGRS.2025.3565203"
+    ],
+    "references": [
+      [
+        "Uncertainty Analysis and Visualization for Nitrogen Leaching with the Maize-N Model",
+        "https://doi.org/10.1109/BigData50022.2020.9378105"
+      ],
+      [
+        "Ringmo-SenseV2: Remote Sensing Foundation Model for Spatiotemporal Prediction Based on Multisource Heterogeneous Time-Series Data",
+        "https://doi.org/10.1109/TGRS.2025.3565203"
+      ],
+      [
+        "Text-Image Matching for Cross-Modal Remote Sensing Image Retrieval via Graph Neural Network",
+        "https://doi.org/10.1109/JSTARS.2022.3231851"
+      ]
+    ],
+    "dataset": "energy",
+    "variant": "T6:12",
+    "title": "Two-hour outdoor temperature forecasting",
+    "scope": "The remote-sensing paper motivates spatiotemporal forecasting. This experiment forecasts one outdoor sensor and has no satellite imagery."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction",
+    "rows": 19700,
+    "features": 24,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 19700,
+      "class_counts": null
+    },
+    "partitions": {
+      "train": {
+        "rows": 11981,
+        "class_counts": null
+      },
+      "validation": {
+        "rows": 3707,
+        "class_counts": null
+      },
+      "test": {
+        "rows": 3940,
+        "class_counts": null
+      }
+    },
+    "preprocessing_seconds": 0.2126716000493616,
+    "file_sha256": {
+      "appliances-energy.csv": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d"
+    }
+  },
+  "baseline": {
+    "architecture": "Ridge(alpha=0.1)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 25,
+    "threshold": null,
+    "test": {
+      "mae": 0.7957236383386909,
+      "rmse": 1.1794897027731004,
+      "r2": 0.959902747667826
+    },
+    "train": {
+      "mae": 0.45609375557304127,
+      "rmse": 0.630260847761147,
+      "r2": 0.9781724859406674
+    },
+    "validation": {
+      "mae": 0.7146019968157185,
+      "rmse": 0.9983560464963268,
+      "r2": 0.9548121599129498
+    },
+    "training_seconds": 0.01732430001720786,
+    "cpu_seconds": 0.015625,
+    "batch_inference_seconds": 0.0005266799591481686,
+    "post_fit_rss_mib": 270.515625,
+    "process_peak_mib": 291.609375
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 24))\n  (1): Conv1d(1, 64, kernel_size=(3,), stride=(1,), padding=(1,))\n  (2): GELU(approximate='none')\n  (3): Conv1d(64, 96, kernel_size=(5,), stride=(1,), padding=(2,))\n  (4): GELU(approximate='none')\n  (5): Flatten(start_dim=1, end_dim=-1)\n  (6): Linear(in_features=2304, out_features=128, bias=True)\n  (7): GELU(approximate='none')\n  (8): Linear(in_features=128, out_features=1, bias=True)\n)",
+    "parameters": 326241,
+    "epochs_run": 12,
+    "best_epoch": 12,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": null,
+    "test": {
+      "mae": 0.786001169730769,
+      "rmse": 1.1710411861158405,
+      "r2": 0.9604751122258043
+    },
+    "train": {
+      "mae": 0.46207353053593714,
+      "rmse": 0.6337768763848489,
+      "r2": 0.977928268848831
+    },
+    "validation": {
+      "mae": 0.718582820481494,
+      "rmse": 0.9764246843151917,
+      "r2": 0.9567756791746633
+    },
+    "training_seconds": 36.3194405999966,
+    "cpu_seconds": 34.015625,
+    "batch_inference_seconds": 0.21162836002185942,
+    "post_fit_rss_mib": 353.609375,
+    "process_peak_mib": 356.99609375
+  },
+  "test_delta": {
+    "mae": {
+      "absolute": -0.00972246860792192,
+      "relative_pct": -1.2218398624201308
+    },
+    "rmse": {
+      "absolute": -0.008448516657259875,
+      "relative_pct": -0.7162857494555952
+    },
+    "r2": {
+      "absolute": 0.0005723645579782666,
+      "relative_pct": 0.05962734864223278
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

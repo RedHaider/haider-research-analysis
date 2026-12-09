@@ -1,0 +1,251 @@
+{
+  "study": {
+    "id": "F479",
+    "name": "Abdullah Mueen",
+    "selected": [
+      "DAMP: accurate time series anomaly detection on trillions of datapoints and ultra-fast arriving data streams",
+      "https://doi.org/10.1007/s10618-022-00911-7"
+    ],
+    "references": [
+      [
+        "DAMP: accurate time series anomaly detection on trillions of datapoints and ultra-fast arriving data streams",
+        "https://doi.org/10.1007/s10618-022-00911-7"
+      ],
+      [
+        "Matrix Profile XXIV: Scaling Time Series Anomaly Detection to Trillions of Datapoints and Ultra-fast Arriving Data Streams",
+        "https://doi.org/10.1145/3534678.3539271"
+      ],
+      [
+        "Experimental Comparison and Survey of Twelve Time Series Anomaly Detection Algorithms (Extended Abstract)",
+        "https://doi.org/10.24963/ijcai.2022/801"
+      ]
+    ],
+    "dataset": "spike",
+    "variant": "Appliances:high",
+    "title": "Detection of elevated appliance demand from past readings",
+    "scope": "DAMP motivates time-series anomaly detection. Use the next observed demand crossing a train-derived upper decile as a labeled spike, with ordered train, validation and test windows. This evaluates supervised event forecasting rather than streaming discord discovery."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction",
+    "rows": 19711,
+    "features": 24,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 19711,
+      "class_counts": [
+        17868,
+        1843
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 11998,
+        "class_counts": [
+          10831,
+          1167
+        ]
+      },
+      "validation": {
+        "rows": 3720,
+        "class_counts": [
+          3359,
+          361
+        ]
+      },
+      "test": {
+        "rows": 3943,
+        "class_counts": [
+          3634,
+          309
+        ]
+      }
+    },
+    "preprocessing_seconds": 0.5782894999720156,
+    "file_sha256": {
+      "appliances-energy.csv": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=0.1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 25,
+    "threshold": 0.775,
+    "test": {
+      "f1": 0.6888888888888889,
+      "precision": 0.67601246105919,
+      "recall": 0.7022653721682848,
+      "accuracy": 0.9502916560994167,
+      "auroc": 0.9342375942420827,
+      "average_precision": 0.6981290529642197,
+      "brier": 0.07960113061341444,
+      "confusion": [
+        [
+          3530,
+          104
+        ],
+        [
+          92,
+          217
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.691046658259773,
+      "precision": 0.6782178217821783,
+      "recall": 0.7043701799485861,
+      "accuracy": 0.9387397899649942,
+      "auroc": 0.9378674956053418,
+      "average_precision": 0.7018139804104314,
+      "brier": 0.08175986709997302,
+      "confusion": [
+        [
+          10441,
+          390
+        ],
+        [
+          345,
+          822
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.7409395973154362,
+      "precision": 0.71875,
+      "recall": 0.7645429362880887,
+      "accuracy": 0.9481182795698925,
+      "auroc": 0.9495232966545413,
+      "average_precision": 0.7551035923611014,
+      "brier": 0.07928140853085575,
+      "confusion": [
+        [
+          3251,
+          108
+        ],
+        [
+          85,
+          276
+        ]
+      ]
+    },
+    "training_seconds": 0.11892669997178018,
+    "cpu_seconds": 0.109375,
+    "batch_inference_seconds": 0.0005348199978470802,
+    "post_fit_rss_mib": 271.16796875,
+    "process_peak_mib": 292.26953125
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 24))\n  (1): Conv1d(1, 64, kernel_size=(3,), stride=(1,), padding=(1,))\n  (2): GELU(approximate='none')\n  (3): Conv1d(64, 96, kernel_size=(5,), stride=(1,), padding=(2,))\n  (4): GELU(approximate='none')\n  (5): Flatten(start_dim=1, end_dim=-1)\n  (6): Linear(in_features=2304, out_features=128, bias=True)\n  (7): GELU(approximate='none')\n  (8): Linear(in_features=128, out_features=1, bias=True)\n)",
+    "parameters": 326241,
+    "epochs_run": 9,
+    "best_epoch": 5,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.85,
+    "test": {
+      "f1": 0.7158555729984302,
+      "precision": 0.6951219512195121,
+      "recall": 0.7378640776699029,
+      "accuracy": 0.9540958660918083,
+      "auroc": 0.9413726527420817,
+      "average_precision": 0.7439754279090919,
+      "brier": 0.0824087756086331,
+      "confusion": [
+        [
+          3534,
+          100
+        ],
+        [
+          81,
+          228
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.7378074197582326,
+      "precision": 0.7183441558441559,
+      "recall": 0.7583547557840618,
+      "accuracy": 0.947574595765961,
+      "auroc": 0.9624705008640579,
+      "average_precision": 0.8054771060082037,
+      "brier": 0.07887104167607188,
+      "confusion": [
+        [
+          10484,
+          347
+        ],
+        [
+          282,
+          885
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.7638326585695007,
+      "precision": 0.7447368421052631,
+      "recall": 0.7839335180055401,
+      "accuracy": 0.9529569892473119,
+      "auroc": 0.9578871498327147,
+      "average_precision": 0.8102001565218914,
+      "brier": 0.0812338382334391,
+      "confusion": [
+        [
+          3262,
+          97
+        ],
+        [
+          78,
+          283
+        ]
+      ]
+    },
+    "training_seconds": 49.66007340000942,
+    "cpu_seconds": 23.046875,
+    "batch_inference_seconds": 0.19690805999562144,
+    "post_fit_rss_mib": 353.5390625,
+    "process_peak_mib": 356.9453125
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": 0.026966684109541283,
+      "relative_pct": 3.9145186610624445
+    },
+    "precision": {
+      "absolute": 0.01910949016032215,
+      "relative_pct": 2.8267955490614796
+    },
+    "recall": {
+      "absolute": 0.035598705501618144,
+      "relative_pct": 5.069124423963137
+    },
+    "accuracy": {
+      "absolute": 0.003804209992391616,
+      "relative_pct": 0.4003202562049678
+    },
+    "auroc": {
+      "absolute": 0.007135058499998959,
+      "relative_pct": 0.7637306124238561
+    },
+    "average_precision": {
+      "absolute": 0.045846374944872204,
+      "relative_pct": 6.567034382856704
+    },
+    "brier": {
+      "absolute": 0.0028076449952186694,
+      "relative_pct": 3.527142106629228
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

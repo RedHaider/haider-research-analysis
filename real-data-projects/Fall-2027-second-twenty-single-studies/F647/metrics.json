@@ -1,0 +1,137 @@
+{
+  "study": {
+    "id": "F647",
+    "name": "Duc Tran",
+    "selected": [
+      "Single-cell RNA sequencing data imputation using similarity preserving network",
+      "https://doi.org/10.1109/KSE53942.2021.9648794"
+    ],
+    "references": [
+      [
+        "A comprehensive survey of regulatory network inference methods using single cell RNA sequencing data",
+        "https://doi.org/10.1093/bib/bbaa190"
+      ],
+      [
+        "Single-cell RNA sequencing data imputation using similarity preserving network",
+        "https://doi.org/10.1109/KSE53942.2021.9648794"
+      ],
+      [
+        "A robust and accurate single-cell data trajectory inference method using ensemble pseudotime",
+        "https://doi.org/10.1186/s12859-023-05179-2"
+      ]
+    ],
+    "dataset": "pixel",
+    "variant": 1,
+    "title": "Spatial recovery from sparse measurements",
+    "scope": "Reconstruct a withheld pixel after a seeded corruption mask. This is a public numeric imputation proxy. The study uses no biological sequences or gene-network inference."
+  },
+  "dataset": {
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+    "rows": 1797,
+    "features": 64,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 1797,
+      "class_counts": null
+    },
+    "partitions": {
+      "train": {
+        "rows": 1077,
+        "class_counts": null
+      },
+      "validation": {
+        "rows": 270,
+        "class_counts": null
+      },
+      "test": {
+        "rows": 450,
+        "class_counts": null
+      }
+    },
+    "preprocessing_seconds": 0.023598499945364892,
+    "file_sha256": {}
+  },
+  "baseline": {
+    "architecture": "Ridge(alpha=10)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 10,
+    "parameters": 65,
+    "threshold": null,
+    "test": {
+      "mae": 0.22557545920213062,
+      "rmse": 0.2757776122287604,
+      "r2": 0.4927513740363697
+    },
+    "train": {
+      "mae": 0.2127636955807136,
+      "rmse": 0.2623094994452154,
+      "r2": 0.5295057917428954
+    },
+    "validation": {
+      "mae": 0.20684196926929332,
+      "rmse": 0.2584837175237016,
+      "r2": 0.5544916956619653
+    },
+    "training_seconds": 0.008422499988228083,
+    "cpu_seconds": 0.015625,
+    "batch_inference_seconds": 0.00010066002141684294,
+    "post_fit_rss_mib": 260.63671875,
+    "process_peak_mib": 260.640625
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 8, 8))\n  (1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (2): GELU(approximate='none')\n  (3): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (4): GELU(approximate='none')\n  (5): AdaptiveAvgPool2d(output_size=3)\n  (6): Flatten(start_dim=1, end_dim=-1)\n  (7): Linear(in_features=576, out_features=192, bias=True)\n  (8): GELU(approximate='none')\n  (9): Dropout(p=0.15, inplace=False)\n  (10): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "parameters": 129793,
+    "epochs_run": 12,
+    "best_epoch": 12,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": null,
+    "test": {
+      "mae": 0.2317808875772688,
+      "rmse": 0.2842621705127247,
+      "r2": 0.46105927670275215
+    },
+    "train": {
+      "mae": 0.22211458634311884,
+      "rmse": 0.27197262468456573,
+      "r2": 0.4942025573263138
+    },
+    "validation": {
+      "mae": 0.20791552927758958,
+      "rmse": 0.2642520053995698,
+      "r2": 0.5343860266795412
+    },
+    "training_seconds": 7.98054180003237,
+    "cpu_seconds": 6.8125,
+    "batch_inference_seconds": 0.03741933999117464,
+    "post_fit_rss_mib": 349.671875,
+    "process_peak_mib": 349.83984375
+  },
+  "test_delta": {
+    "mae": {
+      "absolute": 0.006205428375138183,
+      "relative_pct": 2.7509323917978623
+    },
+    "rmse": {
+      "absolute": 0.008484558283964272,
+      "relative_pct": 3.0765942947269562
+    },
+    "r2": {
+      "absolute": -0.03169209733361755,
+      "relative_pct": -6.431660874735253
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

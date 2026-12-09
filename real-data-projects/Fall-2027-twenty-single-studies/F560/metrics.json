@@ -1,0 +1,249 @@
+{
+  "study": {
+    "id": "F560",
+    "name": "Alvaro Velasquez",
+    "selected": [
+      "Zero-Shot Detection of Out-of-Context Objects Using Foundation Models",
+      "https://doi.org/10.1109/WACV61041.2025.00890"
+    ],
+    "references": [
+      [
+        "Combining AI Control Systems and Human Decision Support via Robustness and Criticality",
+        "https://doi.org/10.48550/arXiv.2407.03210"
+      ],
+      [
+        "Data-Driven Robust Multi-Agent Reinforcement Learning",
+        "https://doi.org/10.1109/MLSP55214.2022.9943500"
+      ],
+      [
+        "Zero-Shot Detection of Out-of-Context Objects Using Foundation Models",
+        "https://doi.org/10.1109/WACV61041.2025.00890"
+      ]
+    ],
+    "dataset": "digits",
+    "variant": 4,
+    "title": "Digit recognition with an occluded corner",
+    "scope": "Apply identical fixed corner occlusion to both model families. Recognition of handwritten digit 4 is a simple visual robustness proxy and does not measure contextual object detection."
+  },
+  "dataset": {
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+    "rows": 1797,
+    "features": 64,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 1797,
+      "class_counts": [
+        1616,
+        181
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 1077,
+        "class_counts": [
+          968,
+          109
+        ]
+      },
+      "validation": {
+        "rows": 270,
+        "class_counts": [
+          243,
+          27
+        ]
+      },
+      "test": {
+        "rows": 450,
+        "class_counts": [
+          405,
+          45
+        ]
+      }
+    },
+    "preprocessing_seconds": 0.09477770002558827,
+    "file_sha256": {}
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=10, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 10,
+    "parameters": 65,
+    "threshold": 0.27499999999999997,
+    "test": {
+      "f1": 0.9782608695652174,
+      "precision": 0.9574468085106383,
+      "recall": 1.0,
+      "accuracy": 0.9955555555555555,
+      "auroc": 1.0,
+      "average_precision": 1.0,
+      "brier": 0.0025229378183993746,
+      "confusion": [
+        [
+          403,
+          2
+        ],
+        [
+          0,
+          45
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.9732142857142857,
+      "precision": 0.9478260869565217,
+      "recall": 1.0,
+      "accuracy": 0.9944289693593314,
+      "auroc": 1.0,
+      "average_precision": 0.9999999999999998,
+      "brier": 0.001633361554751585,
+      "confusion": [
+        [
+          962,
+          6
+        ],
+        [
+          0,
+          109
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "accuracy": 1.0,
+      "auroc": 1.0,
+      "average_precision": 0.9999999999999998,
+      "brier": 0.0018221343817998081,
+      "confusion": [
+        [
+          243,
+          0
+        ],
+        [
+          0,
+          27
+        ]
+      ]
+    },
+    "training_seconds": 0.06235659995581955,
+    "cpu_seconds": 0.0625,
+    "batch_inference_seconds": 0.0010718399891629816,
+    "post_fit_rss_mib": 259.82421875,
+    "process_peak_mib": 259.828125
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 8, 8))\n  (1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (2): GELU(approximate='none')\n  (3): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (4): GELU(approximate='none')\n  (5): AdaptiveAvgPool2d(output_size=3)\n  (6): Flatten(start_dim=1, end_dim=-1)\n  (7): Linear(in_features=576, out_features=192, bias=True)\n  (8): GELU(approximate='none')\n  (9): Dropout(p=0.15, inplace=False)\n  (10): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "parameters": 129793,
+    "epochs_run": 12,
+    "best_epoch": 12,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.675,
+    "test": {
+      "f1": 0.9662921348314607,
+      "precision": 0.9772727272727273,
+      "recall": 0.9555555555555556,
+      "accuracy": 0.9933333333333333,
+      "auroc": 0.9991220850480109,
+      "average_precision": 0.9925841606906081,
+      "brier": 0.007389266654933822,
+      "confusion": [
+        [
+          404,
+          1
+        ],
+        [
+          2,
+          43
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.958904109589041,
+      "precision": 0.9545454545454546,
+      "recall": 0.963302752293578,
+      "accuracy": 0.9916434540389972,
+      "auroc": 0.9989385093638637,
+      "average_precision": 0.9915447977569908,
+      "brier": 0.0074194276568354455,
+      "confusion": [
+        [
+          963,
+          5
+        ],
+        [
+          4,
+          105
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.9811320754716981,
+      "precision": 1.0,
+      "recall": 0.9629629629629629,
+      "accuracy": 0.9962962962962963,
+      "auroc": 0.9984758420972413,
+      "average_precision": 0.9899899899899898,
+      "brier": 0.005674275261787608,
+      "confusion": [
+        [
+          243,
+          0
+        ],
+        [
+          1,
+          26
+        ]
+      ]
+    },
+    "training_seconds": 9.075432899990119,
+    "cpu_seconds": 7.375,
+    "batch_inference_seconds": 0.03959063999354839,
+    "post_fit_rss_mib": 349.625,
+    "process_peak_mib": 349.7890625
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.011968734733756703,
+      "relative_pct": -1.2234706616729074
+    },
+    "precision": {
+      "absolute": 0.019825918762088945,
+      "relative_pct": 2.0707070707070674
+    },
+    "recall": {
+      "absolute": -0.0444444444444444,
+      "relative_pct": -4.444444444444439
+    },
+    "accuracy": {
+      "absolute": -0.0022222222222222365,
+      "relative_pct": -0.22321428571428717
+    },
+    "auroc": {
+      "absolute": -0.0008779149519890783,
+      "relative_pct": -0.08779149519890783
+    },
+    "average_precision": {
+      "absolute": -0.007415839309391936,
+      "relative_pct": -0.7415839309391936
+    },
+    "brier": {
+      "absolute": 0.004866328836534447,
+      "relative_pct": 192.88342348531555
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

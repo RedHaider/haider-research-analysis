@@ -1,0 +1,251 @@
+{
+  "study": {
+    "id": "F561",
+    "name": "Hui Guan",
+    "selected": [
+      "A Data Augmentation Method Based on Sub-tree Exchange for Low-Resource Neural Machine Translation",
+      "https://doi.org/10.1007/978-981-99-4752-2_53"
+    ],
+    "references": [
+      [
+        "A Data Augmentation Method Based on Sub-tree Exchange for Low-Resource Neural Machine Translation",
+        "https://doi.org/10.1007/978-981-99-4752-2_53"
+      ],
+      [
+        "Overcoming extrapolation challenges of deep learning by incorporating physics in protein sequence-function modeling",
+        "https://doi.org/10.1371/journal.pcbi.1013728"
+      ],
+      [
+        "Automatic Requirement Dependency Extraction Based on Integrated Active Learning Strategies",
+        "https://doi.org/10.1007/s11633-023-1420-1"
+      ]
+    ],
+    "dataset": "sms",
+    "variant": "suffix",
+    "title": "Text classification from partial messages",
+    "scope": "Retain only the final half of each message to study incomplete text inputs. There is no subtree-exchange augmentation or translation accuracy measurement."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+    "rows": 5125,
+    "features": 1536,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 5125,
+      "class_counts": [
+        4495,
+        630
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 3074,
+        "class_counts": [
+          2696,
+          378
+        ]
+      },
+      "validation": {
+        "rows": 769,
+        "class_counts": [
+          675,
+          94
+        ]
+      },
+      "test": {
+        "rows": 1282,
+        "class_counts": [
+          1124,
+          158
+        ]
+      }
+    },
+    "preprocessing_seconds": 1.4965960000408813,
+    "file_sha256": {
+      "uci-sms-228.zip": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 1,
+    "parameters": 1537,
+    "threshold": 0.42499999999999993,
+    "test": {
+      "f1": 0.9235474006116208,
+      "precision": 0.893491124260355,
+      "recall": 0.9556962025316456,
+      "accuracy": 0.9804992199687987,
+      "auroc": 0.9897968376953917,
+      "average_precision": 0.9761066304201774,
+      "brier": 0.027140480314331812,
+      "confusion": [
+        [
+          1106,
+          18
+        ],
+        [
+          7,
+          151
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.9434447300771208,
+      "precision": 0.9175,
+      "recall": 0.9708994708994709,
+      "accuracy": 0.9856864020819779,
+      "auroc": 0.9968422746612657,
+      "average_precision": 0.990725809330049,
+      "brier": 0.022841124176463952,
+      "confusion": [
+        [
+          2663,
+          33
+        ],
+        [
+          11,
+          367
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.900523560209424,
+      "precision": 0.8865979381443299,
+      "recall": 0.9148936170212766,
+      "accuracy": 0.9752925877763329,
+      "auroc": 0.988983451536643,
+      "average_precision": 0.9616037950834394,
+      "brier": 0.03056401050483521,
+      "confusion": [
+        [
+          664,
+          11
+        ],
+        [
+          8,
+          86
+        ]
+      ]
+    },
+    "training_seconds": 0.5508796999929473,
+    "cpu_seconds": 0.53125,
+    "batch_inference_seconds": 0.017447780002839863,
+    "post_fit_rss_mib": 301.12890625,
+    "process_peak_mib": 411.8515625
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=1536, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 453761,
+    "epochs_run": 5,
+    "best_epoch": 1,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.95,
+    "test": {
+      "f1": 0.9055374592833876,
+      "precision": 0.9328859060402684,
+      "recall": 0.879746835443038,
+      "accuracy": 0.9773790951638065,
+      "auroc": 0.9829327897653047,
+      "average_precision": 0.9545548242544298,
+      "brier": 0.033370859065286265,
+      "confusion": [
+        [
+          1114,
+          10
+        ],
+        [
+          19,
+          139
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.9429347826086957,
+      "precision": 0.9692737430167597,
+      "recall": 0.917989417989418,
+      "accuracy": 0.9863370201691607,
+      "auroc": 0.9941771466252178,
+      "average_precision": 0.9770390728783389,
+      "brier": 0.021525105108280367,
+      "confusion": [
+        [
+          2685,
+          11
+        ],
+        [
+          31,
+          347
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.88,
+      "precision": 0.9506172839506173,
+      "recall": 0.8191489361702128,
+      "accuracy": 0.9726918075422627,
+      "auroc": 0.9761229314420804,
+      "average_precision": 0.9384482930627212,
+      "brier": 0.03410824326211442,
+      "confusion": [
+        [
+          671,
+          4
+        ],
+        [
+          17,
+          77
+        ]
+      ]
+    },
+    "training_seconds": 7.987173900008202,
+    "cpu_seconds": 6.21875,
+    "batch_inference_seconds": 0.06428682000841945,
+    "post_fit_rss_mib": 370.84765625,
+    "process_peak_mib": 411.8515625
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.018009941328233192,
+      "relative_pct": -1.9500830511033953
+    },
+    "precision": {
+      "absolute": 0.0393947817799134,
+      "relative_pct": 4.409084848215473
+    },
+    "recall": {
+      "absolute": -0.07594936708860756,
+      "relative_pct": -7.947019867549665
+    },
+    "accuracy": {
+      "absolute": -0.0031201248049922414,
+      "relative_pct": -0.3182179793158356
+    },
+    "auroc": {
+      "absolute": -0.006864047930086992,
+      "relative_pct": -0.6934804869723569
+    },
+    "average_precision": {
+      "absolute": -0.02155180616574759,
+      "relative_pct": -2.207935638801095
+    },
+    "brier": {
+      "absolute": 0.006230378750954453,
+      "relative_pct": 22.95603717692659
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

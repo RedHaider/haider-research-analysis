@@ -1,0 +1,254 @@
+{
+  "study": {
+    "id": "F506",
+    "name": "Yapeng Tian",
+    "selected": [
+      "Language-Guided Adaptive Vision Token Pruning for Efficient Multimodal Large Language Models",
+      "https://doi.org/10.1007/978-981-96-8186-0_9"
+    ],
+    "references": [
+      [
+        "Language-Guided Adaptive Vision Token Pruning for Efficient Multimodal Large Language Models",
+        "https://doi.org/10.1007/978-981-96-8186-0_9"
+      ],
+      [
+        "Vision Token Reduction via Attention-Driven Self-Compression for Efficient Multimodal Large Language Models",
+        "https://doi.org/10.48550/arXiv.2602.12618"
+      ],
+      [
+        "Modality-Inconsistent Continual Learning of Multimodal Large Language Models",
+        "https://doi.org/10.48550/arXiv.2412.13050"
+      ]
+    ],
+    "dataset": "fashion",
+    "variant": "8:mask",
+    "title": "Bag recognition after removing image regions",
+    "scope": "Token pruning motivates testing image recognition with reduced input. Compare CNN and linear baselines on images after removing a fixed quadrant. This does not measure token pruning or a multimodal model."
+  },
+  "dataset": {
+    "source": "https://github.com/zalandoresearch/fashion-mnist",
+    "rows": 8200,
+    "features": 784,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 8200,
+      "class_counts": [
+        7372,
+        828
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 5100,
+        "class_counts": [
+          4598,
+          502
+        ]
+      },
+      "validation": {
+        "rows": 1300,
+        "class_counts": [
+          1171,
+          129
+        ]
+      },
+      "test": {
+        "rows": 1800,
+        "class_counts": [
+          1603,
+          197
+        ]
+      }
+    },
+    "preprocessing_seconds": 0.7677218001335859,
+    "file_sha256": {
+      "train-images-idx3-ubyte.gz": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+      "train-labels-idx1-ubyte.gz": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845",
+      "t10k-images-idx3-ubyte.gz": "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073",
+      "t10k-labels-idx1-ubyte.gz": "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 1,
+    "parameters": 785,
+    "threshold": 0.775,
+    "test": {
+      "f1": 0.8693333333333333,
+      "precision": 0.9157303370786517,
+      "recall": 0.8274111675126904,
+      "accuracy": 0.9727777777777777,
+      "auroc": 0.9919472055885064,
+      "average_precision": 0.9414603594789366,
+      "brier": 0.02172123935266696,
+      "confusion": [
+        [
+          1588,
+          15
+        ],
+        [
+          34,
+          163
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.9802371541501976,
+      "precision": 0.9725490196078431,
+      "recall": 0.9880478087649402,
+      "accuracy": 0.996078431372549,
+      "auroc": 0.9991053619363347,
+      "average_precision": 0.989107339675118,
+      "brier": 0.00834527585755712,
+      "confusion": [
+        [
+          4584,
+          14
+        ],
+        [
+          6,
+          496
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.8925619834710744,
+      "precision": 0.9557522123893806,
+      "recall": 0.8372093023255814,
+      "accuracy": 0.98,
+      "auroc": 0.9776577363811491,
+      "average_precision": 0.9376088061755882,
+      "brier": 0.01990122047681191,
+      "confusion": [
+        [
+          1166,
+          5
+        ],
+        [
+          21,
+          108
+        ]
+      ]
+    },
+    "training_seconds": 2.1340638999827206,
+    "cpu_seconds": 2.078125,
+    "batch_inference_seconds": 0.01235917997546494,
+    "post_fit_rss_mib": 293.19140625,
+    "process_peak_mib": 385.8359375
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 28, 28))\n  (1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (2): GELU(approximate='none')\n  (3): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (4): GELU(approximate='none')\n  (5): AdaptiveAvgPool2d(output_size=3)\n  (6): Flatten(start_dim=1, end_dim=-1)\n  (7): Linear(in_features=576, out_features=192, bias=True)\n  (8): GELU(approximate='none')\n  (9): Dropout(p=0.15, inplace=False)\n  (10): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "parameters": 129793,
+    "epochs_run": 12,
+    "best_epoch": 12,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.65,
+    "test": {
+      "f1": 0.8979591836734694,
+      "precision": 0.9025641025641026,
+      "recall": 0.8934010152284264,
+      "accuracy": 0.9777777777777777,
+      "auroc": 0.9912188757754338,
+      "average_precision": 0.9477282978452368,
+      "brier": 0.020851838777149044,
+      "confusion": [
+        [
+          1584,
+          19
+        ],
+        [
+          21,
+          176
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.9042769857433809,
+      "precision": 0.925,
+      "recall": 0.8844621513944223,
+      "accuracy": 0.9815686274509804,
+      "auroc": 0.9932315106689381,
+      "average_precision": 0.9581709175277852,
+      "brier": 0.016993283670920158,
+      "confusion": [
+        [
+          4562,
+          36
+        ],
+        [
+          58,
+          444
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.8816326530612245,
+      "precision": 0.9310344827586207,
+      "recall": 0.8372093023255814,
+      "accuracy": 0.9776923076923076,
+      "auroc": 0.9792332797119007,
+      "average_precision": 0.9280696254356043,
+      "brier": 0.02204889001990945,
+      "confusion": [
+        [
+          1163,
+          8
+        ],
+        [
+          21,
+          108
+        ]
+      ]
+    },
+    "training_seconds": 155.01805360009894,
+    "cpu_seconds": 150.75,
+    "batch_inference_seconds": 1.3144774000160395,
+    "post_fit_rss_mib": 451.8125,
+    "process_peak_mib": 498.08984375
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": 0.028625850340136094,
+      "relative_pct": 3.292850882684367
+    },
+    "precision": {
+      "absolute": -0.013166234514549124,
+      "relative_pct": -1.437785118766714
+    },
+    "recall": {
+      "absolute": 0.06598984771573602,
+      "relative_pct": 7.975460122699383
+    },
+    "accuracy": {
+      "absolute": 0.0050000000000000044,
+      "relative_pct": 0.5139920045688183
+    },
+    "auroc": {
+      "absolute": -0.0007283298130725813,
+      "relative_pct": -0.07342425171110542
+    },
+    "average_precision": {
+      "absolute": 0.006267938366300241,
+      "relative_pct": 0.6657676346319363
+    },
+    "brier": {
+      "absolute": -0.0008694005755179174,
+      "relative_pct": -4.002536694165065
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

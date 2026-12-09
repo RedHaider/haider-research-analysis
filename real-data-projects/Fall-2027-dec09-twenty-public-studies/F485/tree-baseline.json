@@ -1,0 +1,93 @@
+{
+  "test": {
+    "f1": 0.4535005224660397,
+    "precision": 0.3463687150837989,
+    "recall": 0.6565809379727685,
+    "accuracy": 0.742997542997543,
+    "auroc": 0.8277384018188039,
+    "average_precision": 0.6273719245645349,
+    "brier": 0.1025501298977146,
+    "confusion": [
+      [
+        2590,
+        819
+      ],
+      [
+        227,
+        434
+      ]
+    ]
+  },
+  "validation": {
+    "f1": 0.9663564781675018,
+    "precision": 0.9401114206128134,
+    "recall": 0.9941089837997055,
+    "accuracy": 0.9879703097005375,
+    "auroc": 0.9973328004409137,
+    "average_precision": 0.9866006371071867,
+    "brier": 0.01918576775005196,
+    "confusion": [
+      [
+        3185,
+        43
+      ],
+      [
+        4,
+        675
+      ]
+    ]
+  },
+  "train": {
+    "f1": 0.9660615627466457,
+    "precision": 0.935064935064935,
+    "recall": 0.9991836734693877,
+    "accuracy": 0.985504803640654,
+    "auroc": 0.9997671354013143,
+    "average_precision": 0.999480037507912,
+    "brier": 0.0032431064160205053,
+    "confusion": [
+      [
+        4623,
+        85
+      ],
+      [
+        1,
+        1224
+      ]
+    ]
+  },
+  "threshold": 0.175,
+  "hyperparameters": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 1,
+    "learning_rate": 0.08,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 70,
+    "max_leaf_nodes": 7,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "validation_leaf_grid": [
+    7,
+    15,
+    31
+  ],
+  "training_seconds": 5.2813254001084715,
+  "cpu_seconds": 5.140625,
+  "batch_inference_seconds": 0.12694675996899604,
+  "post_fit_rss_mib": 284.4296875,
+  "process_peak_mib": 321.5
+}

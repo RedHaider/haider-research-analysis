@@ -1,0 +1,120 @@
+{
+  "study": {
+    "id": "F462",
+    "name": "Sina Khanmohammadi",
+    "selected": [
+      "A Gaussian mixture model based discretization algorithm for associative classification of medical data",
+      "https://doi.org/10.1016/j.eswa.2016.03.046"
+    ],
+    "references": [
+      [
+        "A Gaussian mixture model based discretization algorithm for associative classification of medical data",
+        "https://doi.org/10.1016/j.eswa.2016.03.046"
+      ],
+      [
+        "SINDyG: sparse identification of nonlinear dynamical systems from graph-structured data, with applications to Stuart-Landau oscillator networks",
+        "https://doi.org/10.1093/comnet/cnaf029"
+      ],
+      [
+        "MSGCN: Multiplex Spatial Graph Convolution Network for Interlayer Link Weight Prediction",
+        "https://doi.org/10.48550/arXiv.2504.17749"
+      ]
+    ],
+    "dataset": "ecg",
+    "variant": "AFIB",
+    "title": "Recover recorded atrial fibrillation from ECG timing descriptors",
+    "scope": "Medical data discretization motivates prediction from structured features. This tests ECG morphology with a common split and does not reproduce rule mining. Use waveform timing descriptors and exclude explicit heart rate and amplitude measurements. Evaluation holds out patients.",
+    "setting": "timing_ecg"
+  },
+  "test": {
+    "f1": 0.8263473053892215,
+    "precision": 0.7582417582417582,
+    "recall": 0.9078947368421053,
+    "accuracy": 0.9736123748862603,
+    "auroc": 0.9669010778412306,
+    "average_precision": 0.7575643509614888,
+    "brier": 0.024321388865933064,
+    "confusion": [
+      [
+        2002,
+        44
+      ],
+      [
+        14,
+        138
+      ]
+    ]
+  },
+  "validation": {
+    "f1": 0.817910447761194,
+    "precision": 0.7445652173913043,
+    "recall": 0.9072847682119205,
+    "accuracy": 0.9720568025652772,
+    "auroc": 0.972369244407363,
+    "average_precision": 0.7880743319597155,
+    "brier": 0.026073757536533387,
+    "confusion": [
+      [
+        1985,
+        47
+      ],
+      [
+        14,
+        137
+      ]
+    ]
+  },
+  "train": {
+    "f1": 0.8775362318840579,
+    "precision": 0.7817947062621046,
+    "recall": 1.0,
+    "accuracy": 0.980594787001952,
+    "auroc": 0.9979512069210696,
+    "average_precision": 0.9634890931606835,
+    "brier": 0.01653736239022674,
+    "confusion": [
+      [
+        15869,
+        338
+      ],
+      [
+        0,
+        1211
+      ]
+    ]
+  },
+  "threshold": 0.625,
+  "hyperparameters": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 1,
+    "learning_rate": 0.08,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 70,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "validation_leaf_grid": [
+    7,
+    15,
+    31
+  ],
+  "training_seconds": 5.773027000017464,
+  "cpu_seconds": 5.65625,
+  "batch_inference_seconds": 0.048733439994975924,
+  "post_fit_rss_mib": 211.8828125,
+  "process_peak_mib": 904.94921875
+}

@@ -1,0 +1,137 @@
+{
+  "study": {
+    "id": "F540",
+    "name": "Naphtali Rishe",
+    "selected": [
+      "Geographic Boosting Tree: Modeling Non-Stationary Spatial Data",
+      "https://doi.org/10.1109/ICMLA51294.2020.00190"
+    ],
+    "references": [
+      [
+        "Clinico-genomic Decision Support System for Precision Diagnostics and Management",
+        "https://knowledge.amia.org/59310-amia-1.2741865/t005-1.2744350/f005-1.2744351/2245964-1.2745064/2247629-1.2745061"
+      ],
+      [
+        "Prediction of Cognitive Test Scores from Variable Length Multimodal Data in Alzheimer's Disease",
+        "https://doi.org/10.1007/s12559-023-10169-w"
+      ],
+      [
+        "Geographic Boosting Tree: Modeling Non-Stationary Spatial Data",
+        "https://doi.org/10.1109/ICMLA51294.2020.00190"
+      ]
+    ],
+    "dataset": "housing",
+    "variant": "south",
+    "title": "House value regression across latitude bands",
+    "scope": "Geographic boosting motivates spatial holdouts. This trains across the north and evaluates in the south, without implementing geographic boosting."
+  },
+  "dataset": {
+    "source": "https://scikit-learn.org/stable/datasets/real_world.html#california-housing-dataset",
+    "rows": 20640,
+    "features": 8,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 20640,
+      "class_counts": null
+    },
+    "partitions": {
+      "train": {
+        "rows": 6157,
+        "class_counts": null
+      },
+      "validation": {
+        "rows": 2667,
+        "class_counts": null
+      },
+      "test": {
+        "rows": 11816,
+        "class_counts": null
+      }
+    },
+    "preprocessing_seconds": 0.028901099925860763,
+    "file_sha256": {}
+  },
+  "baseline": {
+    "architecture": "Ridge(alpha=0.1)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 9,
+    "threshold": null,
+    "test": {
+      "mae": 0.6049124610817439,
+      "rmse": 0.7791214388158115,
+      "r2": 0.5199091622722731
+    },
+    "train": {
+      "mae": 0.5052642892419841,
+      "rmse": 0.6829314672203859,
+      "r2": 0.615352051555345
+    },
+    "validation": {
+      "mae": 0.5584600900390133,
+      "rmse": 0.7029780288485223,
+      "r2": 0.7223976992801674
+    },
+    "training_seconds": 0.01470970013178885,
+    "cpu_seconds": 0.0,
+    "batch_inference_seconds": 0.0010814599692821503,
+    "post_fit_rss_mib": 263.55859375,
+    "process_peak_mib": 265.69140625
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=8, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 209281,
+    "epochs_run": 7,
+    "best_epoch": 3,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": null,
+    "test": {
+      "mae": 0.779887813241435,
+      "rmse": 1.111958656278616,
+      "r2": 0.022109137228030207
+    },
+    "train": {
+      "mae": 0.3544253778552993,
+      "rmse": 0.5138773524945599,
+      "r2": 0.7822149177630098
+    },
+    "validation": {
+      "mae": 0.4736390868615192,
+      "rmse": 0.6223811209674939,
+      "r2": 0.7824032628360865
+    },
+    "training_seconds": 7.592079999856651,
+    "cpu_seconds": 6.34375,
+    "batch_inference_seconds": 0.167855740012601,
+    "post_fit_rss_mib": 338.1953125,
+    "process_peak_mib": 339.6015625
+  },
+  "test_delta": {
+    "mae": {
+      "absolute": 0.17497535215969107,
+      "relative_pct": 28.925731145757645
+    },
+    "rmse": {
+      "absolute": 0.33283721746280437,
+      "relative_pct": 42.71955575611992
+    },
+    "r2": {
+      "absolute": -0.4978000250442429,
+      "relative_pct": -95.7474999803039
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

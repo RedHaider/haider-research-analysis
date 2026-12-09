@@ -1,0 +1,120 @@
+{
+  "study": {
+    "id": "F429",
+    "name": "Nianyi Li",
+    "selected": [
+      "Artificial Intelligence for Climate Smart Forestry: A Forward Looking Vision",
+      "https://doi.org/10.1109/CogMI58952.2023.00011"
+    ],
+    "references": [
+      [
+        "Artificial Intelligence for Climate Smart Forestry: A Forward Looking Vision",
+        "https://doi.org/10.1109/CogMI58952.2023.00011"
+      ],
+      [
+        "Automatic estimation of knee joint space narrowing by deep learning segmentation algorithms",
+        "https://doi.org/10.1117/12.2551377"
+      ],
+      [
+        "Unsupervised Moving Object Segmentation with Atmospheric Turbulence",
+        "https://doi.org/10.1007/978-3-031-72658-3_2"
+      ]
+    ],
+    "dataset": "forest",
+    "variant": 1,
+    "title": "Transfer dominant forest-cover recognition across wilderness areas",
+    "scope": "The forestry paper motivates testing ecological classifiers beyond their training geography. This uses cartographic data and does not measure tree health. Predict cover type 1. Train in areas 1 and 4, validate in area 3, and test in area 2. No area indicator enters the model.",
+    "setting": "different_wilderness"
+  },
+  "test": {
+    "f1": 0.6811106436684897,
+    "precision": 0.579041487839771,
+    "recall": 0.8268641470888662,
+    "accuracy": 0.52625,
+    "auroc": 0.4490086913755697,
+    "average_precision": 0.5949142475966602,
+    "brier": 0.3213103112327891,
+    "confusion": [
+      [
+        65,
+        1177
+      ],
+      [
+        339,
+        1619
+      ]
+    ]
+  },
+  "validation": {
+    "f1": 0.6514806378132119,
+    "precision": 0.568362480127186,
+    "recall": 0.7630736392742796,
+    "accuracy": 0.7166666666666667,
+    "auroc": 0.7941593807489538,
+    "average_precision": 0.634677351069813,
+    "brier": 0.22116331456048025,
+    "confusion": [
+      [
+        1220,
+        543
+      ],
+      [
+        222,
+        715
+      ]
+    ]
+  },
+  "train": {
+    "f1": 0.854306658521686,
+    "precision": 0.8699844479004666,
+    "recall": 0.8391839183918391,
+    "accuracy": 0.899578947368421,
+    "auroc": 0.9662484490706247,
+    "average_precision": 0.9382727506596237,
+    "brier": 0.0805940934201259,
+    "confusion": [
+      [
+        5749,
+        418
+      ],
+      [
+        536,
+        2797
+      ]
+    ]
+  },
+  "threshold": 0.65,
+  "hyperparameters": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 1,
+    "learning_rate": 0.08,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 70,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "validation_leaf_grid": [
+    7,
+    15,
+    31
+  ],
+  "training_seconds": 2.646881700027734,
+  "cpu_seconds": 2.46875,
+  "batch_inference_seconds": 0.05109682003967464,
+  "post_fit_rss_mib": 360.94140625,
+  "process_peak_mib": 636.4140625
+}

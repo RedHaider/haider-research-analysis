@@ -1,0 +1,139 @@
+{
+  "study": {
+    "id": "F520",
+    "name": "Jianwu Wang",
+    "selected": [
+      "Deep Learning Approaches for Cloud Property Retrieval: Comparing Foundation Model Fine-Tuning with Training From Scratch",
+      "https://doi.org/10.1109/ICDMW69685.2025.00360"
+    ],
+    "references": [
+      [
+        "Deep Learning Approaches for Cloud Property Retrieval: Comparing Foundation Model Fine-Tuning with Training From Scratch",
+        "https://doi.org/10.1109/ICDMW69685.2025.00360"
+      ],
+      [
+        "A novel model-data-driven sample generation approach for bearing fault diagnosis under imbalanced data conditions",
+        "https://doi.org/10.1016/j.engappai.2026.114718"
+      ],
+      [
+        "Identifying plant disease and severity from leaves: A deep multitask learning framework using triple-branch Swin Transformer and deep supervision",
+        "https://doi.org/10.1016/j.compag.2023.107809"
+      ]
+    ],
+    "dataset": "energy",
+    "variant": "T_out:5",
+    "title": "Short-horizon outdoor temperature forecasting",
+    "scope": "The cloud-retrieval paper motivates comparing learned predictors on environmental measurements. The dataset has household weather observations. No cloud-property or satellite retrieval claims follow."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction",
+    "rows": 19707,
+    "features": 24,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 19707,
+      "class_counts": null
+    },
+    "partitions": {
+      "train": {
+        "rows": 11992,
+        "class_counts": null
+      },
+      "validation": {
+        "rows": 3715,
+        "class_counts": null
+      },
+      "test": {
+        "rows": 3942,
+        "class_counts": null
+      }
+    },
+    "preprocessing_seconds": 0.36247120006009936,
+    "file_sha256": {
+      "appliances-energy.csv": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d"
+    }
+  },
+  "baseline": {
+    "architecture": "Ridge(alpha=0.1)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 25,
+    "threshold": null,
+    "test": {
+      "mae": 0.16407008698803913,
+      "rmse": 0.25259260766483815,
+      "r2": 0.9974061208145917
+    },
+    "train": {
+      "mae": 0.11593281884376556,
+      "rmse": 0.19326116272277058,
+      "r2": 0.9975518235470796
+    },
+    "validation": {
+      "mae": 0.17622209786063828,
+      "rmse": 0.28704339857339917,
+      "r2": 0.9946095556170559
+    },
+    "training_seconds": 0.022856299998238683,
+    "cpu_seconds": 0.015625,
+    "batch_inference_seconds": 0.0003227599896490574,
+    "post_fit_rss_mib": 270.4765625,
+    "process_peak_mib": 291.70703125
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 24))\n  (1): Conv1d(1, 64, kernel_size=(3,), stride=(1,), padding=(1,))\n  (2): GELU(approximate='none')\n  (3): Conv1d(64, 96, kernel_size=(5,), stride=(1,), padding=(2,))\n  (4): GELU(approximate='none')\n  (5): Flatten(start_dim=1, end_dim=-1)\n  (6): Linear(in_features=2304, out_features=128, bias=True)\n  (7): GELU(approximate='none')\n  (8): Linear(in_features=128, out_features=1, bias=True)\n)",
+    "parameters": 326241,
+    "epochs_run": 12,
+    "best_epoch": 12,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": null,
+    "test": {
+      "mae": 0.21607863703456287,
+      "rmse": 0.3011075692317281,
+      "r2": 0.9963140298215977
+    },
+    "train": {
+      "mae": 0.13542570036610638,
+      "rmse": 0.20839967429772485,
+      "r2": 0.9971532612561335
+    },
+    "validation": {
+      "mae": 0.20979997525358474,
+      "rmse": 0.3120392662852452,
+      "r2": 0.9936298752311623
+    },
+    "training_seconds": 32.712808100041,
+    "cpu_seconds": 30.84375,
+    "batch_inference_seconds": 0.16835090001113712,
+    "post_fit_rss_mib": 352.30078125,
+    "process_peak_mib": 355.6875
+  },
+  "test_delta": {
+    "mae": {
+      "absolute": 0.052008550046523744,
+      "relative_pct": 31.698983648564298
+    },
+    "rmse": {
+      "absolute": 0.04851496156688995,
+      "relative_pct": 19.20680182029073
+    },
+    "r2": {
+      "absolute": -0.0010920909929940104,
+      "relative_pct": -0.10949311120149219
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

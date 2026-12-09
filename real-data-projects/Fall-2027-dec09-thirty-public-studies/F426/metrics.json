@@ -1,0 +1,252 @@
+{
+  "study": {
+    "id": "F426",
+    "name": "Siyu Huang",
+    "selected": [
+      "A multimodal visual-language foundation model for computational ophthalmology",
+      "https://doi.org/10.1038/s41746-025-01772-2"
+    ],
+    "references": [
+      [
+        "Contour Primitive of Interest Extraction Network Based on One-Shot Learning for Object-Agnostic Vision Measurement",
+        "https://doi.org/10.1109/ICRA48506.2021.9561168"
+      ],
+      [
+        "Making Your First Choice: To Address Cold Start Problem in Vision Active Learning",
+        "https://doi.org/10.48550/arXiv.2210.02442"
+      ],
+      [
+        "A multimodal visual-language foundation model for computational ophthalmology",
+        "https://doi.org/10.1038/s41746-025-01772-2"
+      ]
+    ],
+    "dataset": "med",
+    "variant": "retinamnist:3:noise",
+    "title": "Retinal severity recognition under pixel noise",
+    "scope": "The ophthalmology foundation-model paper motivates image recognition stress tests. This benchmark uses one image modality with a binary severity cutoff.",
+    "stem_stride": 2
+  },
+  "dataset": {
+    "source": "https://medmnist.com/",
+    "rows": 1600,
+    "features": 784,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 1600,
+      "class_counts": [
+        1226,
+        374
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 1080,
+        "class_counts": [
+          820,
+          260
+        ]
+      },
+      "validation": {
+        "rows": 120,
+        "class_counts": [
+          94,
+          26
+        ]
+      },
+      "test": {
+        "rows": 400,
+        "class_counts": [
+          312,
+          88
+        ]
+      }
+    },
+    "preprocessing_seconds": 0.2710366998799145,
+    "file_sha256": {
+      "retinamnist.npz": "254915f5f0a2074665c4676356824cf4ef4a3bcab233894b4bafcaf48962bd69"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 1,
+    "parameters": 785,
+    "threshold": 0.32499999999999996,
+    "test": {
+      "f1": 0.459546925566343,
+      "precision": 0.3212669683257919,
+      "recall": 0.8068181818181818,
+      "accuracy": 0.5825,
+      "auroc": 0.7178030303030304,
+      "average_precision": 0.3952180346828447,
+      "brier": 0.2071425581442422,
+      "confusion": [
+        [
+          162,
+          150
+        ],
+        [
+          17,
+          71
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.5643340857787811,
+      "precision": 0.3993610223642173,
+      "recall": 0.9615384615384616,
+      "accuracy": 0.6425925925925926,
+      "auroc": 0.8291791744840525,
+      "average_precision": 0.5323831897370251,
+      "brier": 0.17403147476679506,
+      "confusion": [
+        [
+          444,
+          376
+        ],
+        [
+          10,
+          250
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.5227272727272727,
+      "precision": 0.3709677419354839,
+      "recall": 0.8846153846153846,
+      "accuracy": 0.65,
+      "auroc": 0.7254500818330605,
+      "average_precision": 0.4356463069089865,
+      "brier": 0.19192049348679782,
+      "confusion": [
+        [
+          55,
+          39
+        ],
+        [
+          3,
+          23
+        ]
+      ]
+    },
+    "training_seconds": 0.8667389000765979,
+    "cpu_seconds": 0.859375,
+    "batch_inference_seconds": 0.004595820000395179,
+    "post_fit_rss_mib": 269.05078125,
+    "process_peak_mib": 286.19140625
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 28, 28))\n  (1): Conv2d(1, 32, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))\n  (2): GELU(approximate='none')\n  (3): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (4): GELU(approximate='none')\n  (5): AdaptiveAvgPool2d(output_size=3)\n  (6): Flatten(start_dim=1, end_dim=-1)\n  (7): Linear(in_features=576, out_features=192, bias=True)\n  (8): GELU(approximate='none')\n  (9): Dropout(p=0.15, inplace=False)\n  (10): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "parameters": 129793,
+    "epochs_run": 6,
+    "best_epoch": 2,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.475,
+    "test": {
+      "f1": 0.4409937888198758,
+      "precision": 0.3034188034188034,
+      "recall": 0.8068181818181818,
+      "accuracy": 0.55,
+      "auroc": 0.6916885198135198,
+      "average_precision": 0.3444860010514615,
+      "brier": 0.22890234662467585,
+      "confusion": [
+        [
+          149,
+          163
+        ],
+        [
+          17,
+          71
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.4572697003329634,
+      "precision": 0.3213728549141966,
+      "recall": 0.7923076923076923,
+      "accuracy": 0.5472222222222223,
+      "auroc": 0.6608864915572232,
+      "average_precision": 0.3357857310644583,
+      "brier": 0.22917013711229828,
+      "confusion": [
+        [
+          385,
+          435
+        ],
+        [
+          54,
+          206
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.4948453608247423,
+      "precision": 0.3380281690140845,
+      "recall": 0.9230769230769231,
+      "accuracy": 0.5916666666666667,
+      "auroc": 0.6788052373158757,
+      "average_precision": 0.2904621737322749,
+      "brier": 0.23075469900570272,
+      "confusion": [
+        [
+          47,
+          47
+        ],
+        [
+          2,
+          24
+        ]
+      ]
+    },
+    "training_seconds": 8.298006899887696,
+    "cpu_seconds": 6.84375,
+    "batch_inference_seconds": 0.07575916000641883,
+    "post_fit_rss_mib": 375.59375,
+    "process_peak_mib": 375.59765625
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.018553136746467247,
+      "relative_pct": -4.0372670807453375
+    },
+    "precision": {
+      "absolute": -0.017848164906988484,
+      "relative_pct": -5.55555555555557
+    },
+    "recall": {
+      "absolute": 0.0,
+      "relative_pct": 0.0
+    },
+    "accuracy": {
+      "absolute": -0.03249999999999997,
+      "relative_pct": -5.579399141630897
+    },
+    "auroc": {
+      "absolute": -0.026114510489510634,
+      "relative_pct": -3.6381165009133545
+    },
+    "average_precision": {
+      "absolute": -0.05073203363138323,
+      "relative_pct": -12.836467260937312
+    },
+    "brier": {
+      "absolute": 0.02175978848043364,
+      "relative_pct": 10.504740636292313
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

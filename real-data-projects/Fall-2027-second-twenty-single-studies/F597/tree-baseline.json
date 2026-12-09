@@ -1,0 +1,93 @@
+{
+  "test": {
+    "f1": 0.3058141940823505,
+    "precision": 0.21974427594409754,
+    "recall": 0.5027210884353741,
+    "accuracy": 0.6783625730994152,
+    "auroc": 0.679743362583288,
+    "average_precision": 0.2284290182412999,
+    "brier": 0.1736193193813856,
+    "confusion": [
+      [
+        6337,
+        2624
+      ],
+      [
+        731,
+        739
+      ]
+    ]
+  },
+  "validation": {
+    "f1": 0.5,
+    "precision": 0.42962962962962964,
+    "recall": 0.5979381443298969,
+    "accuracy": 0.7033248081841432,
+    "auroc": 0.7074128620520372,
+    "average_precision": 0.4106160596502635,
+    "brier": 0.18793386650297336,
+    "confusion": [
+      [
+        217,
+        77
+      ],
+      [
+        39,
+        58
+      ]
+    ]
+  },
+  "train": {
+    "f1": 0.8256658595641646,
+    "precision": 0.7030927835051546,
+    "recall": 1.0,
+    "accuracy": 0.89587852494577,
+    "auroc": 0.9929444278710579,
+    "average_precision": 0.9738378070667807,
+    "brier": 0.07167007055240543,
+    "confusion": [
+      [
+        898,
+        144
+      ],
+      [
+        0,
+        341
+      ]
+    ]
+  },
+  "threshold": 0.42499999999999993,
+  "hyperparameters": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 1,
+    "learning_rate": 0.08,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 70,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "validation_leaf_grid": [
+    7,
+    15,
+    31
+  ],
+  "training_seconds": 1.1714075000490993,
+  "cpu_seconds": 1.171875,
+  "batch_inference_seconds": 0.1994369399966672,
+  "post_fit_rss_mib": 199.6484375,
+  "process_peak_mib": 808.765625
+}

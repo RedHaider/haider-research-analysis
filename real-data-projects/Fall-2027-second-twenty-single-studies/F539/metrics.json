@@ -1,0 +1,139 @@
+{
+  "study": {
+    "id": "F539",
+    "name": "Giri Narasimhan",
+    "selected": [
+      "Time Series Forecasting (TSF) Using Various Deep Learning Models",
+      "https://doi.org/10.48550/arXiv.2204.11115"
+    ],
+    "references": [
+      [
+        "FIDLAR: Forecast-Informed Deep Learning Architecture for Flood Mitigation",
+        "https://doi.org/10.1609/aaai.v39i27.35059"
+      ],
+      [
+        "Deep Learning and Foundation Models for Weather Prediction: A Survey",
+        "https://doi.org/10.48550/arXiv.2501.06907"
+      ],
+      [
+        "Time Series Forecasting (TSF) Using Various Deep Learning Models",
+        "https://doi.org/10.48550/arXiv.2204.11115"
+      ]
+    ],
+    "dataset": "energy",
+    "variant": "Tdewpoint:9",
+    "title": "Short-horizon dew-point forecast",
+    "scope": "Benchmark next-window dew-point forecasting with ordered holdouts. This applies the paper\u2019s time-series comparison question to observed environmental data."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction",
+    "rows": 19703,
+    "features": 24,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 19703,
+      "class_counts": null
+    },
+    "partitions": {
+      "train": {
+        "rows": 12182,
+        "class_counts": null
+      },
+      "validation": {
+        "rows": 3514,
+        "class_counts": null
+      },
+      "test": {
+        "rows": 3941,
+        "class_counts": null
+      }
+    },
+    "preprocessing_seconds": 0.44224699994083494,
+    "file_sha256": {
+      "appliances-energy.csv": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d"
+    }
+  },
+  "baseline": {
+    "architecture": "Ridge(alpha=0.1)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 25,
+    "threshold": null,
+    "test": {
+      "mae": 0.29204895802886416,
+      "rmse": 0.43367115156742864,
+      "r2": 0.9889469502520247
+    },
+    "train": {
+      "mae": 0.2177603138890513,
+      "rmse": 0.32072990228149834,
+      "r2": 0.9924946730819381
+    },
+    "validation": {
+      "mae": 0.3082205774664022,
+      "rmse": 0.4649160502664308,
+      "r2": 0.9641004227607208
+    },
+    "training_seconds": 0.022062900010496378,
+    "cpu_seconds": 0.03125,
+    "batch_inference_seconds": 0.00037231999449431895,
+    "post_fit_rss_mib": 266.8984375,
+    "process_peak_mib": 288.02734375
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 24))\n  (1): Conv1d(1, 64, kernel_size=(3,), stride=(1,), padding=(1,))\n  (2): GELU(approximate='none')\n  (3): Conv1d(64, 96, kernel_size=(5,), stride=(1,), padding=(2,))\n  (4): GELU(approximate='none')\n  (5): Flatten(start_dim=1, end_dim=-1)\n  (6): Linear(in_features=2304, out_features=128, bias=True)\n  (7): GELU(approximate='none')\n  (8): Linear(in_features=128, out_features=1, bias=True)\n)",
+    "parameters": 326241,
+    "epochs_run": 12,
+    "best_epoch": 11,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": null,
+    "test": {
+      "mae": 0.3660422135386635,
+      "rmse": 0.502654975116394,
+      "r2": 0.9851508693252145
+    },
+    "train": {
+      "mae": 0.2466798317009161,
+      "rmse": 0.34338154974648566,
+      "r2": 0.9913971049886825
+    },
+    "validation": {
+      "mae": 0.32964871360043135,
+      "rmse": 0.48118769531074757,
+      "r2": 0.9615435419795005
+    },
+    "training_seconds": 36.097173499991186,
+    "cpu_seconds": 33.5625,
+    "batch_inference_seconds": 0.2299482800066471,
+    "post_fit_rss_mib": 352.81640625,
+    "process_peak_mib": 352.8203125
+  },
+  "test_delta": {
+    "mae": {
+      "absolute": 0.07399325550979935,
+      "relative_pct": 25.335908064594552
+    },
+    "rmse": {
+      "absolute": 0.06898382354896537,
+      "relative_pct": 15.90694315257895
+    },
+    "r2": {
+      "absolute": -0.0037960809268102746,
+      "relative_pct": -0.38385081483317945
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

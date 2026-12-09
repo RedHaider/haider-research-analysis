@@ -1,0 +1,93 @@
+{
+  "test": {
+    "f1": 0.38203140528721924,
+    "precision": 0.2369913686806412,
+    "recall": 0.9846311475409836,
+    "accuracy": 0.3368174061433447,
+    "auroc": 0.6987902273088611,
+    "average_precision": 0.33493202723829596,
+    "brier": 0.22926660157565804,
+    "confusion": [
+      [
+        618,
+        3094
+      ],
+      [
+        15,
+        961
+      ]
+    ]
+  },
+  "validation": {
+    "f1": 0.34690265486725663,
+    "precision": 0.2109795479009688,
+    "recall": 0.9751243781094527,
+    "accuracy": 0.2597793380140421,
+    "auroc": 0.5869802995074878,
+    "average_precision": 0.3141133173104618,
+    "brier": 0.27168120722957534,
+    "confusion": [
+      [
+        63,
+        733
+      ],
+      [
+        5,
+        196
+      ]
+    ]
+  },
+  "train": {
+    "f1": 0.2505569837189374,
+    "precision": 0.14322100313479624,
+    "recall": 1.0,
+    "accuracy": 0.32929447852760735,
+    "auroc": 0.8412857395707081,
+    "average_precision": 0.38738864632602016,
+    "brier": 0.1806731602996596,
+    "confusion": [
+      [
+        1416,
+        4373
+      ],
+      [
+        0,
+        731
+      ]
+    ]
+  },
+  "threshold": 0.1,
+  "hyperparameters": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 1,
+    "learning_rate": 0.08,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 70,
+    "max_leaf_nodes": 7,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "validation_leaf_grid": [
+    7,
+    15,
+    31
+  ],
+  "training_seconds": 2.339750500046648,
+  "cpu_seconds": 2.3125,
+  "batch_inference_seconds": 0.0712886800058186,
+  "post_fit_rss_mib": 196.75390625,
+  "process_peak_mib": 808.765625
+}

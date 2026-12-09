@@ -1,0 +1,137 @@
+{
+  "study": {
+    "id": "F496",
+    "name": "Peyman Najafirad",
+    "selected": [
+      "Machine Learning Fairness in House Price Prediction: A Case Study of America's Expanding Metropolises",
+      "https://doi.org/10.48550/arXiv.2505.01591"
+    ],
+    "references": [
+      [
+        "Machine Learning Fairness in House Price Prediction: A Case Study of America's Expanding Metropolises",
+        "https://doi.org/10.48550/arXiv.2505.01591"
+      ],
+      [
+        "ZRG: A High Resolution 3D Residential Rooftop Geometry Dataset for Machine Learning",
+        "https://doi.org/10.48550/arXiv.2304.13219"
+      ],
+      [
+        "Deciphering Textual Authenticity: A Generalized Strategy through the Lens of Large Language Semantics for Detecting Human vs. Machine-Generated Text",
+        "https://www.usenix.org/conference/usenixsecurity24/presentation/bethany"
+      ]
+    ],
+    "dataset": "housing",
+    "variant": 0,
+    "title": "House value regression with geographically separated holdouts",
+    "scope": "The housing-price paper motivates checking geographic generalization. Compare residential value prediction across California latitude bands. Without protected-group labels this does not evaluate fairness."
+  },
+  "dataset": {
+    "source": "https://scikit-learn.org/stable/datasets/real_world.html#california-housing-dataset",
+    "rows": 20640,
+    "features": 8,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 20640,
+      "class_counts": null
+    },
+    "partitions": {
+      "train": {
+        "rows": 12424,
+        "class_counts": null
+      },
+      "validation": {
+        "rows": 2930,
+        "class_counts": null
+      },
+      "test": {
+        "rows": 5286,
+        "class_counts": null
+      }
+    },
+    "preprocessing_seconds": 0.14290999993681908,
+    "file_sha256": {}
+  },
+  "baseline": {
+    "architecture": "Ridge(alpha=10)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 10,
+    "parameters": 9,
+    "threshold": null,
+    "test": {
+      "mae": 0.6001347873124777,
+      "rmse": 0.828615520783365,
+      "r2": 0.4151815093624761
+    },
+    "train": {
+      "mae": 0.5357490898881785,
+      "rmse": 0.740130386963802,
+      "r2": 0.5749985940343585
+    },
+    "validation": {
+      "mae": 0.48318174485297083,
+      "rmse": 0.6874956090810933,
+      "r2": 0.7023943943269004
+    },
+    "training_seconds": 0.036607000045478344,
+    "cpu_seconds": 0.015625,
+    "batch_inference_seconds": 0.0006137400399893522,
+    "post_fit_rss_mib": 263.625,
+    "process_peak_mib": 265.8359375
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=8, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 209281,
+    "epochs_run": 10,
+    "best_epoch": 6,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": null,
+    "test": {
+      "mae": 0.5628548166442809,
+      "rmse": 0.7115263147020475,
+      "r2": 0.5687819802870285
+    },
+    "train": {
+      "mae": 0.3761360666298053,
+      "rmse": 0.5370069647688736,
+      "r2": 0.776265100430906
+    },
+    "validation": {
+      "mae": 0.4064193362054531,
+      "rmse": 0.5740118978984324,
+      "r2": 0.7925358607399835
+    },
+    "training_seconds": 20.252527700038627,
+    "cpu_seconds": 18.203125,
+    "batch_inference_seconds": 0.10728296004235745,
+    "post_fit_rss_mib": 338.72265625,
+    "process_peak_mib": 342.0625
+  },
+  "test_delta": {
+    "mae": {
+      "absolute": -0.03727997066819677,
+      "relative_pct": -6.211932961784111
+    },
+    "rmse": {
+      "absolute": -0.11708920608131745,
+      "relative_pct": -14.130703944650042
+    },
+    "r2": {
+      "absolute": 0.15360047092455242,
+      "relative_pct": 36.99598066407405
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

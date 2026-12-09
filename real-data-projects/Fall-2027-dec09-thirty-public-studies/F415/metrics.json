@@ -1,0 +1,139 @@
+{
+  "study": {
+    "id": "F415",
+    "name": "James Clause",
+    "selected": [
+      "SEEDS: a software engineer's energy-optimization decision support framework",
+      "https://doi.org/10.1145/2568225.2568297"
+    ],
+    "references": [
+      [
+        "An empirical study of practitioners' perspectives on green software engineering",
+        "https://doi.org/10.1145/2884781.2884810"
+      ],
+      [
+        "SEEDS: a software engineer's energy-optimization decision support framework",
+        "https://doi.org/10.1145/2568225.2568297"
+      ],
+      [
+        "Supporting software evolution through feedback on executing/skipping energy tests for proposed source code changes",
+        "https://doi.org/10.1002/smr.2155"
+      ]
+    ],
+    "dataset": "energy",
+    "variant": "lights:6",
+    "title": "Predict average lighting demand over one hour",
+    "scope": "Energy-aware decision support motivates a forecast benchmark. Home lighting data cannot quantify software energy savings."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction",
+    "rows": 19706,
+    "features": 24,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 19706,
+      "class_counts": null
+    },
+    "partitions": {
+      "train": {
+        "rows": 11990,
+        "class_counts": null
+      },
+      "validation": {
+        "rows": 3714,
+        "class_counts": null
+      },
+      "test": {
+        "rows": 3942,
+        "class_counts": null
+      }
+    },
+    "preprocessing_seconds": 0.2067097001709044,
+    "file_sha256": {
+      "appliances-energy.csv": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d"
+    }
+  },
+  "baseline": {
+    "architecture": "Ridge(alpha=10)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 10,
+    "parameters": 25,
+    "threshold": null,
+    "test": {
+      "mae": 2.0419507088565227,
+      "rmse": 3.3337368001672485,
+      "r2": 0.4786909309103571
+    },
+    "train": {
+      "mae": 3.0802641854274264,
+      "rmse": 4.868039725214016,
+      "r2": 0.5950537980690807
+    },
+    "validation": {
+      "mae": 2.401781077766693,
+      "rmse": 3.762761953125191,
+      "r2": 0.4505977461884759
+    },
+    "training_seconds": 0.016613800078630447,
+    "cpu_seconds": 0.0,
+    "batch_inference_seconds": 0.00017610001377761365,
+    "post_fit_rss_mib": 270.16796875,
+    "process_peak_mib": 291.2265625
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 24))\n  (1): Conv1d(1, 64, kernel_size=(3,), stride=(1,), padding=(1,))\n  (2): GELU(approximate='none')\n  (3): Conv1d(64, 96, kernel_size=(5,), stride=(1,), padding=(2,))\n  (4): GELU(approximate='none')\n  (5): Flatten(start_dim=1, end_dim=-1)\n  (6): Linear(in_features=2304, out_features=128, bias=True)\n  (7): GELU(approximate='none')\n  (8): Linear(in_features=128, out_features=1, bias=True)\n)",
+    "parameters": 326241,
+    "epochs_run": 11,
+    "best_epoch": 7,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": null,
+    "test": {
+      "mae": 1.9630350519835436,
+      "rmse": 3.2434685074393643,
+      "r2": 0.5065399106508954
+    },
+    "train": {
+      "mae": 3.008515011525201,
+      "rmse": 4.7986688707966545,
+      "r2": 0.606512746720703
+    },
+    "validation": {
+      "mae": 2.3182835194393068,
+      "rmse": 3.7186985792564906,
+      "r2": 0.4633898237860956
+    },
+    "training_seconds": 34.84100569994189,
+    "cpu_seconds": 32.25,
+    "batch_inference_seconds": 0.24936448000371456,
+    "post_fit_rss_mib": 352.35546875,
+    "process_peak_mib": 355.7421875
+  },
+  "test_delta": {
+    "mae": {
+      "absolute": -0.07891565687297919,
+      "relative_pct": -3.864718993005045
+    },
+    "rmse": {
+      "absolute": -0.09026829272788417,
+      "relative_pct": -2.707721039146088
+    },
+    "r2": {
+      "absolute": 0.02784897974053835,
+      "relative_pct": 5.817737070467612
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "study": {
+    "id": "F538",
+    "name": "Hanqi Zhuang",
+    "selected": [
+      "Tackling the class imbalanced dermoscopic image classification using data augmentation and GAN",
+      "https://doi.org/10.1007/s11042-023-17067-1"
+    ],
+    "references": [
+      [
+        "Extraction and interpretation of EEG features for diagnosis and severity prediction of Alzheimer's Disease and Frontotemporal dementia using deep learning",
+        "https://doi.org/10.1016/j.bspc.2025.108667"
+      ],
+      [
+        "Tackling the class imbalanced dermoscopic image classification using data augmentation and GAN",
+        "https://doi.org/10.1007/s11042-023-17067-1"
+      ],
+      [
+        "Exploration of the Relevance of MicroRNA Signatures for Cancer Detection and Multiclass Cancer Classification",
+        "https://doi.org/10.1109/ACCESS.2023.3280066"
+      ]
+    ],
+    "dataset": "breast",
+    "variant": "imbalance",
+    "title": "Ultrasound classification with fewer positive training examples",
+    "scope": "Reduce the positive class only in the training partition and keep validation and test intact. This examines class imbalance using ultrasound. The original study concerns dermoscopy and GAN augmentation."
+  },
+  "dataset": {
+    "source": "https://medmnist.com/",
+    "rows": 780,
+    "features": 196,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 780,
+      "class_counts": [
+        210,
+        570
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 246,
+        "class_counts": [
+          147,
+          99
+        ]
+      },
+      "validation": {
+        "rows": 78,
+        "class_counts": [
+          21,
+          57
+        ]
+      },
+      "test": {
+        "rows": 156,
+        "class_counts": [
+          42,
+          114
+        ]
+      }
+    },
+    "preprocessing_seconds": 0.13454810006078333,
+    "file_sha256": {
+      "breastmnist.npz": "3a22d2a4625e7dd8903f0f59030e81a3d0c222bece2e5e10927456cb50efdec1"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=10, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 10,
+    "parameters": 197,
+    "threshold": 0.15,
+    "test": {
+      "f1": 0.8617886178861789,
+      "precision": 0.803030303030303,
+      "recall": 0.9298245614035088,
+      "accuracy": 0.782051282051282,
+      "auroc": 0.7930242272347536,
+      "average_precision": 0.8981244544401702,
+      "brier": 0.1935827465901746,
+      "confusion": [
+        [
+          16,
+          26
+        ],
+        [
+          8,
+          106
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.6971830985915493,
+      "precision": 0.5351351351351351,
+      "recall": 1.0,
+      "accuracy": 0.6504065040650406,
+      "auroc": 0.9554043839758126,
+      "average_precision": 0.9269006847073045,
+      "brier": 0.09584950465588925,
+      "confusion": [
+        [
+          61,
+          86
+        ],
+        [
+          0,
+          99
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.8925619834710744,
+      "precision": 0.84375,
+      "recall": 0.9473684210526315,
+      "accuracy": 0.8333333333333334,
+      "auroc": 0.7969924812030075,
+      "average_precision": 0.8924180255114851,
+      "brier": 0.20850386664896775,
+      "confusion": [
+        [
+          11,
+          10
+        ],
+        [
+          3,
+          54
+        ]
+      ]
+    },
+    "training_seconds": 0.0613201999804005,
+    "cpu_seconds": 0.03125,
+    "batch_inference_seconds": 0.0002571800025179982,
+    "post_fit_rss_mib": 259.30078125,
+    "process_peak_mib": 267.9453125
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 14, 14))\n  (1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (2): GELU(approximate='none')\n  (3): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (4): GELU(approximate='none')\n  (5): AdaptiveAvgPool2d(output_size=3)\n  (6): Flatten(start_dim=1, end_dim=-1)\n  (7): Linear(in_features=576, out_features=192, bias=True)\n  (8): GELU(approximate='none')\n  (9): Dropout(p=0.15, inplace=False)\n  (10): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "parameters": 129793,
+    "epochs_run": 5,
+    "best_epoch": 1,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.05,
+    "test": {
+      "f1": 0.8444444444444444,
+      "precision": 0.7307692307692307,
+      "recall": 1.0,
+      "accuracy": 0.7307692307692307,
+      "auroc": 0.6908939014202172,
+      "average_precision": 0.8372942018217713,
+      "brier": 0.24893116242988128,
+      "confusion": [
+        [
+          0,
+          42
+        ],
+        [
+          0,
+          114
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.5739130434782609,
+      "precision": 0.4024390243902439,
+      "recall": 1.0,
+      "accuracy": 0.4024390243902439,
+      "auroc": 0.7124304267161409,
+      "average_precision": 0.6507472777623122,
+      "brier": 0.2488039451958694,
+      "confusion": [
+        [
+          0,
+          147
+        ],
+        [
+          0,
+          99
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.8444444444444444,
+      "precision": 0.7307692307692307,
+      "recall": 1.0,
+      "accuracy": 0.7307692307692307,
+      "auroc": 0.6658312447786132,
+      "average_precision": 0.8352037750410835,
+      "brier": 0.24920466275411554,
+      "confusion": [
+        [
+          0,
+          21
+        ],
+        [
+          0,
+          57
+        ]
+      ]
+    },
+    "training_seconds": 19.27130660007242,
+    "cpu_seconds": 4.859375,
+    "batch_inference_seconds": 0.04533625999465585,
+    "post_fit_rss_mib": 375.71484375,
+    "process_peak_mib": 376.16796875
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.017344173441734445,
+      "relative_pct": -2.0125786163522044
+    },
+    "precision": {
+      "absolute": -0.07226107226107226,
+      "relative_pct": -8.998548621190132
+    },
+    "recall": {
+      "absolute": 0.07017543859649122,
+      "relative_pct": 7.547169811320754
+    },
+    "accuracy": {
+      "absolute": -0.05128205128205132,
+      "relative_pct": -6.557377049180333
+    },
+    "auroc": {
+      "absolute": -0.1021303258145364,
+      "relative_pct": -12.87858835923098
+    },
+    "average_precision": {
+      "absolute": -0.06083025261839892,
+      "relative_pct": -6.773031545646573
+    },
+    "brier": {
+      "absolute": 0.05534841583970668,
+      "relative_pct": 28.591605819542554
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "study": {
+    "id": "F507",
+    "name": "Tejas Gokhale",
+    "selected": [
+      "Towards robust visual understanding: A paradigm shift in computer vision from recognition to reasoning",
+      "https://doi.org/10.1002/aaai.12194"
+    ],
+    "references": [
+      [
+        "Towards robust visual understanding: A paradigm shift in computer vision from recognition to reasoning",
+        "https://doi.org/10.1002/aaai.12194"
+      ],
+      [
+        "Vision beyond Pixels: Visual Reasoning via Blocksworld Abstractions",
+        "https://doi.org/10.24963/ijcai.2019/907"
+      ],
+      [
+        "TripletCLIP: Improving Compositional Reasoning of CLIP via Synthetic Vision-Language Negatives",
+        "https://papers.nips.cc/paper_files/paper/2024/hash/39781da4b5d05bc2908ce08e43bc6404-Abstract-Conference.html"
+      ]
+    ],
+    "dataset": "fashion",
+    "variant": "0:noise",
+    "title": "T-shirt recognition with test-only noise",
+    "scope": "The selected paper motivates robustness beyond standard recognition. Train on clean Fashion-MNIST and apply seeded noise only to test images. Semantic reasoning is outside scope."
+  },
+  "dataset": {
+    "source": "https://github.com/zalandoresearch/fashion-mnist",
+    "rows": 8200,
+    "features": 784,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 8200,
+      "class_counts": [
+        7401,
+        799
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 5100,
+        "class_counts": [
+          4608,
+          492
+        ]
+      },
+      "validation": {
+        "rows": 1300,
+        "class_counts": [
+          1171,
+          129
+        ]
+      },
+      "test": {
+        "rows": 1800,
+        "class_counts": [
+          1622,
+          178
+        ]
+      }
+    },
+    "preprocessing_seconds": 0.794733599992469,
+    "file_sha256": {
+      "train-images-idx3-ubyte.gz": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+      "train-labels-idx1-ubyte.gz": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845",
+      "t10k-images-idx3-ubyte.gz": "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073",
+      "t10k-labels-idx1-ubyte.gz": "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=0.1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 785,
+    "threshold": 0.75,
+    "test": {
+      "f1": 0.7653631284916201,
+      "precision": 0.7611111111111111,
+      "recall": 0.7696629213483146,
+      "accuracy": 0.9533333333333334,
+      "auroc": 0.9752663517089458,
+      "average_precision": 0.8330432151790922,
+      "brier": 0.04954194497906359,
+      "confusion": [
+        [
+          1579,
+          43
+        ],
+        [
+          41,
+          137
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.8347497639282342,
+      "precision": 0.7795414462081128,
+      "recall": 0.8983739837398373,
+      "accuracy": 0.9656862745098039,
+      "auroc": 0.9881793593326559,
+      "average_precision": 0.8744708333196882,
+      "brier": 0.03934638672925511,
+      "confusion": [
+        [
+          4483,
+          125
+        ],
+        [
+          50,
+          442
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.7697841726618705,
+      "precision": 0.7181208053691275,
+      "recall": 0.8294573643410853,
+      "accuracy": 0.9507692307692308,
+      "auroc": 0.9700779165756426,
+      "average_precision": 0.7801017039660337,
+      "brier": 0.05379198826497833,
+      "confusion": [
+        [
+          1129,
+          42
+        ],
+        [
+          22,
+          107
+        ]
+      ]
+    },
+    "training_seconds": 2.6106956000439823,
+    "cpu_seconds": 2.609375,
+    "batch_inference_seconds": 0.013876379979774357,
+    "post_fit_rss_mib": 291.515625,
+    "process_peak_mib": 404.00390625
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 28, 28))\n  (1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (2): GELU(approximate='none')\n  (3): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (4): GELU(approximate='none')\n  (5): AdaptiveAvgPool2d(output_size=3)\n  (6): Flatten(start_dim=1, end_dim=-1)\n  (7): Linear(in_features=576, out_features=192, bias=True)\n  (8): GELU(approximate='none')\n  (9): Dropout(p=0.15, inplace=False)\n  (10): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "parameters": 129793,
+    "epochs_run": 12,
+    "best_epoch": 9,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.775,
+    "test": {
+      "f1": 0.7018633540372671,
+      "precision": 0.7847222222222222,
+      "recall": 0.6348314606741573,
+      "accuracy": 0.9466666666666667,
+      "auroc": 0.9579309771540199,
+      "average_precision": 0.7353218449262487,
+      "brier": 0.06338276264539601,
+      "confusion": [
+        [
+          1591,
+          31
+        ],
+        [
+          65,
+          113
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.7651663405088063,
+      "precision": 0.7377358490566037,
+      "recall": 0.7947154471544715,
+      "accuracy": 0.9529411764705882,
+      "auroc": 0.9734197683773713,
+      "average_precision": 0.791374323972643,
+      "brier": 0.051333898036639514,
+      "confusion": [
+        [
+          4469,
+          139
+        ],
+        [
+          101,
+          391
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.7547169811320755,
+      "precision": 0.7352941176470589,
+      "recall": 0.7751937984496124,
+      "accuracy": 0.95,
+      "auroc": 0.9618228639140998,
+      "average_precision": 0.7865655562114171,
+      "brier": 0.05698513443471847,
+      "confusion": [
+        [
+          1135,
+          36
+        ],
+        [
+          29,
+          100
+        ]
+      ]
+    },
+    "training_seconds": 156.62498999992386,
+    "cpu_seconds": 151.796875,
+    "batch_inference_seconds": 1.3673834400251508,
+    "post_fit_rss_mib": 448.25390625,
+    "process_peak_mib": 497.19921875
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.06349977445435306,
+      "relative_pct": -8.296685859364379
+    },
+    "precision": {
+      "absolute": 0.023611111111111138,
+      "relative_pct": 3.1021897810219015
+    },
+    "recall": {
+      "absolute": -0.1348314606741573,
+      "relative_pct": -17.51824817518248
+    },
+    "accuracy": {
+      "absolute": -0.00666666666666671,
+      "relative_pct": -0.6993006993007038
+    },
+    "auroc": {
+      "absolute": -0.017335374554925953,
+      "relative_pct": -1.7775015537601
+    },
+    "average_precision": {
+      "absolute": -0.09772137025284344,
+      "relative_pct": -11.730648359201242
+    },
+    "brier": {
+      "absolute": 0.013840817666332418,
+      "relative_pct": 27.937574255878616
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "study": {
+    "id": "F638",
+    "name": "Christian Skalka",
+    "selected": [
+      "A Genetic Programming Approach to Cost-Sensitive Control in Resource Constrained Sensor Systems",
+      "https://doi.org/10.1145/2739480.2754751"
+    ],
+    "references": [
+      [
+        "A Genetic Programming Approach to Cost-Sensitive Control in Resource Constrained Sensor Systems",
+        "https://doi.org/10.1145/2739480.2754751"
+      ],
+      [
+        "SpartanRPC: Remote Procedure Call Authorization in Wireless Sensor Networks",
+        "https://doi.org/10.1145/2644809"
+      ],
+      [
+        "Methods for Host-based Intrusion Detection with Deep Learning",
+        "https://doi.org/10.1145/3461462"
+      ]
+    ],
+    "dataset": "energy",
+    "variant": "RH_out:12",
+    "title": "Forecast outdoor humidity over the next two hours",
+    "scope": "Resource-constrained sensing work motivates comparing prediction quality and compute on an environmental series. The run evaluates forecasting without implementing sensor control or genetic programming."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction",
+    "rows": 19700,
+    "features": 24,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 19700,
+      "class_counts": null
+    },
+    "partitions": {
+      "train": {
+        "rows": 11981,
+        "class_counts": null
+      },
+      "validation": {
+        "rows": 3707,
+        "class_counts": null
+      },
+      "test": {
+        "rows": 3940,
+        "class_counts": null
+      }
+    },
+    "preprocessing_seconds": 0.19018399994820356,
+    "file_sha256": {
+      "appliances-energy.csv": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d"
+    }
+  },
+  "baseline": {
+    "architecture": "Ridge(alpha=0.1)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 25,
+    "threshold": null,
+    "test": {
+      "mae": 2.6837015173493035,
+      "rmse": 3.5707718592285627,
+      "r2": 0.9632294120584642
+    },
+    "train": {
+      "mae": 2.001397509258788,
+      "rmse": 2.8391782057147417,
+      "r2": 0.9411998314571061
+    },
+    "validation": {
+      "mae": 2.6819063256830695,
+      "rmse": 3.7297182340946957,
+      "r2": 0.9336770732373607
+    },
+    "training_seconds": 0.02068770001642406,
+    "cpu_seconds": 0.03125,
+    "batch_inference_seconds": 0.0005286599975079298,
+    "post_fit_rss_mib": 270.125,
+    "process_peak_mib": 291.17578125
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 24))\n  (1): Conv1d(1, 64, kernel_size=(3,), stride=(1,), padding=(1,))\n  (2): GELU(approximate='none')\n  (3): Conv1d(64, 96, kernel_size=(5,), stride=(1,), padding=(2,))\n  (4): GELU(approximate='none')\n  (5): Flatten(start_dim=1, end_dim=-1)\n  (6): Linear(in_features=2304, out_features=128, bias=True)\n  (7): GELU(approximate='none')\n  (8): Linear(in_features=128, out_features=1, bias=True)\n)",
+    "parameters": 326241,
+    "epochs_run": 12,
+    "best_epoch": 8,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": null,
+    "test": {
+      "mae": 2.6825733465591663,
+      "rmse": 3.546218072769546,
+      "r2": 0.9637333664023906
+    },
+    "train": {
+      "mae": 1.9968159583618468,
+      "rmse": 2.7914283802546125,
+      "r2": 0.9431610240221884
+    },
+    "validation": {
+      "mae": 2.691832330482279,
+      "rmse": 3.7184009662962456,
+      "r2": 0.9340789564326276
+    },
+    "training_seconds": 26.90961980004795,
+    "cpu_seconds": 25.796875,
+    "batch_inference_seconds": 0.1850067200139165,
+    "post_fit_rss_mib": 352.45703125,
+    "process_peak_mib": 355.84375
+  },
+  "test_delta": {
+    "mae": {
+      "absolute": -0.0011281707901371618,
+      "relative_pct": -0.042037863854973635
+    },
+    "rmse": {
+      "absolute": -0.024553786459016624,
+      "relative_pct": -0.687632462308059
+    },
+    "r2": {
+      "absolute": 0.0005039543439263605,
+      "relative_pct": 0.05231924374582662
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

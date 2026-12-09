@@ -1,0 +1,251 @@
+{
+  "study": {
+    "id": "F482",
+    "name": "Antonios Anastasopoulos",
+    "selected": [
+      "Investigating Meta-Learning Algorithms for Low-Resource Natural Language Understanding Tasks",
+      "https://doi.org/10.18653/v1/D19-1112"
+    ],
+    "references": [
+      [
+        "Investigating Meta-Learning Algorithms for Low-Resource Natural Language Understanding Tasks",
+        "https://doi.org/10.18653/v1/D19-1112"
+      ],
+      [
+        "CMULAB: An Open-Source Framework for Training and Deployment of Natural Language Processing Models",
+        "https://doi.org/10.48550/arXiv.2404.02408"
+      ],
+      [
+        "Machine Translation into Low-resource Language Varieties",
+        "https://aclanthology.org/2021.acl-short.16"
+      ]
+    ],
+    "dataset": "audio",
+    "variant": "yes:low",
+    "title": "Speech command recognition with fewer labeled training examples",
+    "scope": "The low-resource NLU paper motivates a limited-label benchmark. Detect the spoken command yes in a fixed speaker-disjoint split. Speech command classification is a proxy for low-resource language understanding."
+  },
+  "dataset": {
+    "source": "https://www.tensorflow.org/tutorials/audio/simple_audio",
+    "rows": 4400,
+    "features": 320,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 4400,
+      "class_counts": [
+        3869,
+        531
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 495,
+        "class_counts": [
+          450,
+          45
+        ]
+      },
+      "validation": {
+        "rows": 921,
+        "class_counts": [
+          806,
+          115
+        ]
+      },
+      "test": {
+        "rows": 872,
+        "class_counts": [
+          764,
+          108
+        ]
+      }
+    },
+    "preprocessing_seconds": 42.25762339984067,
+    "file_sha256": {
+      "mini-speech-commands.zip": "49650f2341b26d886b46b3f4fb8fed59e30300b17550f1ee4a768b3106cf93a0"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=0.1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 321,
+    "threshold": 0.675,
+    "test": {
+      "f1": 0.5888324873096447,
+      "precision": 0.651685393258427,
+      "recall": 0.5370370370370371,
+      "accuracy": 0.9071100917431193,
+      "auroc": 0.9079649020748497,
+      "average_precision": 0.6257524951198392,
+      "brier": 0.10447268774785991,
+      "confusion": [
+        [
+          733,
+          31
+        ],
+        [
+          50,
+          58
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.7415730337078652,
+      "precision": 0.75,
+      "recall": 0.7333333333333333,
+      "accuracy": 0.9535353535353536,
+      "auroc": 0.9719012345679012,
+      "average_precision": 0.8534718340879176,
+      "brier": 0.08648995704590395,
+      "confusion": [
+        [
+          439,
+          11
+        ],
+        [
+          12,
+          33
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.6509433962264151,
+      "precision": 0.711340206185567,
+      "recall": 0.6,
+      "accuracy": 0.9196525515743756,
+      "auroc": 0.9068939475671594,
+      "average_precision": 0.6981596375488999,
+      "brier": 0.09999603014305804,
+      "confusion": [
+        [
+          778,
+          28
+        ],
+        [
+          46,
+          69
+        ]
+      ]
+    },
+    "training_seconds": 0.1098338000010699,
+    "cpu_seconds": 0.109375,
+    "batch_inference_seconds": 0.002351739956066012,
+    "post_fit_rss_mib": 282.94921875,
+    "process_peak_mib": 289.19140625
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 16, 20))\n  (1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (2): GELU(approximate='none')\n  (3): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (4): GELU(approximate='none')\n  (5): AdaptiveAvgPool2d(output_size=3)\n  (6): Flatten(start_dim=1, end_dim=-1)\n  (7): Linear(in_features=576, out_features=192, bias=True)\n  (8): GELU(approximate='none')\n  (9): Dropout(p=0.15, inplace=False)\n  (10): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "parameters": 129793,
+    "epochs_run": 12,
+    "best_epoch": 12,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.625,
+    "test": {
+      "f1": 0.5770750988142292,
+      "precision": 0.503448275862069,
+      "recall": 0.6759259259259259,
+      "accuracy": 0.8772935779816514,
+      "auroc": 0.882514058561179,
+      "average_precision": 0.6374955438939282,
+      "brier": 0.12816659080275403,
+      "confusion": [
+        [
+          692,
+          72
+        ],
+        [
+          35,
+          73
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.5179856115107914,
+      "precision": 0.3829787234042553,
+      "recall": 0.8,
+      "accuracy": 0.8646464646464647,
+      "auroc": 0.9095308641975309,
+      "average_precision": 0.589756373522995,
+      "brier": 0.1397186114660241,
+      "confusion": [
+        [
+          392,
+          58
+        ],
+        [
+          9,
+          36
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.656934306569343,
+      "precision": 0.5660377358490566,
+      "recall": 0.782608695652174,
+      "accuracy": 0.8979370249728555,
+      "auroc": 0.9035494659618081,
+      "average_precision": 0.6966521621026633,
+      "brier": 0.12463428771060155,
+      "confusion": [
+        [
+          737,
+          69
+        ],
+        [
+          25,
+          90
+        ]
+      ]
+    },
+    "training_seconds": 17.86581049999222,
+    "cpu_seconds": 11.078125,
+    "batch_inference_seconds": 0.2714442200027406,
+    "post_fit_rss_mib": 414.1328125,
+    "process_peak_mib": 415.25
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.01175738849541541,
+      "relative_pct": -1.9967289082731345
+    },
+    "precision": {
+      "absolute": -0.14823711739635803,
+      "relative_pct": -22.746730083234247
+    },
+    "recall": {
+      "absolute": 0.13888888888888884,
+      "relative_pct": 25.86206896551723
+    },
+    "accuracy": {
+      "absolute": -0.029816513761467878,
+      "relative_pct": -3.286978508217445
+    },
+    "auroc": {
+      "absolute": -0.025450843513670662,
+      "relative_pct": -2.803064684054558
+    },
+    "average_precision": {
+      "absolute": 0.011743048774088938,
+      "relative_pct": 1.8766283579644378
+    },
+    "brier": {
+      "absolute": 0.02369390305489412,
+      "relative_pct": 22.67951898785095
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

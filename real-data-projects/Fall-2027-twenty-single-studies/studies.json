@@ -1,0 +1,522 @@
+[
+  {
+    "id": "F550",
+    "name": "Sujoy Sikdar",
+    "selected": [
+      "Minimizing Time-to-Rank: A Learning and Recommendation Approach",
+      "https://doi.org/10.24963/ijcai.2019/195"
+    ],
+    "references": [
+      [
+        "Optimal Multi-Attribute Decision Making in Social Choice Problems",
+        "https://doi.org/10.24963/ijcai.2018/835"
+      ],
+      [
+        "Optimal Decision Making with CP-nets and PCP-nets",
+        "https://dl.acm.org/citation.cfm?id=3091422"
+      ],
+      [
+        "Minimizing Time-to-Rank: A Learning and Recommendation Approach",
+        "https://doi.org/10.24963/ijcai.2019/195"
+      ]
+    ],
+    "dataset": "shop",
+    "variant": "month",
+    "title": "Seasonal purchase ranking",
+    "scope": "The study asks how well a learned ranking of shopper outcomes travels to a later seasonal segment. This is a proxy for ranking performance; it does not model time-to-rank or social choice."
+  },
+  {
+    "id": "F552",
+    "name": "Shiqi Zhang",
+    "selected": [
+      "GTA: Supervised-Guided Reinforcement Learning for Text Classification with Large Language Models",
+      "https://aclanthology.org/2025.findings-emnlp.56/"
+    ],
+    "references": [
+      [
+        "GTA: Supervised-Guided Reinforcement Learning for Text Classification with Large Language Models",
+        "https://aclanthology.org/2025.findings-emnlp.56/"
+      ],
+      [
+        "HABIT: Chrono-Synergia Robust Progressive Learning Framework for Composed Image Retrieval",
+        "https://doi.org/10.1609/aaai.v40i8.37608"
+      ],
+      [
+        "Hybrid Disagreement-Diversity Active Learning for Bioacoustic Sound Event Detection",
+        "https://ieeexplore.ieee.org/document/11226784"
+      ]
+    ],
+    "dataset": "sms",
+    "variant": "length",
+    "title": "Text classification under length shift",
+    "scope": "The length-ordered split compares text classifiers on messages outside the training length range. No reinforcement learning or LLM inference is involved."
+  },
+  {
+    "id": "F554",
+    "name": "Tuhin Chakrabarty",
+    "selected": [
+      "AI-Slop to AI-Polish? Aligning Language Models through Edit-Based Writing Rewards and Test-time Computation",
+      "https://doi.org/10.48550/arXiv.2504.07532"
+    ],
+    "references": [
+      [
+        "Creativity Support in the Age of Large Language Models: An Empirical Study Involving Professional Writers",
+        "https://doi.org/10.1145/3635636.3656201"
+      ],
+      [
+        "AI-Slop to AI-Polish? Aligning Language Models through Edit-Based Writing Rewards and Test-time Computation",
+        "https://doi.org/10.48550/arXiv.2504.07532"
+      ],
+      [
+        "How do Humans and Language Models Reason About Creativity? A Comparative Analysis",
+        "https://escholarship.org/uc/item/07x4n2j6"
+      ]
+    ],
+    "dataset": "sms",
+    "variant": "drops",
+    "title": "Classification with reduced lexical evidence",
+    "scope": "Deterministically remove every third word, then deduplicate by the resulting text. Spam classification is an editing-related stress test; the target does not measure writing quality."
+  },
+  {
+    "id": "F556",
+    "name": "Paul Fodor",
+    "selected": [
+      "MLRegTest: A Benchmark for the Machine Learning of Regular Languages",
+      "https://jmlr.org/papers/v25/23-0518.html"
+    ],
+    "references": [
+      [
+        "Knowledge Authoring for Rule-Based Reasoning",
+        "https://doi.org/10.1007/978-3-030-02671-4_28"
+      ],
+      [
+        "Knowledge Authoring for Rules and Actions",
+        "https://doi.org/10.48550/arXiv.2305.07763"
+      ],
+      [
+        "MLRegTest: A Benchmark for the Machine Learning of Regular Languages",
+        "https://jmlr.org/papers/v25/23-0518.html"
+      ]
+    ],
+    "dataset": "sms",
+    "variant": "shape",
+    "title": "How far can surface patterns classify text?",
+    "scope": "Replace letters and digits with their character categories and retain whitespace and punctuation. This tests form-based prediction on real text rather than formal-language recognition."
+  },
+  {
+    "id": "F557",
+    "name": "Zhaozheng Yin",
+    "selected": [
+      "Pseudo-Label Guided Contrastive Learning for Semi-Supervised Medical Image Segmentation",
+      "https://doi.org/10.1109/CVPR52729.2023.01895"
+    ],
+    "references": [
+      [
+        "Semi-supervised Domain Adaptive Medical Image Segmentation Through Consistency Regularized Disentangled Contrastive Learning",
+        "https://doi.org/10.1007/978-3-031-43901-8_25"
+      ],
+      [
+        "Pseudo-Label Guided Contrastive Learning for Semi-Supervised Medical Image Segmentation",
+        "https://doi.org/10.1109/CVPR52729.2023.01895"
+      ],
+      [
+        "MVCM: Enhancing Multi-View and Cross-Modality Alignment for Medical Visual Question Answering and Medical Image-Text Retrieval",
+        "https://openaccess.thecvf.com/content/CVPR2025W/MULA2025/html/Zou_MVCM_Enhancing_Multi-View_and_Cross-Modality_Alignment_for_Medical_Visual_Question_CVPRW_2025_paper.html"
+      ]
+    ],
+    "dataset": "breast",
+    "variant": 1,
+    "title": "Breast ultrasound classification with a missing image region",
+    "scope": "Zero a fixed central region for all partitions and compare a spatial network against a linear baseline. This is image classification and does not reproduce segmentation or domain adaptation."
+  },
+  {
+    "id": "F558",
+    "name": "Steven Skiena",
+    "selected": [
+      "Chapter Captor: Text Segmentation in Novels",
+      "https://aclanthology.org/2020.emnlp-main.672/"
+    ],
+    "references": [
+      [
+        "Chapter Captor: Text Segmentation in Novels",
+        "https://aclanthology.org/2020.emnlp-main.672/"
+      ],
+      [
+        "Statistical methodology for ribosomal frameshift detection",
+        "https://doi.org/10.1145/3535508.3545529"
+      ],
+      [
+        "Subset Node Representation Learning over Large Dynamic Graphs",
+        "https://doi.org/10.1145/3447548.3467393"
+      ]
+    ],
+    "dataset": "sms",
+    "variant": "prefix",
+    "title": "Classification from a message prefix",
+    "scope": "Retain up to eight words per message and deduplicate before splitting. This measures information loss under truncation. Novel-chapter segmentation is outside the task."
+  },
+  {
+    "id": "F559",
+    "name": "Mark Zhao",
+    "selected": [
+      "cedar: Optimized and Unified Machine Learning Input Data Pipelines",
+      "https://www.vldb.org/pvldb/vol18/p488-zhao.pdf"
+    ],
+    "references": [
+      [
+        "cedar: Optimized and Unified Machine Learning Input Data Pipelines",
+        "https://www.vldb.org/pvldb/vol18/p488-zhao.pdf"
+      ],
+      [
+        "RecD: Deduplication for End-to-End Deep Learning Recommendation Model Training Infrastructure",
+        "https://proceedings.mlsys.org/paper_files/paper/2023/hash/f9b15fec25182f2d70af68a39546d60e-Abstract-mlsys2023.html"
+      ],
+      [
+        "Understanding data storage and ingestion for large-scale deep recommendation model training: industrial product",
+        "https://doi.org/10.1145/3470496.3533044"
+      ]
+    ],
+    "dataset": "shop",
+    "variant": "return",
+    "title": "Purchase prediction across visitor types",
+    "scope": "Remove PageValues and deduplicate sessions. Use non-returning visitors to train and validate, and reserve returning visitors. This tests representation under a population change, with input preparation timed separately. It does not measure training-pipeline throughput improvements."
+  },
+  {
+    "id": "F560",
+    "name": "Alvaro Velasquez",
+    "selected": [
+      "Zero-Shot Detection of Out-of-Context Objects Using Foundation Models",
+      "https://doi.org/10.1109/WACV61041.2025.00890"
+    ],
+    "references": [
+      [
+        "Combining AI Control Systems and Human Decision Support via Robustness and Criticality",
+        "https://doi.org/10.48550/arXiv.2407.03210"
+      ],
+      [
+        "Data-Driven Robust Multi-Agent Reinforcement Learning",
+        "https://doi.org/10.1109/MLSP55214.2022.9943500"
+      ],
+      [
+        "Zero-Shot Detection of Out-of-Context Objects Using Foundation Models",
+        "https://doi.org/10.1109/WACV61041.2025.00890"
+      ]
+    ],
+    "dataset": "digits",
+    "variant": 4,
+    "title": "Digit recognition with an occluded corner",
+    "scope": "Apply identical fixed corner occlusion to both model families. Recognition of handwritten digit 4 is a simple visual robustness proxy and does not measure contextual object detection."
+  },
+  {
+    "id": "F561",
+    "name": "Hui Guan",
+    "selected": [
+      "A Data Augmentation Method Based on Sub-tree Exchange for Low-Resource Neural Machine Translation",
+      "https://doi.org/10.1007/978-981-99-4752-2_53"
+    ],
+    "references": [
+      [
+        "A Data Augmentation Method Based on Sub-tree Exchange for Low-Resource Neural Machine Translation",
+        "https://doi.org/10.1007/978-981-99-4752-2_53"
+      ],
+      [
+        "Overcoming extrapolation challenges of deep learning by incorporating physics in protein sequence-function modeling",
+        "https://doi.org/10.1371/journal.pcbi.1013728"
+      ],
+      [
+        "Automatic Requirement Dependency Extraction Based on Integrated Active Learning Strategies",
+        "https://doi.org/10.1007/s11633-023-1420-1"
+      ]
+    ],
+    "dataset": "sms",
+    "variant": "suffix",
+    "title": "Text classification from partial messages",
+    "scope": "Retain only the final half of each message to study incomplete text inputs. There is no subtree-exchange augmentation or translation accuracy measurement."
+  },
+  {
+    "id": "F563",
+    "name": "David Jensen",
+    "selected": [
+      "Challenges in Understanding Modality Conflict in Vision-Language Models",
+      "https://doi.org/10.48550/arXiv.2509.02805"
+    ],
+    "references": [
+      [
+        "Challenges in Understanding Modality Conflict in Vision-Language Models",
+        "https://doi.org/10.48550/arXiv.2509.02805"
+      ],
+      [
+        "A new lower bound on graph gonality",
+        "https://doi.org/10.1016/j.dam.2021.11.003"
+      ],
+      [
+        "Fault Adaptive Mission Planning: Increasing Useful-Life and Reducing Downtime Through Condition-Based Decision-Making",
+        "https://doi.org/10.1115/1.4047354"
+      ]
+    ],
+    "dataset": "breast",
+    "variant": 2,
+    "title": "Ultrasound prediction under changes in image quality",
+    "scope": "Train and validate on clean images and evaluate on an official test split with fixed Gaussian noise. This studies image degradation. There is no second modality or evidence-conflict manipulation."
+  },
+  {
+    "id": "F564",
+    "name": "Cameron Musco",
+    "selected": [
+      "Query Efficient Structured Matrix Learning",
+      "https://doi.org/10.48550/arXiv.2507.19290"
+    ],
+    "references": [
+      [
+        "Intervention Efficient Algorithms for Approximate Learning of Causal Graphs",
+        "https://proceedings.mlr.press/v132/addanki21a.html"
+      ],
+      [
+        "Near-Optimal Consistency-Robustness Trade-Offs for Learning-Augmented Online Knapsack Problems",
+        "https://openreview.net/forum?id=AhumZOmTDf"
+      ],
+      [
+        "Query Efficient Structured Matrix Learning",
+        "https://doi.org/10.48550/arXiv.2507.19290"
+      ]
+    ],
+    "dataset": "pixel",
+    "variant": 0,
+    "title": "Prediction of masked pixels from neighboring observations",
+    "scope": "Mask two central pixels and train to recover one target using the remaining pixels. Compare nonlinear prediction with fixed spatial interpolation. This is a supervised matrix-recovery proxy without an adaptive query budget."
+  },
+  {
+    "id": "F565",
+    "name": "Scott Niekum",
+    "selected": [
+      "Learning from Corrective Demonstrations",
+      "https://doi.org/10.1109/HRI.2019.8673287"
+    ],
+    "references": [
+      [
+        "Learning from Corrective Demonstrations",
+        "https://doi.org/10.1109/HRI.2019.8673287"
+      ],
+      [
+        "Extrapolating Beyond Suboptimal Demonstrations via Inverse Reinforcement Learning from Observations",
+        "https://proceedings.mlr.press/v97/brown19a.html"
+      ],
+      [
+        "Better-than-Demonstrator Imitation Learning via Automatically-Ranked Demonstrations",
+        "https://proceedings.mlr.press/v100/brown20a.html"
+      ]
+    ],
+    "dataset": "har",
+    "variant": 1,
+    "title": "Walking recognition with incomplete inertial inputs",
+    "scope": "Use the official subject split, select validation subjects from the training group, and mask a fixed share of feature entries. This tests inference from observations without collecting demonstrations or training a policy."
+  },
+  {
+    "id": "F568",
+    "name": "Parisa Kordjamshidi",
+    "selected": [
+      "Representation, Learning and Reasoning on Spatial Language for Downstream NLP Tasks",
+      "https://aclanthology.org/2020.emnlp-tutorials.5/"
+    ],
+    "references": [
+      [
+        "Spatial and Temporal Reasoning with LLMs for Natural Language Comprehension and Grounding",
+        "https://ceur-ws.org/Vol-3475/keynote1.pdf"
+      ],
+      [
+        "Representation, Learning and Reasoning on Spatial Language for Downstream NLP Tasks",
+        "https://aclanthology.org/2020.emnlp-tutorials.5/"
+      ],
+      [
+        "Complex Reasoning over Vision and Language -Leveraging Neurosymbolic AI",
+        "https://doi.org/10.1609/aaai.v40i46.41326"
+      ]
+    ],
+    "dataset": "sms",
+    "variant": "order",
+    "title": "Classification after changing word order",
+    "scope": "Apply a fixed within-message word order permutation as an input stress test. This tests lexical ordering effects. It does not measure spatial reasoning or verify temporal relations."
+  },
+  {
+    "id": "F571",
+    "name": "Karthik Nandakumar",
+    "selected": [
+      "Parameter-Efficient Multimodal Adaptation for Certified Robustness of Medical Vision-Language Models",
+      "https://doi.org/10.1007/978-3-031-98688-8_21"
+    ],
+    "references": [
+      [
+        "Parameter-Efficient Multimodal Adaptation for Certified Robustness of Medical Vision-Language Models",
+        "https://doi.org/10.1007/978-3-031-98688-8_21"
+      ],
+      [
+        "PromptSmooth: Certifying Robustness of Medical Vision-Language Models via Prompt Learning",
+        "https://doi.org/10.1007/978-3-031-72390-2_65"
+      ],
+      [
+        "On Self-Supervised Learning and Prompt Tuning of Vision Transformers for Cross-sensor Fingerprint Presentation Attack Detection",
+        "https://doi.org/10.1109/IJCB57857.2023.10448619"
+      ]
+    ],
+    "dataset": "breast",
+    "variant": 3,
+    "title": "Breast ultrasound under downsampling",
+    "scope": "Downsample 28-by-28 images to 14-by-14 by averaging neighboring pixels. This is an image-only characterization of a fixed quality change and makes no certified robustness claim."
+  },
+  {
+    "id": "F572",
+    "name": "Arun Ross",
+    "selected": [
+      "ATM: A distributed, collaborative, scalable system for automated machine learning",
+      "https://doi.org/10.1109/BigData.2017.8257923"
+    ],
+    "references": [
+      [
+        "ATM: A distributed, collaborative, scalable system for automated machine learning",
+        "https://doi.org/10.1109/BigData.2017.8257923"
+      ],
+      [
+        "Beyond Mortality: Advancements in Post-Mortem Iris Recognition through Data Collection and Computer-Aided Forensic Examination",
+        "https://doi.org/10.48550/arXiv.2603.26976"
+      ],
+      [
+        "Task-conditioned Ensemble of Expert Models for Continuous Learning",
+        "https://openaccess.thecvf.com/content/CVPR2025W/DG-EBF/html/Sharma_Task-conditioned_Ensemble_of_Expert_Models_for_Continuous_Learning_CVPRW_2025_paper.html"
+      ]
+    ],
+    "dataset": "gas",
+    "variant": 2,
+    "title": "Gas classification across chronological batches",
+    "scope": "Fit on early batches, tune on batch 7 and evaluate on batches 8–10. The held-out study compares prediction under batch drift. It does not implement distributed AutoML."
+  },
+  {
+    "id": "F573",
+    "name": "Barbara Di Eugenio",
+    "selected": [
+      "Early Risk Prediction with Temporally and Contextually Grounded Clinical Language Processing",
+      "https://doi.org/10.48550/arXiv.2511.22038"
+    ],
+    "references": [
+      [
+        "Early Risk Prediction with Temporally and Contextually Grounded Clinical Language Processing",
+        "https://doi.org/10.48550/arXiv.2511.22038"
+      ],
+      [
+        "DeepZensols: Deep Natural Language Processing Framework",
+        "https://arxiv.org/abs/2109.03383"
+      ],
+      [
+        "Robust Natural Language Processing for Urban Trip Planning",
+        "https://doi.org/10.1080/08839514.2015.1082280"
+      ]
+    ],
+    "dataset": "ecg",
+    "variant": 0,
+    "title": "Normal-label prediction on patient-disjoint ECG features",
+    "scope": "Join PTB-XL records and features by record ID and train and test on published patient-separated folds. This is an ECG signal benchmark. There is no clinical text, early-risk outcome, or diagnostic deployment evaluation."
+  },
+  {
+    "id": "F581",
+    "name": "Jason Wiese",
+    "selected": [
+      "Ask the Users: A Case Study of Leveraging User-Centered Design for Designing Just-in-Time Adaptive Interventions (JITAIs)",
+      "https://doi.org/10.1145/3534612"
+    ],
+    "references": [
+      [
+        "The Impact of Spinal Cord Injury on Participation in Human-Centered Research",
+        "https://doi.org/10.1145/3461778.3462122"
+      ],
+      [
+        "It Made Me Feel So Much More at Home Here: Patient Perspectives on Smart Home Technology Deployed at Scale in a Rehabilitation Hospital",
+        "https://doi.org/10.1145/3544548.3580757"
+      ],
+      [
+        "Ask the Users: A Case Study of Leveraging User-Centered Design for Designing Just-in-Time Adaptive Interventions (JITAIs)",
+        "https://doi.org/10.1145/3534612"
+      ]
+    ],
+    "dataset": "har",
+    "variant": 6,
+    "title": "Detection of lying versus other observed activities",
+    "scope": "Predict the source activity label from participant-disjoint inertial observations. This is a controlled context-detection proxy. There is no adaptive intervention or patient benefit measurement."
+  },
+  {
+    "id": "F582",
+    "name": "Trevor Cohen",
+    "selected": [
+      "Retrieval augmentation of large language models for lay language generation",
+      "https://doi.org/10.1016/j.jbi.2023.104580"
+    ],
+    "references": [
+      [
+        "Retrieval augmentation of large language models for lay language generation",
+        "https://doi.org/10.1016/j.jbi.2023.104580"
+      ],
+      [
+        "A Tale of Two Perplexities: Sensitivity of Neural Language Models to Lexical Retrieval Deficits in Dementia of the Alzheimer's Type",
+        "https://aclanthology.org/2020.acl-main.176/"
+      ],
+      [
+        "Perplexity and proximity: Large language model perplexity complements semantic distance metrics for the detection of incoherent speech",
+        "https://doi.org/10.1016/j.jbi.2025.104899"
+      ]
+    ],
+    "dataset": "sms",
+    "variant": "short",
+    "title": "Classification with a strict token budget",
+    "scope": "Restrict the representation to the first four tokens and check classification on held-out messages. This measures performance with sparse lexical evidence. It does not generate or evaluate lay summaries."
+  },
+  {
+    "id": "F584",
+    "name": "Alessandro Roncone",
+    "selected": [
+      "Toward Human-Like Robot Learning",
+      "https://doi.org/10.1007/978-3-319-91947-8_8"
+    ],
+    "references": [
+      [
+        "Toward Human-Like Robot Learning",
+        "https://doi.org/10.1007/978-3-319-91947-8_8"
+      ],
+      [
+        "Compact Real-time Avoidance on a Humanoid Robot for Human-robot Interaction",
+        "https://doi.org/10.1145/3171221.3171245"
+      ],
+      [
+        "Contact Anticipation for Physical Human-Robot Interaction with Robotic Manipulators using Onboard Proximity Sensors",
+        "https://doi.org/10.1109/IROS51168.2021.9636130"
+      ]
+    ],
+    "dataset": "har",
+    "variant": 2,
+    "title": "Activity recognition when consecutive features are unavailable",
+    "scope": "Use the disjoint smartphone participant split with a seeded block mask in each window. This evaluates prediction from incomplete inertial observations. It does not train a robot or characterize contact."
+  },
+  {
+    "id": "F586",
+    "name": "Tamara Sumner",
+    "selected": [
+      "Opening the Black Box: Investigating Student Understanding of Data Displays Using Programmable Sensor Technology",
+      "https://doi.org/10.1145/3372782.3406268"
+    ],
+    "references": [
+      [
+        "Opening the Black Box: Investigating Student Understanding of Data Displays Using Programmable Sensor Technology",
+        "https://doi.org/10.1145/3372782.3406268"
+      ],
+      [
+        "Researchers and Practitioners Co-Designing for Expansive Science Learning and Educational Equity",
+        "https://repository.isls.org/handle/1/383"
+      ],
+      [
+        "HugBot: A soft robot designed to give human-like hugs",
+        "https://doi.org/10.1145/3311927.3325332"
+      ]
+    ],
+    "dataset": "energy",
+    "variant": 6,
+    "title": "Forecasting the near-term mean of indoor humidity",
+    "scope": "Use a chronological split and an embargo between overlapping windows. The public environmental series is a sensor-data proxy. No student learning or visualization study was conducted."
+  }
+]

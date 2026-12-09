@@ -1,0 +1,252 @@
+{
+  "study": {
+    "id": "F440",
+    "name": "Morteza Hashemi",
+    "selected": [
+      "pFedWN: A Personalized Federated Learning Framework for D2D Wireless Networks With Heterogeneous Data",
+      "https://doi.org/10.1109/TON.2026.3662326"
+    ],
+    "references": [
+      [
+        "An Efficient Distributed Multi-Agent Reinforcement Learning for EV Charging Network Control",
+        "https://doi.org/10.1109/Allerton58177.2023.10313469"
+      ],
+      [
+        "pFedWN: A Personalized Federated Learning Framework for D2D Wireless Networks With Heterogeneous Data",
+        "https://doi.org/10.1109/TON.2026.3662326"
+      ],
+      [
+        "Personalized Federated Learning-Driven Beamforming Optimization for Integrated Sensing and Communication Systems",
+        "https://doi.org/10.1109/CCNC65079.2026.11366459"
+      ]
+    ],
+    "dataset": "har",
+    "variant": 2,
+    "title": "Upstairs activity recognition using acceleration-derived features",
+    "scope": "Personalized federated learning motivates group shift evaluation. Training is centralized, so it measures generalization rather than federated personalization. Restrict inputs to acceleration-derived features. The wearable loader also masks a contiguous feature block to represent partial measurement availability.",
+    "setting": "acc_only"
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+    "rows": 10299,
+    "features": 345,
+    "missing_cells_before_imputation": 403798,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 10299,
+      "class_counts": [
+        8755,
+        1544
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 5585,
+        "class_counts": [
+          4774,
+          811
+        ]
+      },
+      "validation": {
+        "rows": 1767,
+        "class_counts": [
+          1505,
+          262
+        ]
+      },
+      "test": {
+        "rows": 2947,
+        "class_counts": [
+          2476,
+          471
+        ]
+      }
+    },
+    "preprocessing_seconds": 2.986805399879813,
+    "file_sha256": {
+      "uci-har-240.zip": "2045e435c955214b38145fb5fa00776c72814f01b203fec405152dac7d5bfeb0"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=0.1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 346,
+    "threshold": 0.85,
+    "test": {
+      "f1": 0.8374269005847953,
+      "precision": 0.9322916666666666,
+      "recall": 0.7600849256900213,
+      "accuracy": 0.9528333898880217,
+      "auroc": 0.9898799172694813,
+      "average_precision": 0.9402186617434977,
+      "brier": 0.029392922478337066,
+      "confusion": [
+        [
+          2450,
+          26
+        ],
+        [
+          113,
+          358
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.975,
+      "precision": 0.9885931558935361,
+      "recall": 0.9617755856966708,
+      "accuracy": 0.9928379588182632,
+      "auroc": 0.9997778761551085,
+      "average_precision": 0.9986719568890667,
+      "brier": 0.007835013935398552,
+      "confusion": [
+        [
+          4765,
+          9
+        ],
+        [
+          31,
+          780
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.9037037037037037,
+      "precision": 0.8776978417266187,
+      "recall": 0.9312977099236641,
+      "accuracy": 0.9705715902659876,
+      "auroc": 0.9925008242245948,
+      "average_precision": 0.9477921625054857,
+      "brier": 0.03500197963389522,
+      "confusion": [
+        [
+          1471,
+          34
+        ],
+        [
+          18,
+          244
+        ]
+      ]
+    },
+    "training_seconds": 1.1485705999657512,
+    "cpu_seconds": 1.09375,
+    "batch_inference_seconds": 0.010288320016115904,
+    "post_fit_rss_mib": 276.83984375,
+    "process_peak_mib": 405.7578125
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=345, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 263201,
+    "epochs_run": 5,
+    "best_epoch": 1,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.825,
+    "test": {
+      "f1": 0.8681318681318682,
+      "precision": 0.8997722095671982,
+      "recall": 0.8386411889596603,
+      "accuracy": 0.9592806243637597,
+      "auroc": 0.9877670648844619,
+      "average_precision": 0.9296958975569667,
+      "brier": 0.03270298791744597,
+      "confusion": [
+        [
+          2432,
+          44
+        ],
+        [
+          76,
+          395
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.9463171036204744,
+      "precision": 0.9582806573957017,
+      "recall": 0.9346485819975339,
+      "accuracy": 0.984601611459266,
+      "auroc": 0.998405873987593,
+      "average_precision": 0.9916940130838892,
+      "brier": 0.013903516036630552,
+      "confusion": [
+        [
+          4741,
+          33
+        ],
+        [
+          53,
+          758
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.8460176991150442,
+      "precision": 0.7887788778877888,
+      "recall": 0.9122137404580153,
+      "accuracy": 0.9507640067911715,
+      "auroc": 0.9838883112272071,
+      "average_precision": 0.9162866636560725,
+      "brier": 0.05319223662621503,
+      "confusion": [
+        [
+          1441,
+          64
+        ],
+        [
+          23,
+          239
+        ]
+      ]
+    },
+    "training_seconds": 8.97980900015682,
+    "cpu_seconds": 7.0625,
+    "batch_inference_seconds": 0.06704462002962827,
+    "post_fit_rss_mib": 352.2109375,
+    "process_peak_mib": 405.7578125
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": 0.03070496754707286,
+      "relative_pct": 3.6665848118362145
+    },
+    "precision": {
+      "absolute": -0.03251945709946846,
+      "relative_pct": -3.4881205380435447
+    },
+    "recall": {
+      "absolute": 0.07855626326963905,
+      "relative_pct": 10.335195530726255
+    },
+    "accuracy": {
+      "absolute": 0.0064472344757380284,
+      "relative_pct": 0.6766381766381756
+    },
+    "auroc": {
+      "absolute": -0.002112852385019459,
+      "relative_pct": -0.21344532282740147
+    },
+    "average_precision": {
+      "absolute": -0.010522764186530975,
+      "relative_pct": -1.1191826555556823
+    },
+    "brier": {
+      "absolute": 0.003310065439108903,
+      "relative_pct": 11.261436971939284
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

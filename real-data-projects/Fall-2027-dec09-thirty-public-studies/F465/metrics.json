@@ -1,0 +1,251 @@
+{
+  "study": {
+    "id": "F465",
+    "name": "Amy McGovern",
+    "selected": [
+      "Comparing Explanation Methods for Traditional Machine Learning Models Part 2: Quantifying Model Explainability Faithfulness and Improvements with Dimensionality Reduction",
+      "https://doi.org/10.48550/arXiv.2211.10378"
+    ],
+    "references": [
+      [
+        "Comparing Explanation Methods for Traditional Machine Learning Models Part 2: Quantifying Model Explainability Faithfulness and Improvements with Dimensionality Reduction",
+        "https://doi.org/10.48550/arXiv.2211.10378"
+      ],
+      [
+        "Day-Ahead Hail Prediction Integrating Machine Learning with Storm-Scale Numerical Weather Models",
+        "https://doi.org/10.1609/aaai.v29i2.19053"
+      ],
+      [
+        "Machine Learning Estimation of Maximum Vertical Velocity from Radar",
+        "https://doi.org/10.48550/arXiv.2310.09392"
+      ]
+    ],
+    "dataset": "bike",
+    "variant": "peak",
+    "title": "Detect high rental demand using historical weather and calendar data",
+    "scope": "The explanation-methods paper motivates comparing simple and nonlinear models of weather-dependent outcomes. This evaluates prediction quality without comparing attribution algorithms."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+    "rows": 17303,
+    "features": 11,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 17303,
+      "class_counts": [
+        13244,
+        4059
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 10530,
+        "class_counts": [
+          8955,
+          1575
+        ]
+      },
+      "validation": {
+        "rows": 3264,
+        "class_counts": [
+          2020,
+          1244
+        ]
+      },
+      "test": {
+        "rows": 3461,
+        "class_counts": [
+          2245,
+          1216
+        ]
+      }
+    },
+    "preprocessing_seconds": 0.19762959983199835,
+    "file_sha256": {
+      "bike-sharing.zip": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=0.1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 12,
+    "threshold": 0.575,
+    "test": {
+      "f1": 0.6044711951848667,
+      "precision": 0.6333333333333333,
+      "recall": 0.578125,
+      "accuracy": 0.7341808725801792,
+      "auroc": 0.7682646377915837,
+      "average_precision": 0.6415723875839331,
+      "brier": 0.19371093643501378,
+      "confusion": [
+        [
+          1838,
+          407
+        ],
+        [
+          513,
+          703
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.4491620111731844,
+      "precision": 0.34655172413793106,
+      "recall": 0.638095238095238,
+      "accuracy": 0.7659069325735992,
+      "auroc": 0.7809576985456382,
+      "average_precision": 0.3573527823118188,
+      "brier": 0.19260302297223078,
+      "confusion": [
+        [
+          7060,
+          1895
+        ],
+        [
+          570,
+          1005
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.6409028727770177,
+      "precision": 0.5577380952380953,
+      "recall": 0.7532154340836013,
+      "accuracy": 0.6783088235294118,
+      "auroc": 0.7368461685396835,
+      "average_precision": 0.6035838467609402,
+      "brier": 0.2351077412110676,
+      "confusion": [
+        [
+          1277,
+          743
+        ],
+        [
+          307,
+          937
+        ]
+      ]
+    },
+    "training_seconds": 0.08078680001199245,
+    "cpu_seconds": 0.078125,
+    "batch_inference_seconds": 0.000879159988835454,
+    "post_fit_rss_mib": 267.59375,
+    "process_peak_mib": 274.83984375
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=11, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 209761,
+    "epochs_run": 12,
+    "best_epoch": 10,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.22499999999999998,
+    "test": {
+      "f1": 0.8335564480142793,
+      "precision": 0.911219512195122,
+      "recall": 0.7680921052631579,
+      "accuracy": 0.8922276798613118,
+      "auroc": 0.96075745809401,
+      "average_precision": 0.9338373677153314,
+      "brier": 0.10049077996197098,
+      "confusion": [
+        [
+          2154,
+          91
+        ],
+        [
+          282,
+          934
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.6814332247557003,
+      "precision": 0.5178217821782178,
+      "recall": 0.9961904761904762,
+      "accuracy": 0.8606837606837607,
+      "auroc": 0.984039952850673,
+      "average_precision": 0.9110744036807152,
+      "brier": 0.06773550122055302,
+      "confusion": [
+        [
+          7494,
+          1461
+        ],
+        [
+          6,
+          1569
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.8693548387096774,
+      "precision": 0.872168284789644,
+      "recall": 0.8665594855305466,
+      "accuracy": 0.9007352941176471,
+      "auroc": 0.9653938906752412,
+      "average_precision": 0.9489092273782186,
+      "brier": 0.07792246220231483,
+      "confusion": [
+        [
+          1862,
+          158
+        ],
+        [
+          166,
+          1078
+        ]
+      ]
+    },
+    "training_seconds": 21.676965200109407,
+    "cpu_seconds": 19.609375,
+    "batch_inference_seconds": 0.059241480007767675,
+    "post_fit_rss_mib": 340.5390625,
+    "process_peak_mib": 341.76953125
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": 0.2290852528294126,
+      "relative_pct": 37.898456478037964
+    },
+    "precision": {
+      "absolute": 0.2778861788617887,
+      "relative_pct": 43.87676508344032
+    },
+    "recall": {
+      "absolute": 0.18996710526315785,
+      "relative_pct": 32.85917496443811
+    },
+    "accuracy": {
+      "absolute": 0.15804680728113263,
+      "relative_pct": 21.526957890594254
+    },
+    "auroc": {
+      "absolute": 0.19249282030242632,
+      "relative_pct": 25.05553566226305
+    },
+    "average_precision": {
+      "absolute": 0.29226498013139834,
+      "relative_pct": 45.5544823604434
+    },
+    "brier": {
+      "absolute": -0.0932201564730428,
+      "relative_pct": -48.12333169651283
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

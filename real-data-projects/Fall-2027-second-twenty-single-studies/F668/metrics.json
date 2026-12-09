@@ -1,0 +1,137 @@
+{
+  "study": {
+    "id": "F668",
+    "name": "Sen Lin",
+    "selected": [
+      "Two-stage progressive residual learning network for rain streak removal",
+      "https://doi.org/10.1007/s11760-025-04430-y"
+    ],
+    "references": [
+      [
+        "More Than Memory Savings: Zeroth-Order Optimization Mitigates Forgetting in Continual Learning",
+        "https://doi.org/10.48550/arXiv.2510.21019"
+      ],
+      [
+        "Two-stage progressive residual learning network for rain streak removal",
+        "https://doi.org/10.1007/s11760-025-04430-y"
+      ],
+      [
+        "Towards Fast Safe Online Reinforcement Learning via Policy Finetuning",
+        "https://openreview.net/forum?id=1SO7vmLFUq"
+      ]
+    ],
+    "dataset": "pixel",
+    "variant": 2,
+    "title": "Recovery of a center pixel under streak corruption",
+    "scope": "Add stripe noise to neighboring measurements while preserving the target value. This is a limited restoration proxy for rain removal. There are no outdoor photographs, video, or full-frame restoration metrics."
+  },
+  "dataset": {
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+    "rows": 1797,
+    "features": 64,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 1797,
+      "class_counts": null
+    },
+    "partitions": {
+      "train": {
+        "rows": 1077,
+        "class_counts": null
+      },
+      "validation": {
+        "rows": 270,
+        "class_counts": null
+      },
+      "test": {
+        "rows": 450,
+        "class_counts": null
+      }
+    },
+    "preprocessing_seconds": 0.025771799962967634,
+    "file_sha256": {}
+  },
+  "baseline": {
+    "architecture": "Ridge(alpha=1)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 1,
+    "parameters": 65,
+    "threshold": null,
+    "test": {
+      "mae": 0.16947052806615828,
+      "rmse": 0.21391813451494082,
+      "r2": 0.6947904837433878
+    },
+    "train": {
+      "mae": 0.15985829805818663,
+      "rmse": 0.20349004394814046,
+      "r2": 0.7168526017179121
+    },
+    "validation": {
+      "mae": 0.15970071537627115,
+      "rmse": 0.20041604263252147,
+      "r2": 0.7321729816951466
+    },
+    "training_seconds": 0.011179500026628375,
+    "cpu_seconds": 0.015625,
+    "batch_inference_seconds": 0.0002657600212842226,
+    "post_fit_rss_mib": 260.51171875,
+    "process_peak_mib": 260.515625
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 8, 8))\n  (1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (2): GELU(approximate='none')\n  (3): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (4): GELU(approximate='none')\n  (5): AdaptiveAvgPool2d(output_size=3)\n  (6): Flatten(start_dim=1, end_dim=-1)\n  (7): Linear(in_features=576, out_features=192, bias=True)\n  (8): GELU(approximate='none')\n  (9): Dropout(p=0.15, inplace=False)\n  (10): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "parameters": 129793,
+    "epochs_run": 12,
+    "best_epoch": 12,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": null,
+    "test": {
+      "mae": 0.2000288392437829,
+      "rmse": 0.2491097242353489,
+      "r2": 0.5861106731603405
+    },
+    "train": {
+      "mae": 0.19826134079124713,
+      "rmse": 0.2455759353884481,
+      "r2": 0.5876197494653914
+    },
+    "validation": {
+      "mae": 0.1923860233139109,
+      "rmse": 0.24478579233423436,
+      "r2": 0.6004585549572572
+    },
+    "training_seconds": 7.326928999973461,
+    "cpu_seconds": 6.34375,
+    "batch_inference_seconds": 0.024636940006166695,
+    "post_fit_rss_mib": 348.99609375,
+    "process_peak_mib": 349.0
+  },
+  "test_delta": {
+    "mae": {
+      "absolute": 0.030558311177624614,
+      "relative_pct": 18.031637433557293
+    },
+    "rmse": {
+      "absolute": 0.03519158972040809,
+      "relative_pct": 16.45096139240602
+    },
+    "r2": {
+      "absolute": -0.10867981058304732,
+      "relative_pct": -15.64209831969818
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

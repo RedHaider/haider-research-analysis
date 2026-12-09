@@ -1,0 +1,93 @@
+{
+  "test": {
+    "f1": 0.8290972830850132,
+    "precision": 0.8874296435272045,
+    "recall": 0.7779605263157895,
+    "accuracy": 0.8873158046807281,
+    "auroc": 0.957048191888407,
+    "average_precision": 0.9302344969015437,
+    "brier": 0.10179932389869358,
+    "confusion": [
+      [
+        2125,
+        120
+      ],
+      [
+        270,
+        946
+      ]
+    ]
+  },
+  "validation": {
+    "f1": 0.8685426291474171,
+    "precision": 0.909410729991205,
+    "recall": 0.8311897106109325,
+    "accuracy": 0.9041053921568627,
+    "auroc": 0.9659985753398492,
+    "average_precision": 0.949360922072789,
+    "brier": 0.0820794852357097,
+    "confusion": [
+      [
+        1917,
+        103
+      ],
+      [
+        210,
+        1034
+      ]
+    ]
+  },
+  "train": {
+    "f1": 0.6960567124501551,
+    "precision": 0.5345355563116706,
+    "recall": 0.9974603174603175,
+    "accuracy": 0.8697056030389364,
+    "auroc": 0.9866360018788829,
+    "average_precision": 0.9248170855331546,
+    "brier": 0.05273644751238847,
+    "confusion": [
+      [
+        7587,
+        1368
+      ],
+      [
+        4,
+        1571
+      ]
+    ]
+  },
+  "threshold": 0.2,
+  "hyperparameters": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 1,
+    "learning_rate": 0.08,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 70,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "validation_leaf_grid": [
+    7,
+    15,
+    31
+  ],
+  "training_seconds": 0.8963796000462025,
+  "cpu_seconds": 0.890625,
+  "batch_inference_seconds": 0.02654361999593675,
+  "post_fit_rss_mib": 167.66796875,
+  "process_peak_mib": 931.60546875
+}

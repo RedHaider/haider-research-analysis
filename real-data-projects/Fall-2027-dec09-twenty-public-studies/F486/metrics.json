@@ -1,0 +1,251 @@
+{
+  "study": {
+    "id": "F486",
+    "name": "Jessica Lin",
+    "selected": [
+      "RandomAD: A Random Kernel-Based Anomaly Detector for Time Series",
+      "https://doi.org/10.1007/978-3-032-05962-8_10"
+    ],
+    "references": [
+      [
+        "RandomAD: A Random Kernel-Based Anomaly Detector for Time Series",
+        "https://doi.org/10.1007/978-3-032-05962-8_10"
+      ],
+      [
+        "Developer Productivity for Humans, Part 7: Software Quality",
+        "https://doi.org/10.1109/MS.2023.3324830"
+      ],
+      [
+        "Interactive Dialogue Agents via Reinforcement Learning on Hindsight Regenerations",
+        "https://doi.org/10.48550/arXiv.2411.05194"
+      ]
+    ],
+    "dataset": "spike",
+    "variant": "T_out:low",
+    "title": "Predict low-temperature events on an ordered holdout",
+    "scope": "RandomAD motivates testing unusual sequential behavior. The event is a negative deviation from the mean of the previous six readings, with an early-training tenth-percentile cutoff and ordered holdouts. This is a supervised forecast proxy."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction",
+    "rows": 19711,
+    "features": 24,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 19711,
+      "class_counts": [
+        17055,
+        2656
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 11998,
+        "class_counts": [
+          10798,
+          1200
+        ]
+      },
+      "validation": {
+        "rows": 3720,
+        "class_counts": [
+          3055,
+          665
+        ]
+      },
+      "test": {
+        "rows": 3943,
+        "class_counts": [
+          3154,
+          789
+        ]
+      }
+    },
+    "preprocessing_seconds": 0.7028395000379533,
+    "file_sha256": {
+      "appliances-energy.csv": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=10, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 10,
+    "parameters": 25,
+    "threshold": 0.7999999999999999,
+    "test": {
+      "f1": 0.9440203562340967,
+      "precision": 0.9476372924648787,
+      "recall": 0.9404309252217997,
+      "accuracy": 0.977681968044636,
+      "auroc": 0.995726753321069,
+      "average_precision": 0.9846704453652488,
+      "brier": 0.039507783686423256,
+      "confusion": [
+        [
+          3113,
+          41
+        ],
+        [
+          47,
+          742
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.9195020746887966,
+      "precision": 0.915702479338843,
+      "recall": 0.9233333333333333,
+      "accuracy": 0.98383063843974,
+      "auroc": 0.994300487744644,
+      "average_precision": 0.9553279590819609,
+      "brier": 0.031131606323906783,
+      "confusion": [
+        [
+          10696,
+          102
+        ],
+        [
+          92,
+          1108
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.922272047832586,
+      "precision": 0.9167904903417533,
+      "recall": 0.9278195488721804,
+      "accuracy": 0.9720430107526882,
+      "auroc": 0.9907298524543765,
+      "average_precision": 0.9657053693943736,
+      "brier": 0.04892315721469047,
+      "confusion": [
+        [
+          2999,
+          56
+        ],
+        [
+          48,
+          617
+        ]
+      ]
+    },
+    "training_seconds": 0.34779169992543757,
+    "cpu_seconds": 0.359375,
+    "batch_inference_seconds": 0.0004902600310742855,
+    "post_fit_rss_mib": 270.1171875,
+    "process_peak_mib": 291.2421875
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 24))\n  (1): Conv1d(1, 64, kernel_size=(3,), stride=(1,), padding=(1,))\n  (2): GELU(approximate='none')\n  (3): Conv1d(64, 96, kernel_size=(5,), stride=(1,), padding=(2,))\n  (4): GELU(approximate='none')\n  (5): Flatten(start_dim=1, end_dim=-1)\n  (6): Linear(in_features=2304, out_features=128, bias=True)\n  (7): GELU(approximate='none')\n  (8): Linear(in_features=128, out_features=1, bias=True)\n)",
+    "parameters": 326241,
+    "epochs_run": 12,
+    "best_epoch": 12,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.85,
+    "test": {
+      "f1": 0.9182782283218964,
+      "precision": 0.9041769041769042,
+      "recall": 0.9328263624841572,
+      "accuracy": 0.9667765660664469,
+      "auroc": 0.9940791784307532,
+      "average_precision": 0.9784185724727721,
+      "brier": 0.062487407523015855,
+      "confusion": [
+        [
+          3076,
+          78
+        ],
+        [
+          53,
+          736
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.8739569609134826,
+      "precision": 0.9238625812441968,
+      "recall": 0.8291666666666667,
+      "accuracy": 0.9760793465577596,
+      "auroc": 0.9934660739643143,
+      "average_precision": 0.9493819170535397,
+      "brier": 0.028304475860674146,
+      "confusion": [
+        [
+          10716,
+          82
+        ],
+        [
+          205,
+          995
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.9048689138576779,
+      "precision": 0.9014925373134328,
+      "recall": 0.9082706766917293,
+      "accuracy": 0.9658602150537634,
+      "auroc": 0.9890267403369308,
+      "average_precision": 0.9592323221232094,
+      "brier": 0.05706274275645704,
+      "confusion": [
+        [
+          2989,
+          66
+        ],
+        [
+          61,
+          604
+        ]
+      ]
+    },
+    "training_seconds": 42.70383969997056,
+    "cpu_seconds": 34.96875,
+    "batch_inference_seconds": 0.2584819599986076,
+    "post_fit_rss_mib": 352.80859375,
+    "process_peak_mib": 356.1953125
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.02574212791220032,
+      "relative_pct": -2.726861528165694
+    },
+    "precision": {
+      "absolute": -0.043460388287974494,
+      "relative_pct": -4.58618383146685
+    },
+    "recall": {
+      "absolute": -0.0076045627376425395,
+      "relative_pct": -0.8086253369272188
+    },
+    "accuracy": {
+      "absolute": -0.010905401978189122,
+      "relative_pct": -1.115434500648501
+    },
+    "auroc": {
+      "absolute": -0.0016475748903157506,
+      "relative_pct": -0.16546455991270279
+    },
+    "average_precision": {
+      "absolute": -0.006251872892476751,
+      "relative_pct": -0.634920335215069
+    },
+    "brier": {
+      "absolute": 0.0229796238365926,
+      "relative_pct": 58.16480119204836
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

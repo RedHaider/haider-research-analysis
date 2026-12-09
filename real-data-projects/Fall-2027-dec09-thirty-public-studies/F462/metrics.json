@@ -1,0 +1,253 @@
+{
+  "study": {
+    "id": "F462",
+    "name": "Sina Khanmohammadi",
+    "selected": [
+      "A Gaussian mixture model based discretization algorithm for associative classification of medical data",
+      "https://doi.org/10.1016/j.eswa.2016.03.046"
+    ],
+    "references": [
+      [
+        "A Gaussian mixture model based discretization algorithm for associative classification of medical data",
+        "https://doi.org/10.1016/j.eswa.2016.03.046"
+      ],
+      [
+        "SINDyG: sparse identification of nonlinear dynamical systems from graph-structured data, with applications to Stuart-Landau oscillator networks",
+        "https://doi.org/10.1093/comnet/cnaf029"
+      ],
+      [
+        "MSGCN: Multiplex Spatial Graph Convolution Network for Interlayer Link Weight Prediction",
+        "https://doi.org/10.48550/arXiv.2504.17749"
+      ]
+    ],
+    "dataset": "ecg",
+    "variant": "AFIB",
+    "title": "Recover recorded atrial fibrillation from ECG timing descriptors",
+    "scope": "Medical data discretization motivates prediction from structured features. This tests ECG morphology with a common split and does not reproduce rule mining. Use waveform timing descriptors and exclude explicit heart rate and amplitude measurements. Evaluation holds out patients.",
+    "setting": "timing_ecg"
+  },
+  "dataset": {
+    "source": "https://physionet.org/content/ptb-xl/1.0.3/",
+    "rows": 21799,
+    "features": 108,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 21799,
+      "class_counts": [
+        20285,
+        1514
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 17418,
+        "class_counts": [
+          16207,
+          1211
+        ]
+      },
+      "validation": {
+        "rows": 2183,
+        "class_counts": [
+          2032,
+          151
+        ]
+      },
+      "test": {
+        "rows": 2198,
+        "class_counts": [
+          2046,
+          152
+        ]
+      }
+    },
+    "preprocessing_seconds": 5.572264299960807,
+    "file_sha256": {
+      "ptbxl-features.csv": "cd805ec672c305d0d5079bb87c83d629b91cf3534ce18d3717a960998d5e8b29",
+      "ptbxl-records.csv": "7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=0.1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 109,
+    "threshold": 0.85,
+    "test": {
+      "f1": 0.8082595870206489,
+      "precision": 0.732620320855615,
+      "recall": 0.9013157894736842,
+      "accuracy": 0.9704276615104641,
+      "auroc": 0.9581822040438339,
+      "average_precision": 0.7101624540848306,
+      "brier": 0.03623553255557471,
+      "confusion": [
+        [
+          1996,
+          50
+        ],
+        [
+          15,
+          137
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.8276353276353277,
+      "precision": 0.7276142767689417,
+      "recall": 0.9595375722543352,
+      "accuracy": 0.9722126535767597,
+      "auroc": 0.9851625927302926,
+      "average_precision": 0.760526573808514,
+      "brier": 0.03363539153769584,
+      "confusion": [
+        [
+          15772,
+          435
+        ],
+        [
+          49,
+          1162
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.8023598820058997,
+      "precision": 0.723404255319149,
+      "recall": 0.9006622516556292,
+      "accuracy": 0.9693082913421897,
+      "auroc": 0.970579991656672,
+      "average_precision": 0.7199722411121615,
+      "brier": 0.03680465333518578,
+      "confusion": [
+        [
+          1980,
+          52
+        ],
+        [
+          15,
+          136
+        ]
+      ]
+    },
+    "training_seconds": 0.6905555000994354,
+    "cpu_seconds": 0.640625,
+    "batch_inference_seconds": 0.0042192799970507625,
+    "post_fit_rss_mib": 289.01953125,
+    "process_peak_mib": 799.80078125
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=108, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 225281,
+    "epochs_run": 9,
+    "best_epoch": 5,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.95,
+    "test": {
+      "f1": 0.8,
+      "precision": 0.723404255319149,
+      "recall": 0.8947368421052632,
+      "accuracy": 0.9690627843494085,
+      "auroc": 0.9588831867057673,
+      "average_precision": 0.7704116758631498,
+      "brier": 0.04223130562047308,
+      "confusion": [
+        [
+          1994,
+          52
+        ],
+        [
+          16,
+          136
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.8199288256227758,
+      "precision": 0.7204502814258912,
+      "recall": 0.9512799339388934,
+      "accuracy": 0.9709495923757033,
+      "auroc": 0.9897118345606849,
+      "average_precision": 0.8297524545975095,
+      "brier": 0.03685304096657961,
+      "confusion": [
+        [
+          15760,
+          447
+        ],
+        [
+          59,
+          1152
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.7988505747126436,
+      "precision": 0.7055837563451777,
+      "recall": 0.9205298013245033,
+      "accuracy": 0.9679340357306458,
+      "auroc": 0.967241030922459,
+      "average_precision": 0.8054244583875463,
+      "brier": 0.045212989999930835,
+      "confusion": [
+        [
+          1974,
+          58
+        ],
+        [
+          12,
+          139
+        ]
+      ]
+    },
+    "training_seconds": 20.74239780008793,
+    "cpu_seconds": 19.28125,
+    "batch_inference_seconds": 0.03644924000836909,
+    "post_fit_rss_mib": 348.8046875,
+    "process_peak_mib": 799.80078125
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.008259587020648884,
+      "relative_pct": -1.0218978102189678
+    },
+    "precision": {
+      "absolute": -0.009216065536466034,
+      "relative_pct": -1.257959310451933
+    },
+    "recall": {
+      "absolute": -0.006578947368421018,
+      "relative_pct": -0.7299270072992662
+    },
+    "accuracy": {
+      "absolute": -0.0013648771610555999,
+      "relative_pct": -0.14064697609002383
+    },
+    "auroc": {
+      "absolute": 0.0007009826619334136,
+      "relative_pct": 0.07315755385301916
+    },
+    "average_precision": {
+      "absolute": 0.06024922177831926,
+      "relative_pct": 8.483864703317918
+    },
+    "brier": {
+      "absolute": 0.005995773064898367,
+      "relative_pct": 16.54666743396859
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

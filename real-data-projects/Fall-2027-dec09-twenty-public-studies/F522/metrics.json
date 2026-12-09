@@ -1,0 +1,251 @@
+{
+  "study": {
+    "id": "F522",
+    "name": "Jian Huang",
+    "selected": [
+      "Learning to Predict: Collaborative Cloud-Edge Multi-Time-Scale Attention Model for Industrial Wireless Channel Prediction",
+      "https://doi.org/10.1109/TCCN.2025.3584880"
+    ],
+    "references": [
+      [
+        "Learning to Predict: Collaborative Cloud-Edge Multi-Time-Scale Attention Model for Industrial Wireless Channel Prediction",
+        "https://doi.org/10.1109/TCCN.2025.3584880"
+      ],
+      [
+        "Adaptive cooperation in large-scale MARL via dynamic grouping and cooperation switching",
+        "https://doi.org/10.1016/j.eswa.2026.132180"
+      ],
+      [
+        "Enhancing doctor-patient communication using large language models for pathology report interpretation",
+        "https://doi.org/10.1186/s12911-024-02838-z"
+      ]
+    ],
+    "dataset": "gas",
+    "variant": 4,
+    "title": "Sensor recognition under time-ordered acquisition shift",
+    "scope": "The industrial wireless prediction paper motivates evaluation under temporal change. The public gas sensor label is a measurement-stream proxy. No wireless channels are estimated."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/224/gas+sensor+array+drift+dataset",
+    "rows": 13910,
+    "features": 128,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 13910,
+      "class_counts": [
+        11974,
+        1936
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 5933,
+        "class_counts": [
+          5449,
+          484
+        ]
+      },
+      "validation": {
+        "rows": 3907,
+        "class_counts": [
+          3130,
+          777
+        ]
+      },
+      "test": {
+        "rows": 4070,
+        "class_counts": [
+          3395,
+          675
+        ]
+      }
+    },
+    "preprocessing_seconds": 1.6514367000199854,
+    "file_sha256": {
+      "gas-sensor-drift.zip": "91e8f466f202e7a093d657673ce47311c3e90416f7df3057966058961c351fe4"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=10, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 10,
+    "parameters": 129,
+    "threshold": 0.1,
+    "test": {
+      "f1": 0.04086845466155811,
+      "precision": 0.14814814814814814,
+      "recall": 0.023703703703703703,
+      "accuracy": 0.8154791154791154,
+      "auroc": 0.7201488027055036,
+      "average_precision": 0.2505786385401244,
+      "brier": 0.16917786899985082,
+      "confusion": [
+        [
+          3303,
+          92
+        ],
+        [
+          659,
+          16
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.9236641221374046,
+      "precision": 0.8581560283687943,
+      "recall": 1.0,
+      "accuracy": 0.9865160964099107,
+      "auroc": 0.9999943123994243,
+      "average_precision": 0.999936034582297,
+      "brier": 0.0012154747971572972,
+      "confusion": [
+        [
+          5369,
+          80
+        ],
+        [
+          0,
+          484
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.6364172068355922,
+      "precision": 0.5869565217391305,
+      "recall": 0.694980694980695,
+      "accuracy": 0.8420783209623752,
+      "auroc": 0.8802977783808454,
+      "average_precision": 0.6211250368977563,
+      "brier": 0.11798196587061203,
+      "confusion": [
+        [
+          2750,
+          380
+        ],
+        [
+          237,
+          540
+        ]
+      ]
+    },
+    "training_seconds": 0.6960477000102401,
+    "cpu_seconds": 0.6875,
+    "batch_inference_seconds": 0.005415919981896877,
+    "post_fit_rss_mib": 274.77734375,
+    "process_peak_mib": 309.58203125
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=128, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 228481,
+    "epochs_run": 6,
+    "best_epoch": 2,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.05,
+    "test": {
+      "f1": 0.3683113273106324,
+      "precision": 0.3468586387434555,
+      "recall": 0.3925925925925926,
+      "accuracy": 0.7766584766584766,
+      "auroc": 0.8044405171003108,
+      "average_precision": 0.3819213465793759,
+      "brier": 0.14689733477919178,
+      "confusion": [
+        [
+          2896,
+          499
+        ],
+        [
+          410,
+          265
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.7986798679867987,
+      "precision": 0.6648351648351648,
+      "recall": 1.0,
+      "accuracy": 0.9588740940502275,
+      "auroc": 0.9995013870161937,
+      "average_precision": 0.9950430047470602,
+      "brier": 0.008001390894526565,
+      "confusion": [
+        [
+          5205,
+          244
+        ],
+        [
+          0,
+          484
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.541958041958042,
+      "precision": 0.4952076677316294,
+      "recall": 0.5984555984555985,
+      "accuracy": 0.7988226260557972,
+      "auroc": 0.8797803051796662,
+      "average_precision": 0.6313961294245031,
+      "brier": 0.1594057615737107,
+      "confusion": [
+        [
+          2656,
+          474
+        ],
+        [
+          312,
+          465
+        ]
+      ]
+    },
+    "training_seconds": 9.271190600004047,
+    "cpu_seconds": 8.015625,
+    "batch_inference_seconds": 0.09236663999035954,
+    "post_fit_rss_mib": 345.8984375,
+    "process_peak_mib": 347.9296875
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": 0.32744287264907423,
+      "relative_pct": 801.2117790132033
+    },
+    "precision": {
+      "absolute": 0.19871049059530738,
+      "relative_pct": 134.12958115183247
+    },
+    "recall": {
+      "absolute": 0.3688888888888889,
+      "relative_pct": 1556.25
+    },
+    "accuracy": {
+      "absolute": -0.0388206388206388,
+      "relative_pct": -4.760470021090687
+    },
+    "auroc": {
+      "absolute": 0.0842917143948072,
+      "relative_pct": 11.704763526389879
+    },
+    "average_precision": {
+      "absolute": 0.13134270803925147,
+      "relative_pct": 52.41576409084845
+    },
+    "brier": {
+      "absolute": -0.022280534220659037,
+      "relative_pct": -13.16988702622722
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "study": {
+    "id": "F594",
+    "name": "Mike Kirby",
+    "selected": [
+      "Functional Bayesian Tucker Decomposition for Continuous-indexed Tensor Data",
+      "https://openreview.net/forum?id=ZWyZeqE928"
+    ],
+    "references": [
+      [
+        "Functional Bayesian Tucker Decomposition for Continuous-indexed Tensor Data",
+        "https://openreview.net/forum?id=ZWyZeqE928"
+      ],
+      [
+        "HyResPINNs: A Hybrid Residual Physics-Informed Neural Network Architecture Designed to Balance Expressiveness and Trainability",
+        "https://openreview.net/forum?id=et9WkjkqAw"
+      ],
+      [
+        "Streaming Factor Trajectory Learning for Temporal Tensor Decomposition",
+        "https://papers.nips.cc/paper_files/paper/2023/hash/b231d91e700c465dfdd6116d091a4194-Abstract-Conference.html"
+      ]
+    ],
+    "dataset": "pixel",
+    "variant": 0,
+    "title": "Reconstruct a hidden pixel region in handwritten images",
+    "scope": "Hide a fixed central patch and predict one withheld pixel from the remaining image. This exercises observed-entry recovery without Bayesian tensor decomposition or uncertainty claims."
+  },
+  "dataset": {
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+    "rows": 1797,
+    "features": 64,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 1797,
+      "class_counts": null
+    },
+    "partitions": {
+      "train": {
+        "rows": 1077,
+        "class_counts": null
+      },
+      "validation": {
+        "rows": 270,
+        "class_counts": null
+      },
+      "test": {
+        "rows": 450,
+        "class_counts": null
+      }
+    },
+    "preprocessing_seconds": 0.027712299954146147,
+    "file_sha256": {}
+  },
+  "baseline": {
+    "architecture": "Ridge(alpha=0.1)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 65,
+    "threshold": null,
+    "test": {
+      "mae": 0.25623715625868904,
+      "rmse": 0.30542965517112936,
+      "r2": 0.37780678768709175
+    },
+    "train": {
+      "mae": 0.24132681999808678,
+      "rmse": 0.2929647396601836,
+      "r2": 0.4131096744296736
+    },
+    "validation": {
+      "mae": 0.23150294643861277,
+      "rmse": 0.28886990146547353,
+      "r2": 0.44359117682396965
+    },
+    "training_seconds": 0.008524599950760603,
+    "cpu_seconds": 0.015625,
+    "batch_inference_seconds": 0.00010087999980896711,
+    "post_fit_rss_mib": 260.9140625,
+    "process_peak_mib": 260.91796875
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 8, 8))\n  (1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (2): GELU(approximate='none')\n  (3): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (4): GELU(approximate='none')\n  (5): AdaptiveAvgPool2d(output_size=3)\n  (6): Flatten(start_dim=1, end_dim=-1)\n  (7): Linear(in_features=576, out_features=192, bias=True)\n  (8): GELU(approximate='none')\n  (9): Dropout(p=0.15, inplace=False)\n  (10): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "parameters": 129793,
+    "epochs_run": 12,
+    "best_epoch": 12,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": null,
+    "test": {
+      "mae": 0.25853080352147423,
+      "rmse": 0.30760489792481577,
+      "r2": 0.3689128199516739
+    },
+    "train": {
+      "mae": 0.2482614237451952,
+      "rmse": 0.3020985141414056,
+      "r2": 0.3759442016918223
+    },
+    "validation": {
+      "mae": 0.2371122489372889,
+      "rmse": 0.29419822205435053,
+      "r2": 0.42287550283268727
+    },
+    "training_seconds": 7.833545899949968,
+    "cpu_seconds": 6.484375,
+    "batch_inference_seconds": 0.04212283999659121,
+    "post_fit_rss_mib": 348.68359375,
+    "process_peak_mib": 348.85546875
+  },
+  "test_delta": {
+    "mae": {
+      "absolute": 0.0022936472627851923,
+      "relative_pct": 0.895126724115529
+    },
+    "rmse": {
+      "absolute": 0.0021752427536864127,
+      "relative_pct": 0.7121910779972052
+    },
+    "r2": {
+      "absolute": -0.00889396773541784,
+      "relative_pct": -2.3541048031101095
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

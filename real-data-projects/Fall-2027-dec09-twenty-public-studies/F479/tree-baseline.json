@@ -1,0 +1,93 @@
+{
+  "test": {
+    "f1": 0.7151898734177216,
+    "precision": 0.6996904024767802,
+    "recall": 0.7313915857605178,
+    "accuracy": 0.954349480091301,
+    "auroc": 0.9432704073181548,
+    "average_precision": 0.7632400351880242,
+    "brier": 0.06591240955199451,
+    "confusion": [
+      [
+        3537,
+        97
+      ],
+      [
+        83,
+        226
+      ]
+    ]
+  },
+  "validation": {
+    "f1": 0.7806191117092867,
+    "precision": 0.7591623036649214,
+    "recall": 0.8033240997229917,
+    "accuracy": 0.9561827956989247,
+    "auroc": 0.9609747327847046,
+    "average_precision": 0.80576995937982,
+    "brier": 0.06562937111034174,
+    "confusion": [
+      [
+        3267,
+        92
+      ],
+      [
+        71,
+        290
+      ]
+    ]
+  },
+  "train": {
+    "f1": 0.7330811265237495,
+    "precision": 0.7194719471947195,
+    "recall": 0.7472150814053128,
+    "accuracy": 0.9470745124187364,
+    "auroc": 0.9741163550591121,
+    "average_precision": 0.814295493592883,
+    "brier": 0.06316373675100675,
+    "confusion": [
+      [
+        10491,
+        340
+      ],
+      [
+        295,
+        872
+      ]
+    ]
+  },
+  "threshold": 0.825,
+  "hyperparameters": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 1,
+    "learning_rate": 0.08,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 70,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "validation_leaf_grid": [
+    7,
+    15,
+    31
+  ],
+  "training_seconds": 1.501557799987495,
+  "cpu_seconds": 1.484375,
+  "batch_inference_seconds": 0.03711588000878692,
+  "post_fit_rss_mib": 277.3125,
+  "process_peak_mib": 296.24609375
+}

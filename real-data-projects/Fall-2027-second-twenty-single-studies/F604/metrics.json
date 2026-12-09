@@ -1,0 +1,139 @@
+{
+  "study": {
+    "id": "F604",
+    "name": "Wolfgang Banzhaf",
+    "selected": [
+      "Adaptive complexity knee point selection in multi-objective genetic programming for improving generalization of evolutionary feature construction in regression",
+      "https://doi.org/10.1007/s10710-025-09525-6"
+    ],
+    "references": [
+      [
+        "Adaptive complexity knee point selection in multi-objective genetic programming for improving generalization of evolutionary feature construction in regression",
+        "https://doi.org/10.1007/s10710-025-09525-6"
+      ],
+      [
+        "Modular Multitree Genetic Programming for Evolutionary Feature Construction for Regression",
+        "https://doi.org/10.1109/TEVC.2023.3318638"
+      ],
+      [
+        "Bias-Variance Decomposition: An Effective Tool to Improve Generalization of Genetic Programming-based Evolutionary Feature Construction for Regression",
+        "https://doi.org/10.1145/3638529.3654075"
+      ]
+    ],
+    "dataset": "energy",
+    "variant": "lights:3",
+    "title": "Short-horizon household lighting demand prediction",
+    "scope": "Test generalization of nonlinear features on a chronological regression holdout. The experiment does not implement evolutionary feature search or its complexity objective."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction",
+    "rows": 19709,
+    "features": 24,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 19709,
+      "class_counts": null
+    },
+    "partitions": {
+      "train": {
+        "rows": 12192,
+        "class_counts": null
+      },
+      "validation": {
+        "rows": 3521,
+        "class_counts": null
+      },
+      "test": {
+        "rows": 3942,
+        "class_counts": null
+      }
+    },
+    "preprocessing_seconds": 0.18328070000279695,
+    "file_sha256": {
+      "appliances-energy.csv": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d"
+    }
+  },
+  "baseline": {
+    "architecture": "Ridge(alpha=10)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 10,
+    "parameters": 25,
+    "threshold": null,
+    "test": {
+      "mae": 1.9255378653147128,
+      "rmse": 3.231986349084145,
+      "r2": 0.5708217811481706
+    },
+    "train": {
+      "mae": 2.840690604358103,
+      "rmse": 4.603078515289678,
+      "r2": 0.6715852024633882
+    },
+    "validation": {
+      "mae": 2.247243613690282,
+      "rmse": 3.6038669886410757,
+      "r2": 0.5630281209729092
+    },
+    "training_seconds": 0.016439300030469894,
+    "cpu_seconds": 0.0,
+    "batch_inference_seconds": 0.0002889000112190843,
+    "post_fit_rss_mib": 267.09765625,
+    "process_peak_mib": 288.19921875
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 24))\n  (1): Conv1d(1, 64, kernel_size=(3,), stride=(1,), padding=(1,))\n  (2): GELU(approximate='none')\n  (3): Conv1d(64, 96, kernel_size=(5,), stride=(1,), padding=(2,))\n  (4): GELU(approximate='none')\n  (5): Flatten(start_dim=1, end_dim=-1)\n  (6): Linear(in_features=2304, out_features=128, bias=True)\n  (7): GELU(approximate='none')\n  (8): Linear(in_features=128, out_features=1, bias=True)\n)",
+    "parameters": 326241,
+    "epochs_run": 6,
+    "best_epoch": 2,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": null,
+    "test": {
+      "mae": 1.7590476792616307,
+      "rmse": 3.14737040207228,
+      "r2": 0.5930000552507404
+    },
+    "train": {
+      "mae": 2.7066111200124885,
+      "rmse": 4.532643407020654,
+      "r2": 0.6815589417112136
+    },
+    "validation": {
+      "mae": 2.152481384398325,
+      "rmse": 3.601926778708559,
+      "r2": 0.5634984984665214
+    },
+    "training_seconds": 19.42560550000053,
+    "cpu_seconds": 18.4375,
+    "batch_inference_seconds": 0.21649984000250697,
+    "post_fit_rss_mib": 352.73828125,
+    "process_peak_mib": 352.7421875
+  },
+  "test_delta": {
+    "mae": {
+      "absolute": -0.16649018605308208,
+      "relative_pct": -8.646424931553899
+    },
+    "rmse": {
+      "absolute": -0.08461594701186526,
+      "relative_pct": -2.6180787253585724
+    },
+    "r2": {
+      "absolute": 0.022178274102569784,
+      "relative_pct": 3.885323727128919
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

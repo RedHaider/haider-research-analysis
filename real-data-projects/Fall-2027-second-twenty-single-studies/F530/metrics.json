@@ -1,0 +1,252 @@
+{
+  "study": {
+    "id": "F530",
+    "name": "Sha Lai",
+    "selected": [
+      "An Exploration of Machine Learning Methods for Predicting Post-stroke Aphasia Recovery",
+      "https://doi.org/10.1145/3453892.3461319"
+    ],
+    "references": [
+      [
+        "An Exploration of Machine Learning Methods for Predicting Post-stroke Aphasia Recovery",
+        "https://doi.org/10.1145/3453892.3461319"
+      ],
+      [
+        "A machine learning approach for predicting post-stroke aphasia recovery: a pilot study",
+        "https://doi.org/10.1145/3389189.3389204"
+      ],
+      [
+        "Fusion Approaches to Predict Post-stroke Aphasia Severity from Multimodal Neuroimaging Data",
+        "https://doi.org/10.1109/ICCVW60793.2023.00279"
+      ]
+    ],
+    "dataset": "ecg",
+    "variant": "STTC",
+    "title": "Clinical signal classification under a held-out patient split",
+    "scope": "The source compares models for aphasia recovery. This study borrows its clinical prediction setup using public ECG morphology measurements and a positive target defined from a prespecified set of ST/T-related diagnostic codes. It does not predict stroke or language recovery."
+  },
+  "dataset": {
+    "source": "https://physionet.org/content/ptb-xl/1.0.3/",
+    "rows": 21799,
+    "features": 782,
+    "missing_cells_before_imputation": 11690,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 21799,
+      "class_counts": [
+        16110,
+        5689
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 17418,
+        "class_counts": [
+          12880,
+          4538
+        ]
+      },
+      "validation": {
+        "rows": 2183,
+        "class_counts": [
+          1607,
+          576
+        ]
+      },
+      "test": {
+        "rows": 2198,
+        "class_counts": [
+          1623,
+          575
+        ]
+      }
+    },
+    "preprocessing_seconds": 9.607475899974816,
+    "file_sha256": {
+      "ptbxl-features.csv": "cd805ec672c305d0d5079bb87c83d629b91cf3534ce18d3717a960998d5e8b29",
+      "ptbxl-records.csv": "7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=0.1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 783,
+    "threshold": 0.5499999999999999,
+    "test": {
+      "f1": 0.749793559042114,
+      "precision": 0.7138364779874213,
+      "recall": 0.7895652173913044,
+      "accuracy": 0.862147406733394,
+      "auroc": 0.9166663987784297,
+      "average_precision": 0.7924794725202311,
+      "brier": 0.10950494802896121,
+      "confusion": [
+        [
+          1441,
+          182
+        ],
+        [
+          121,
+          454
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.7729107791683488,
+      "precision": 0.7130353817504655,
+      "recall": 0.8437637725870427,
+      "accuracy": 0.8708232862555977,
+      "auroc": 0.9356425142824293,
+      "average_precision": 0.8414450623145057,
+      "brier": 0.100447086919525,
+      "confusion": [
+        [
+          11339,
+          1541
+        ],
+        [
+          709,
+          3829
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.7412140575079872,
+      "precision": 0.6863905325443787,
+      "recall": 0.8055555555555556,
+      "accuracy": 0.8515803939532753,
+      "auroc": 0.9093775928230659,
+      "average_precision": 0.7647388765938159,
+      "brier": 0.11652137147524494,
+      "confusion": [
+        [
+          1395,
+          212
+        ],
+        [
+          112,
+          464
+        ]
+      ]
+    },
+    "training_seconds": 24.621946499915794,
+    "cpu_seconds": 24.5,
+    "batch_inference_seconds": 0.024059379985556007,
+    "post_fit_rss_mib": 120.01953125,
+    "process_peak_mib": 557.40625
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=782, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 333121,
+    "epochs_run": 7,
+    "best_epoch": 3,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.6,
+    "test": {
+      "f1": 0.749003984063745,
+      "precision": 0.6911764705882353,
+      "recall": 0.8173913043478261,
+      "accuracy": 0.856687898089172,
+      "auroc": 0.9287428005036298,
+      "average_precision": 0.8403257798662818,
+      "brier": 0.11115056108547929,
+      "confusion": [
+        [
+          1413,
+          210
+        ],
+        [
+          105,
+          470
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.8148294222046933,
+      "precision": 0.7373304782298359,
+      "recall": 0.9105332745702953,
+      "accuracy": 0.8921805029280055,
+      "auroc": 0.9600287102836229,
+      "average_precision": 0.8900681092115565,
+      "brier": 0.09065904328059554,
+      "confusion": [
+        [
+          11408,
+          1472
+        ],
+        [
+          406,
+          4132
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.7683794466403162,
+      "precision": 0.7053701015965167,
+      "recall": 0.84375,
+      "accuracy": 0.8657810352725607,
+      "auroc": 0.9316942370185992,
+      "average_precision": 0.8299054893680031,
+      "brier": 0.1124954586707051,
+      "confusion": [
+        [
+          1404,
+          203
+        ],
+        [
+          90,
+          486
+        ]
+      ]
+    },
+    "training_seconds": 25.789920599898323,
+    "cpu_seconds": 23.296875,
+    "batch_inference_seconds": 0.061670759995467964,
+    "post_fit_rss_mib": 285.7265625,
+    "process_peak_mib": 557.40625
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.0007895749783689565,
+      "relative_pct": -0.10530564964810642
+    },
+    "precision": {
+      "absolute": -0.022660007399186055,
+      "relative_pct": -3.1743975123088837
+    },
+    "recall": {
+      "absolute": 0.02782608695652178,
+      "relative_pct": 3.5242290748898726
+    },
+    "accuracy": {
+      "absolute": -0.005459508644221955,
+      "relative_pct": -0.6332453825857445
+    },
+    "auroc": {
+      "absolute": 0.012076401725200081,
+      "relative_pct": 1.3174260277559389
+    },
+    "average_precision": {
+      "absolute": 0.047846307346050665,
+      "relative_pct": 6.037545325166666
+    },
+    "brier": {
+      "absolute": 0.001645613056518072,
+      "relative_pct": 1.5027750673721614
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

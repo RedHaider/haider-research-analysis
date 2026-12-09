@@ -1,0 +1,139 @@
+{
+  "study": {
+    "id": "F534",
+    "name": "Xingquan Zhu",
+    "selected": [
+      "Statistical and Machine Learning Approaches for Electrical Energy Forecasting",
+      "https://doi.org/10.1002/widm.70033"
+    ],
+    "references": [
+      [
+        "Statistical and Machine Learning Approaches for Electrical Energy Forecasting",
+        "https://doi.org/10.1002/widm.70033"
+      ],
+      [
+        "Machine Learning for Android Malware Detection Using Permission and API Calls",
+        "https://doi.org/10.1109/ICTAI.2013.53"
+      ],
+      [
+        "Multi-Label Graph Convolutional Network Representation Learning",
+        "https://doi.org/10.1109/TBDATA.2020.3019478"
+      ]
+    ],
+    "dataset": "energy",
+    "variant": "Appliances:12",
+    "title": "Two-hour mean appliance power forecast",
+    "scope": "Test short-horizon electricity demand prediction with chronological windows and a no-overlap gap. This is household appliance demand, with no grid-scale inference."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction",
+    "rows": 19700,
+    "features": 24,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 19700,
+      "class_counts": null
+    },
+    "partitions": {
+      "train": {
+        "rows": 12178,
+        "class_counts": null
+      },
+      "validation": {
+        "rows": 3510,
+        "class_counts": null
+      },
+      "test": {
+        "rows": 3940,
+        "class_counts": null
+      }
+    },
+    "preprocessing_seconds": 1.677119700005278,
+    "file_sha256": {
+      "appliances-energy.csv": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d"
+    }
+  },
+  "baseline": {
+    "architecture": "Ridge(alpha=10)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 10,
+    "parameters": 25,
+    "threshold": null,
+    "test": {
+      "mae": 32.946773783365884,
+      "rmse": 49.77095474173707,
+      "r2": 0.3891764411132911
+    },
+    "train": {
+      "mae": 39.2349095480544,
+      "rmse": 58.47100713093059,
+      "r2": 0.402705217127203
+    },
+    "validation": {
+      "mae": 35.25924281367549,
+      "rmse": 53.04602721728512,
+      "r2": 0.3784038658378399
+    },
+    "training_seconds": 0.047783899935893714,
+    "cpu_seconds": 0.03125,
+    "batch_inference_seconds": 0.0006900600157678128,
+    "post_fit_rss_mib": 266.71484375,
+    "process_peak_mib": 287.76171875
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 24))\n  (1): Conv1d(1, 64, kernel_size=(3,), stride=(1,), padding=(1,))\n  (2): GELU(approximate='none')\n  (3): Conv1d(64, 96, kernel_size=(5,), stride=(1,), padding=(2,))\n  (4): GELU(approximate='none')\n  (5): Flatten(start_dim=1, end_dim=-1)\n  (6): Linear(in_features=2304, out_features=128, bias=True)\n  (7): GELU(approximate='none')\n  (8): Linear(in_features=128, out_features=1, bias=True)\n)",
+    "parameters": 326241,
+    "epochs_run": 12,
+    "best_epoch": 9,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": null,
+    "test": {
+      "mae": 30.527364787635868,
+      "rmse": 47.15516519603373,
+      "r2": 0.4516947847119215
+    },
+    "train": {
+      "mae": 32.714785623323316,
+      "rmse": 48.749760423927036,
+      "r2": 0.5848045896530902
+    },
+    "validation": {
+      "mae": 32.36309416137869,
+      "rmse": 49.66546658973577,
+      "r2": 0.45510651286872705
+    },
+    "training_seconds": 50.49588259996381,
+    "cpu_seconds": 37.609375,
+    "batch_inference_seconds": 0.24023296001832933,
+    "post_fit_rss_mib": 351.96875,
+    "process_peak_mib": 352.01953125
+  },
+  "test_delta": {
+    "mae": {
+      "absolute": -2.4194089957300164,
+      "relative_pct": -7.343386674635572
+    },
+    "rmse": {
+      "absolute": -2.6157895457033433,
+      "relative_pct": -5.255654747385801
+    },
+    "r2": {
+      "absolute": 0.0625183435986304,
+      "relative_pct": 16.064267256206037
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

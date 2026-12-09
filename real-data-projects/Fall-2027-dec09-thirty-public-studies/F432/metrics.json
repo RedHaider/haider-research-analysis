@@ -1,0 +1,253 @@
+{
+  "study": {
+    "id": "F432",
+    "name": "Feng Luo",
+    "selected": [
+      "MHGRL: An Effective Representation Learning Model for Electronic Health Records",
+      "https://aclanthology.org/2024.lrec-main.985"
+    ],
+    "references": [
+      [
+        "Interpretable machine learning based decision-making system for lung adenocarcinoma metastasis: a population-based study with exploration of multi-classification models",
+        "https://doi.org/10.1186/s12911-026-03341-3"
+      ],
+      [
+        "MHGRL: An Effective Representation Learning Model for Electronic Health Records",
+        "https://aclanthology.org/2024.lrec-main.985"
+      ],
+      [
+        "A Large-Scale Dataset for Molecular Structure-Language Description via a Rule-Regularized Method",
+        "https://doi.org/10.48550/arXiv.2602.02320"
+      ]
+    ],
+    "dataset": "ecg",
+    "variant": "STTC",
+    "title": "Recognize ST\u2013T findings from limb-lead morphology",
+    "scope": "The EHR representation paper motivates structured clinical prediction across patients. This uses ECG measurements from one exam and cannot model longitudinal EHR records. Restrict predictors to measurements from the six limb leads. This tests a narrower clinical input set, with separate patients per split.",
+    "setting": "limb_ecg"
+  },
+  "dataset": {
+    "source": "https://physionet.org/content/ptb-xl/1.0.3/",
+    "rows": 21799,
+    "features": 378,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 21799,
+      "class_counts": [
+        16110,
+        5689
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 17418,
+        "class_counts": [
+          12880,
+          4538
+        ]
+      },
+      "validation": {
+        "rows": 2183,
+        "class_counts": [
+          1607,
+          576
+        ]
+      },
+      "test": {
+        "rows": 2198,
+        "class_counts": [
+          1623,
+          575
+        ]
+      }
+    },
+    "preprocessing_seconds": 6.0797119999770075,
+    "file_sha256": {
+      "ptbxl-features.csv": "cd805ec672c305d0d5079bb87c83d629b91cf3534ce18d3717a960998d5e8b29",
+      "ptbxl-records.csv": "7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=0.1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 379,
+    "threshold": 0.475,
+    "test": {
+      "f1": 0.7098214285714286,
+      "precision": 0.6202860858257477,
+      "recall": 0.8295652173913044,
+      "accuracy": 0.8225659690627843,
+      "auroc": 0.8979795869163385,
+      "average_precision": 0.7471314987003171,
+      "brier": 0.12427166860143778,
+      "confusion": [
+        [
+          1331,
+          292
+        ],
+        [
+          98,
+          477
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.7179865400571587,
+      "precision": 0.6172135045173561,
+      "recall": 0.8580872631115029,
+      "accuracy": 0.8243770811803881,
+      "auroc": 0.9091761016016577,
+      "average_precision": 0.7785242868202344,
+      "brier": 0.1220935081869851,
+      "confusion": [
+        [
+          10465,
+          2415
+        ],
+        [
+          644,
+          3894
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.6967455621301775,
+      "precision": 0.6069587628865979,
+      "recall": 0.8177083333333334,
+      "accuracy": 0.8121850664223546,
+      "auroc": 0.8932113410080896,
+      "average_precision": 0.7220837724135789,
+      "brier": 0.13034757175695025,
+      "confusion": [
+        [
+          1302,
+          305
+        ],
+        [
+          105,
+          471
+        ]
+      ]
+    },
+    "training_seconds": 14.434696299955249,
+    "cpu_seconds": 13.6875,
+    "batch_inference_seconds": 0.012719459971413017,
+    "post_fit_rss_mib": 258.00390625,
+    "process_peak_mib": 737.44921875
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=378, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 268481,
+    "epochs_run": 6,
+    "best_epoch": 2,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.6,
+    "test": {
+      "f1": 0.7314285714285714,
+      "precision": 0.6892307692307692,
+      "recall": 0.7791304347826087,
+      "accuracy": 0.8503184713375797,
+      "auroc": 0.9089029976693723,
+      "average_precision": 0.7860839681285295,
+      "brier": 0.11719266924479686,
+      "confusion": [
+        [
+          1421,
+          202
+        ],
+        [
+          127,
+          448
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.7507911392405063,
+      "precision": 0.6810190168640115,
+      "recall": 0.8364918466284706,
+      "accuracy": 0.8553220806062694,
+      "auroc": 0.9265953959524678,
+      "average_precision": 0.8244333652699632,
+      "brier": 0.11312595351542776,
+      "confusion": [
+        [
+          11102,
+          1778
+        ],
+        [
+          742,
+          3796
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.7147385103011094,
+      "precision": 0.6574344023323615,
+      "recall": 0.7829861111111112,
+      "accuracy": 0.8350893266147503,
+      "auroc": 0.904953588467123,
+      "average_precision": 0.7628648698994958,
+      "brier": 0.12471717350046858,
+      "confusion": [
+        [
+          1372,
+          235
+        ],
+        [
+          125,
+          451
+        ]
+      ]
+    },
+    "training_seconds": 21.30307889985852,
+    "cpu_seconds": 19.046875,
+    "batch_inference_seconds": 0.062047119997441766,
+    "post_fit_rss_mib": 322.6796875,
+    "process_peak_mib": 737.44921875
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": 0.021607142857142825,
+      "relative_pct": 3.0440251572326997
+    },
+    "precision": {
+      "absolute": 0.06894468340502147,
+      "relative_pct": 11.11498145460409
+    },
+    "recall": {
+      "absolute": -0.050434782608695716,
+      "relative_pct": -6.079664570230615
+    },
+    "accuracy": {
+      "absolute": 0.02775250227479531,
+      "relative_pct": 3.3738938053097396
+    },
+    "auroc": {
+      "absolute": 0.010923410753033824,
+      "relative_pct": 1.21644310318287
+    },
+    "average_precision": {
+      "absolute": 0.0389524694282124,
+      "relative_pct": 5.21360289265982
+    },
+    "brier": {
+      "absolute": -0.007078999356640914,
+      "relative_pct": -5.696390365003124
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

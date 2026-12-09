@@ -1,0 +1,251 @@
+{
+  "study": {
+    "id": "F493",
+    "name": "Kevin Desai",
+    "selected": [
+      "Applying Computer Vision to Analyze Self-Injurious Behaviors in Children with Autism Spectrum Disorder",
+      "https://doi.org/10.1109/WACVW65960.2025.00007"
+    ],
+    "references": [
+      [
+        "Applying Computer Vision to Analyze Self-Injurious Behaviors in Children with Autism Spectrum Disorder",
+        "https://doi.org/10.1109/WACVW65960.2025.00007"
+      ],
+      [
+        "To Agree or To Be Right? The Grounding-Sycophancy Tradeoff in Medical Vision-Language Models",
+        "https://doi.org/10.48550/arXiv.2603.22623"
+      ],
+      [
+        "Multimodal Data Streaming using Visual IoTs and Wearables for Telerehabilitation and Teletreatment",
+        "https://doi.org/10.23919/WAC50355.2021.9559516"
+      ]
+    ],
+    "dataset": "har",
+    "variant": 5,
+    "title": "Standing activity recognition with partially observed inertial features",
+    "scope": "The paper uses machine perception to analyze behavior. This benchmark uses only the public standing label from adult smartphone recordings. It contains no child or self-injury labels and cannot support behavioral screening claims."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+    "rows": 10299,
+    "features": 561,
+    "missing_cells_before_imputation": 462558,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 10299,
+      "class_counts": [
+        8393,
+        1906
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 5473,
+        "class_counts": [
+          4434,
+          1039
+        ]
+      },
+      "validation": {
+        "rows": 1879,
+        "class_counts": [
+          1544,
+          335
+        ]
+      },
+      "test": {
+        "rows": 2947,
+        "class_counts": [
+          2415,
+          532
+        ]
+      }
+    },
+    "preprocessing_seconds": 3.080316400155425,
+    "file_sha256": {
+      "uci-har-240.zip": "2045e435c955214b38145fb5fa00776c72814f01b203fec405152dac7d5bfeb0"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=0.1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 562,
+    "threshold": 0.775,
+    "test": {
+      "f1": 0.8955495004541326,
+      "precision": 0.8664323374340949,
+      "recall": 0.9266917293233082,
+      "accuracy": 0.9609772650152698,
+      "auroc": 0.9903975777954203,
+      "average_precision": 0.9521279110760537,
+      "brier": 0.03870690412409113,
+      "confusion": [
+        [
+          2339,
+          76
+        ],
+        [
+          39,
+          493
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.9735703988467083,
+      "precision": 0.972168905950096,
+      "recall": 0.9749759384023099,
+      "accuracy": 0.9899506669102869,
+      "auroc": 0.9992127071283542,
+      "average_precision": 0.9964099930421693,
+      "brier": 0.013043510570774745,
+      "confusion": [
+        [
+          4405,
+          29
+        ],
+        [
+          26,
+          1013
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.9415292353823088,
+      "precision": 0.9457831325301205,
+      "recall": 0.9373134328358209,
+      "accuracy": 0.9792442788717403,
+      "auroc": 0.9965277240739309,
+      "average_precision": 0.9870221017959129,
+      "brier": 0.022317359643684934,
+      "confusion": [
+        [
+          1526,
+          18
+        ],
+        [
+          21,
+          314
+        ]
+      ]
+    },
+    "training_seconds": 2.4329809001646936,
+    "cpu_seconds": 2.328125,
+    "batch_inference_seconds": 0.016568379988893867,
+    "post_fit_rss_mib": 284.5390625,
+    "process_peak_mib": 405.52734375
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=561, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 297761,
+    "epochs_run": 9,
+    "best_epoch": 5,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.95,
+    "test": {
+      "f1": 0.8841354723707665,
+      "precision": 0.8406779661016949,
+      "recall": 0.9323308270676691,
+      "accuracy": 0.9558873430607397,
+      "auroc": 0.989837948909541,
+      "average_precision": 0.9519891872197198,
+      "brier": 0.06673232354201819,
+      "confusion": [
+        [
+          2321,
+          94
+        ],
+        [
+          36,
+          496
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.9568480300187617,
+      "precision": 0.9332113449222323,
+      "recall": 0.9817131857555341,
+      "accuracy": 0.9831902064681162,
+      "auroc": 0.9983406505769791,
+      "average_precision": 0.9929927565831609,
+      "brier": 0.041515379096533085,
+      "confusion": [
+        [
+          4361,
+          73
+        ],
+        [
+          19,
+          1020
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.9161849710982659,
+      "precision": 0.8879551820728291,
+      "recall": 0.9462686567164179,
+      "accuracy": 0.9691325172964342,
+      "auroc": 0.9962783234088626,
+      "average_precision": 0.9855530834826287,
+      "brier": 0.050958581281989324,
+      "confusion": [
+        [
+          1504,
+          40
+        ],
+        [
+          18,
+          317
+        ]
+      ]
+    },
+    "training_seconds": 13.767552400007844,
+    "cpu_seconds": 11.796875,
+    "batch_inference_seconds": 0.07069502002559602,
+    "post_fit_rss_mib": 362.3515625,
+    "process_peak_mib": 405.52734375
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.011414028083366112,
+      "relative_pct": -1.2745278823312465
+    },
+    "precision": {
+      "absolute": -0.025754371332399995,
+      "relative_pct": -2.9724619245711152
+    },
+    "recall": {
+      "absolute": 0.005639097744360888,
+      "relative_pct": 0.6085192697768748
+    },
+    "accuracy": {
+      "absolute": -0.005089921954530063,
+      "relative_pct": -0.5296610169491559
+    },
+    "auroc": {
+      "absolute": -0.0005596288858792375,
+      "relative_pct": -0.05650547804498329
+    },
+    "average_precision": {
+      "absolute": -0.00013872385633384443,
+      "relative_pct": -0.014569876034519853
+    },
+    "brier": {
+      "absolute": 0.028025419417927064,
+      "relative_pct": 72.40418744955652
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

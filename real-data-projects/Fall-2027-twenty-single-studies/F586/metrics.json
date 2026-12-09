@@ -1,0 +1,139 @@
+{
+  "study": {
+    "id": "F586",
+    "name": "Tamara Sumner",
+    "selected": [
+      "Opening the Black Box: Investigating Student Understanding of Data Displays Using Programmable Sensor Technology",
+      "https://doi.org/10.1145/3372782.3406268"
+    ],
+    "references": [
+      [
+        "Opening the Black Box: Investigating Student Understanding of Data Displays Using Programmable Sensor Technology",
+        "https://doi.org/10.1145/3372782.3406268"
+      ],
+      [
+        "Researchers and Practitioners Co-Designing for Expansive Science Learning and Educational Equity",
+        "https://repository.isls.org/handle/1/383"
+      ],
+      [
+        "HugBot: A soft robot designed to give human-like hugs",
+        "https://doi.org/10.1145/3311927.3325332"
+      ]
+    ],
+    "dataset": "energy",
+    "variant": 6,
+    "title": "Forecasting the near-term mean of indoor humidity",
+    "scope": "Use a chronological split and an embargo between overlapping windows. The public environmental series is a sensor-data proxy. No student learning or visualization study was conducted."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction",
+    "rows": 19706,
+    "features": 24,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 19706,
+      "class_counts": null
+    },
+    "partitions": {
+      "train": {
+        "rows": 12187,
+        "class_counts": null
+      },
+      "validation": {
+        "rows": 3517,
+        "class_counts": null
+      },
+      "test": {
+        "rows": 3942,
+        "class_counts": null
+      }
+    },
+    "preprocessing_seconds": 0.5437641000607982,
+    "file_sha256": {
+      "appliances-energy.csv": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d"
+    }
+  },
+  "baseline": {
+    "architecture": "Ridge(alpha=0.1)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 25,
+    "threshold": null,
+    "test": {
+      "mae": 1.6922886622799078,
+      "rmse": 3.0384666926476016,
+      "r2": 0.97624516309108
+    },
+    "train": {
+      "mae": 1.2475912015549349,
+      "rmse": 2.200162203197813,
+      "r2": 0.9909485067196648
+    },
+    "validation": {
+      "mae": 2.260262557100169,
+      "rmse": 4.094675649034324,
+      "r2": 0.9561514295205866
+    },
+    "training_seconds": 0.04476369998883456,
+    "cpu_seconds": 0.03125,
+    "batch_inference_seconds": 0.00031920000910758974,
+    "post_fit_rss_mib": 267.29296875,
+    "process_peak_mib": 288.3515625
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 24))\n  (1): Conv1d(1, 64, kernel_size=(3,), stride=(1,), padding=(1,))\n  (2): GELU(approximate='none')\n  (3): Conv1d(64, 96, kernel_size=(5,), stride=(1,), padding=(2,))\n  (4): GELU(approximate='none')\n  (5): Flatten(start_dim=1, end_dim=-1)\n  (6): Linear(in_features=2304, out_features=128, bias=True)\n  (7): GELU(approximate='none')\n  (8): Linear(in_features=128, out_features=1, bias=True)\n)",
+    "parameters": 326241,
+    "epochs_run": 9,
+    "best_epoch": 5,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": null,
+    "test": {
+      "mae": 2.61550867212642,
+      "rmse": 3.711732462961035,
+      "r2": 0.9645516174716482
+    },
+    "train": {
+      "mae": 1.5339390625693792,
+      "rmse": 2.3339747621932943,
+      "r2": 0.9898140123492
+    },
+    "validation": {
+      "mae": 2.6320690324353264,
+      "rmse": 4.286750309429914,
+      "r2": 0.9519412131589224
+    },
+    "training_seconds": 22.320500999921933,
+    "cpu_seconds": 18.609375,
+    "batch_inference_seconds": 0.1617678799899295,
+    "post_fit_rss_mib": 352.84375,
+    "process_peak_mib": 352.84765625
+  },
+  "test_delta": {
+    "mae": {
+      "absolute": 0.9232200098465122,
+      "relative_pct": 54.55452313925684
+    },
+    "rmse": {
+      "absolute": 0.6732657703134333,
+      "relative_pct": 22.158076372618577
+    },
+    "r2": {
+      "absolute": -0.011693545619431811,
+      "relative_pct": -1.1978083028249378
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

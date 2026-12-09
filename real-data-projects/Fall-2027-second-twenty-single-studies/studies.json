@@ -1,0 +1,522 @@
+[
+  {
+    "id": "F530",
+    "name": "Sha Lai",
+    "selected": [
+      "An Exploration of Machine Learning Methods for Predicting Post-stroke Aphasia Recovery",
+      "https://doi.org/10.1145/3453892.3461319"
+    ],
+    "references": [
+      [
+        "An Exploration of Machine Learning Methods for Predicting Post-stroke Aphasia Recovery",
+        "https://doi.org/10.1145/3453892.3461319"
+      ],
+      [
+        "A machine learning approach for predicting post-stroke aphasia recovery: a pilot study",
+        "https://doi.org/10.1145/3389189.3389204"
+      ],
+      [
+        "Fusion Approaches to Predict Post-stroke Aphasia Severity from Multimodal Neuroimaging Data",
+        "https://doi.org/10.1109/ICCVW60793.2023.00279"
+      ]
+    ],
+    "dataset": "ecg",
+    "variant": "STTC",
+    "title": "Clinical signal classification under a held-out patient split",
+    "scope": "The source compares models for aphasia recovery. This study borrows its clinical prediction setup using public ECG morphology measurements and a positive target defined from a prespecified set of ST/T-related diagnostic codes. It does not predict stroke or language recovery."
+  },
+  {
+    "id": "F534",
+    "name": "Xingquan Zhu",
+    "selected": [
+      "Statistical and Machine Learning Approaches for Electrical Energy Forecasting",
+      "https://doi.org/10.1002/widm.70033"
+    ],
+    "references": [
+      [
+        "Statistical and Machine Learning Approaches for Electrical Energy Forecasting",
+        "https://doi.org/10.1002/widm.70033"
+      ],
+      [
+        "Machine Learning for Android Malware Detection Using Permission and API Calls",
+        "https://doi.org/10.1109/ICTAI.2013.53"
+      ],
+      [
+        "Multi-Label Graph Convolutional Network Representation Learning",
+        "https://doi.org/10.1109/TBDATA.2020.3019478"
+      ]
+    ],
+    "dataset": "energy",
+    "variant": "Appliances:12",
+    "title": "Two-hour mean appliance power forecast",
+    "scope": "Test short-horizon electricity demand prediction with chronological windows and a no-overlap gap. This is household appliance demand, with no grid-scale inference."
+  },
+  {
+    "id": "F536",
+    "name": "Yufei Tang",
+    "selected": [
+      "Low-Dose CT Image Synthesis for Domain Adaptation Imaging Using a Generative Adversarial Network With Noise Encoding Transfer Learning",
+      "https://doi.org/10.1109/TMI.2023.3261822"
+    ],
+    "references": [
+      [
+        "Physics-informed machine learning for advancing computational medical imaging: integrating data-driven approaches with fundamental physical principles",
+        "https://doi.org/10.1007/s10462-025-11303-w"
+      ],
+      [
+        "Low-Dose CT Image Synthesis for Domain Adaptation Imaging Using a Generative Adversarial Network With Noise Encoding Transfer Learning",
+        "https://doi.org/10.1109/TMI.2023.3261822"
+      ],
+      [
+        "Reliable machine prognostic health management in the presence of missing data",
+        "https://doi.org/10.1002/cpe.5762"
+      ]
+    ],
+    "dataset": "breast",
+    "variant": "low-dose",
+    "title": "Ultrasound classification under count noise",
+    "scope": "The paper studies CT noise and domain adaptation. Use a Poisson-like noise perturbation on held-out public breast ultrasound images as a modality proxy. It is not CT dose modeling."
+  },
+  {
+    "id": "F538",
+    "name": "Hanqi Zhuang",
+    "selected": [
+      "Tackling the class imbalanced dermoscopic image classification using data augmentation and GAN",
+      "https://doi.org/10.1007/s11042-023-17067-1"
+    ],
+    "references": [
+      [
+        "Extraction and interpretation of EEG features for diagnosis and severity prediction of Alzheimer's Disease and Frontotemporal dementia using deep learning",
+        "https://doi.org/10.1016/j.bspc.2025.108667"
+      ],
+      [
+        "Tackling the class imbalanced dermoscopic image classification using data augmentation and GAN",
+        "https://doi.org/10.1007/s11042-023-17067-1"
+      ],
+      [
+        "Exploration of the Relevance of MicroRNA Signatures for Cancer Detection and Multiclass Cancer Classification",
+        "https://doi.org/10.1109/ACCESS.2023.3280066"
+      ]
+    ],
+    "dataset": "breast",
+    "variant": "imbalance",
+    "title": "Ultrasound classification with fewer positive training examples",
+    "scope": "Reduce the positive class only in the training partition and keep validation and test intact. This examines class imbalance using ultrasound. The original study concerns dermoscopy and GAN augmentation."
+  },
+  {
+    "id": "F539",
+    "name": "Giri Narasimhan",
+    "selected": [
+      "Time Series Forecasting (TSF) Using Various Deep Learning Models",
+      "https://doi.org/10.48550/arXiv.2204.11115"
+    ],
+    "references": [
+      [
+        "FIDLAR: Forecast-Informed Deep Learning Architecture for Flood Mitigation",
+        "https://doi.org/10.1609/aaai.v39i27.35059"
+      ],
+      [
+        "Deep Learning and Foundation Models for Weather Prediction: A Survey",
+        "https://doi.org/10.48550/arXiv.2501.06907"
+      ],
+      [
+        "Time Series Forecasting (TSF) Using Various Deep Learning Models",
+        "https://doi.org/10.48550/arXiv.2204.11115"
+      ]
+    ],
+    "dataset": "energy",
+    "variant": "Tdewpoint:9",
+    "title": "Short-horizon dew-point forecast",
+    "scope": "Benchmark next-window dew-point forecasting with ordered holdouts. This applies the paper’s time-series comparison question to observed environmental data."
+  },
+  {
+    "id": "F544",
+    "name": "Kanad Ghose",
+    "selected": [
+      "Deep Learning for Morphological Arrhythmia Classification in Encoded ECG Signal",
+      "https://doi.org/10.1109/ICMLA52953.2021.00096"
+    ],
+    "references": [
+      [
+        "Deep Learning for Morphological Arrhythmia Classification in Encoded ECG Signal",
+        "https://doi.org/10.1109/ICMLA52953.2021.00096"
+      ],
+      [
+        "Latency-Aware Dynamic Server and Cooling Capacity Provisioner for Data Centers",
+        "https://doi.org/10.1145/3472883.3487015"
+      ],
+      [
+        "Flow Disruptions and Mitigation in Virtualized Water-Cooled Data Centers",
+        "https://doi.org/10.1109/INDIN41052.2019.8972096"
+      ]
+    ],
+    "dataset": "ecg",
+    "variant": "AFIB",
+    "title": "Atrial fibrillation label recognition from ECG summaries",
+    "scope": "Compare classifiers on public PTB-XL ECG features, with AFIB as the documented label. This tests records and summary features, without the original signal encoding or a clinical validation claim."
+  },
+  {
+    "id": "F548",
+    "name": "Yincheng Jin",
+    "selected": [
+      "SignRing: Continuous American Sign Language Recognition Using IMU Rings and Virtual IMU Data",
+      "https://doi.org/10.1145/3610881"
+    ],
+    "references": [
+      [
+        "Toward Scalable ASL Education: Egocentric Stereo Sensing with LLM Feedback for Error-Aware Learning",
+        "https://doi.org/10.1145/3772318.3790774"
+      ],
+      [
+        "Handleap: towards contact-free gesture interaction with earphones via acoustic sensing",
+        "https://doi.org/10.1007/s42486-024-00180-x"
+      ],
+      [
+        "SignRing: Continuous American Sign Language Recognition Using IMU Rings and Virtual IMU Data",
+        "https://doi.org/10.1145/3610881"
+      ]
+    ],
+    "dataset": "har",
+    "variant": 3,
+    "title": "Activity identification with reduced inertial feature availability",
+    "scope": "Use handheld-phone inertial data with a subject-separated split and missing measurements. Inertial recognition is the shared idea. This study does not translate sign language or use ring sensors."
+  },
+  {
+    "id": "F549",
+    "name": "Adnan Siraj Rakin",
+    "selected": [
+      "RepNet: Efficient On-Device Learning via Feature Reprogramming",
+      "https://doi.org/10.1109/CVPR52688.2022.01196"
+    ],
+    "references": [
+      [
+        "RepNet: Efficient On-Device Learning via Feature Reprogramming",
+        "https://doi.org/10.1109/CVPR52688.2022.01196"
+      ],
+      [
+        "Robust Machine Learning via Privacy/ Rate-Distortion Theory",
+        "https://doi.org/10.1109/ISIT45174.2021.9517751"
+      ],
+      [
+        "ResSFL: A Resistance Transfer Framework for Defending Model Inversion Attack in Split Federated Learning",
+        "https://doi.org/10.1109/CVPR52688.2022.00995"
+      ]
+    ],
+    "dataset": "gas",
+    "variant": 5,
+    "title": "Gas sensor classification after batch drift",
+    "scope": "Compare the accuracy and compute of two model families under later-batch shift. This is a CPU benchmark using measured sensor features, without an on-device deployment or feature-reprogramming procedure."
+  },
+  {
+    "id": "F587",
+    "name": "Benjie Wang",
+    "selected": [
+      "Learning Tractable Distributions Of Language Model Continuations",
+      "https://doi.org/10.48550/arXiv.2511.16054"
+    ],
+    "references": [
+      [
+        "Learning Tractable Distributions Of Language Model Continuations",
+        "https://doi.org/10.48550/arXiv.2511.16054"
+      ],
+      [
+        "Compositional Probabilistic and Causal Inference using Tractable Circuit Models",
+        "https://proceedings.mlr.press/v206/wang23o.html"
+      ],
+      [
+        "Tractable Uncertainty for Structure Learning",
+        "https://proceedings.mlr.press/v162/wang22ad.html"
+      ]
+    ],
+    "dataset": "sms",
+    "variant": "nolex",
+    "title": "Classification using punctuation and word-shape evidence",
+    "scope": "Replace alphabetical tokens with their lengths and keep punctuation tokens. This tests restricted representations for text classification, with no language continuation modeling."
+  },
+  {
+    "id": "F594",
+    "name": "Mike Kirby",
+    "selected": [
+      "Functional Bayesian Tucker Decomposition for Continuous-indexed Tensor Data",
+      "https://openreview.net/forum?id=ZWyZeqE928"
+    ],
+    "references": [
+      [
+        "Functional Bayesian Tucker Decomposition for Continuous-indexed Tensor Data",
+        "https://openreview.net/forum?id=ZWyZeqE928"
+      ],
+      [
+        "HyResPINNs: A Hybrid Residual Physics-Informed Neural Network Architecture Designed to Balance Expressiveness and Trainability",
+        "https://openreview.net/forum?id=et9WkjkqAw"
+      ],
+      [
+        "Streaming Factor Trajectory Learning for Temporal Tensor Decomposition",
+        "https://papers.nips.cc/paper_files/paper/2023/hash/b231d91e700c465dfdd6116d091a4194-Abstract-Conference.html"
+      ]
+    ],
+    "dataset": "pixel",
+    "variant": 0,
+    "title": "Reconstruct a hidden pixel region in handwritten images",
+    "scope": "Hide a fixed central patch and predict one withheld pixel from the remaining image. This exercises observed-entry recovery without Bayesian tensor decomposition or uncertainty claims."
+  },
+  {
+    "id": "F596",
+    "name": "Paul Rosen",
+    "selected": [
+      "Towards Scalable Visual Data Wrangling via Direct Manipulation",
+      "https://vldb.org/cidrdb/2026/towards-scalable-visual-data-wrangling-via-direct-manipulation.html"
+    ],
+    "references": [
+      [
+        "Towards Scalable Visual Data Wrangling via Direct Manipulation",
+        "https://vldb.org/cidrdb/2026/towards-scalable-visual-data-wrangling-via-direct-manipulation.html"
+      ],
+      [
+        "TopoX: A Suite of Python Packages for Machine Learning on Topological Domains",
+        "https://doi.org/10.48550/arXiv.2402.02441"
+      ],
+      [
+        "Visual Detection of Structural Changes in Time-Varying Graphs Using Persistent Homology",
+        "https://doi.org/10.1109/PacificVis.2018.00024"
+      ]
+    ],
+    "dataset": "shop",
+    "variant": "month",
+    "title": "Purchase prediction on a hidden seasonal cohort",
+    "scope": "Test whether models retain predictive performance under a calendar holdout with selected input values missing. This is a data-wrangling stress test and does not evaluate a visual editing interface."
+  },
+  {
+    "id": "F597",
+    "name": "El Kindi Rezig",
+    "selected": [
+      "Horizon: Scalable Dependency-driven Data Cleaning",
+      "https://www.vldb.org/pvldb/vol14/p2546-rezig.pdf"
+    ],
+    "references": [
+      [
+        "Leveraging Structured and Unstructured Data for Tabular Data Cleaning",
+        "https://doi.org/10.1109/BigData62323.2024.10825257"
+      ],
+      [
+        "Horizon: Scalable Dependency-driven Data Cleaning",
+        "https://www.vldb.org/pvldb/vol14/p2546-rezig.pdf"
+      ],
+      [
+        "Data Cleaning in the Era of Data Science: Challenges and Opportunities",
+        "https://vldb.org/cidrdb/2021/data-cleaning-in-the-era-of-data-science-challenges-and-opportunities.html"
+      ]
+    ],
+    "dataset": "shop",
+    "variant": "return",
+    "title": "Customer outcome prediction after field corruption",
+    "scope": "Apply deterministic missingness to several non-target fields, impute from training only, and evaluate by visitor cohort. This exercises a missing-data pipeline without claiming to reproduce Horizon’s dependency discovery."
+  },
+  {
+    "id": "F604",
+    "name": "Wolfgang Banzhaf",
+    "selected": [
+      "Adaptive complexity knee point selection in multi-objective genetic programming for improving generalization of evolutionary feature construction in regression",
+      "https://doi.org/10.1007/s10710-025-09525-6"
+    ],
+    "references": [
+      [
+        "Adaptive complexity knee point selection in multi-objective genetic programming for improving generalization of evolutionary feature construction in regression",
+        "https://doi.org/10.1007/s10710-025-09525-6"
+      ],
+      [
+        "Modular Multitree Genetic Programming for Evolutionary Feature Construction for Regression",
+        "https://doi.org/10.1109/TEVC.2023.3318638"
+      ],
+      [
+        "Bias-Variance Decomposition: An Effective Tool to Improve Generalization of Genetic Programming-based Evolutionary Feature Construction for Regression",
+        "https://doi.org/10.1145/3638529.3654075"
+      ]
+    ],
+    "dataset": "energy",
+    "variant": "lights:3",
+    "title": "Short-horizon household lighting demand prediction",
+    "scope": "Test generalization of nonlinear features on a chronological regression holdout. The experiment does not implement evolutionary feature search or its complexity objective."
+  },
+  {
+    "id": "F605",
+    "name": "Hae-Na Lee",
+    "selected": [
+      "Improving Usability of Data Charts in Multimodal Documents for Low Vision Users",
+      "https://doi.org/10.1145/3678957.3685714"
+    ],
+    "references": [
+      [
+        "Examining Inclusive Computing Education for Blind Students in India",
+        "https://doi.org/10.1145/3770762.3772669"
+      ],
+      [
+        "Improving Usability of Data Charts in Multimodal Documents for Low Vision Users",
+        "https://doi.org/10.1145/3678957.3685714"
+      ],
+      [
+        "Customizable Tabular Access to Web Data Records for Convenient Low-vision Screen Magnifier Interaction",
+        "https://doi.org/10.1145/3517044"
+      ]
+    ],
+    "dataset": "sms",
+    "variant": "punct",
+    "title": "Text classification with punctuation removed",
+    "scope": "Study how much prediction survives a presentation transformation on public text. This is a machine benchmark and does not evaluate chart readability or outcomes for people with low vision."
+  },
+  {
+    "id": "F609",
+    "name": "Steve Goddard",
+    "selected": [
+      "Design and optimization for embedded and real-time computing systems and applications",
+      "https://doi.org/10.1016/j.sysarc.2014.01.001"
+    ],
+    "references": [
+      [
+        "Design and optimization for embedded and real-time computing systems and applications",
+        "https://doi.org/10.1016/j.sysarc.2014.01.001"
+      ],
+      [
+        "WARP: On-the-fly Program Synthesis for Agile, Real-time, and Reliable Wireless Networks",
+        "https://doi.org/10.1145/3412382.3458270"
+      ],
+      [
+        "Stochastic performance trade-offs in the design of real-time wireless sensor networks",
+        "https://doi.org/10.1109/ICCNC.2015.7069471"
+      ]
+    ],
+    "dataset": "har",
+    "variant": 4,
+    "title": "Inertial recognition under block feature loss",
+    "scope": "Use the public subject holdout and batch timing to compare a simple model and a deep model. Timing addresses a small software inference cost, without testing embedded deadlines or a particular device."
+  },
+  {
+    "id": "F647",
+    "name": "Duc Tran",
+    "selected": [
+      "Single-cell RNA sequencing data imputation using similarity preserving network",
+      "https://doi.org/10.1109/KSE53942.2021.9648794"
+    ],
+    "references": [
+      [
+        "A comprehensive survey of regulatory network inference methods using single cell RNA sequencing data",
+        "https://doi.org/10.1093/bib/bbaa190"
+      ],
+      [
+        "Single-cell RNA sequencing data imputation using similarity preserving network",
+        "https://doi.org/10.1109/KSE53942.2021.9648794"
+      ],
+      [
+        "A robust and accurate single-cell data trajectory inference method using ensemble pseudotime",
+        "https://doi.org/10.1186/s12859-023-05179-2"
+      ]
+    ],
+    "dataset": "pixel",
+    "variant": 1,
+    "title": "Spatial recovery from sparse measurements",
+    "scope": "Reconstruct a withheld pixel after a seeded corruption mask. This is a public numeric imputation proxy. The study uses no biological sequences or gene-network inference."
+  },
+  {
+    "id": "F657",
+    "name": "Xiaolei Huang",
+    "selected": [
+      "Improved Disease Classification in Chest X-Rays with Transferred Features from Report Generation",
+      "https://doi.org/10.1007/978-3-030-20351-1_10"
+    ],
+    "references": [
+      [
+        "3D-CNN-SPP: A Patient Risk Prediction System From Electronic Health Records via 3D CNN and Spatial Pyramid Pooling",
+        "https://doi.org/10.1109/TETCI.2019.2960474"
+      ],
+      [
+        "Multimodal Recurrent Model with Attention for Automated Radiology Report Generation",
+        "https://doi.org/10.1007/978-3-030-00928-1_52"
+      ],
+      [
+        "Improved Disease Classification in Chest X-Rays with Transferred Features from Report Generation",
+        "https://doi.org/10.1007/978-3-030-20351-1_10"
+      ]
+    ],
+    "dataset": "breast",
+    "variant": "lowres",
+    "title": "Classification on downsampled public ultrasound images",
+    "scope": "The source uses transferred features for chest radiographs. This benchmark uses ultrasound and tests a controlled resolution constraint. It does not use radiology report pretraining or establish clinical performance."
+  },
+  {
+    "id": "F658",
+    "name": "Toni Kazic",
+    "selected": [
+      "HyperTopo-Adapters: Geometry- and Topology-Aware Segmentation of Leaf Lesions on Frozen Encoders",
+      "https://doi.org/10.48550/arXiv.2601.06067"
+    ],
+    "references": [
+      [
+        "HyperTopo-Adapters: Geometry- and Topology-Aware Segmentation of Leaf Lesions on Frozen Encoders",
+        "https://doi.org/10.48550/arXiv.2601.06067"
+      ],
+      [
+        "MaizeStandCounting (MaSC): Automated and Accurate Maize Stand Counting from UAV Imagery Using Image Processing and Deep Learning",
+        "https://doi.org/10.48550/arXiv.2510.07580"
+      ],
+      [
+        "Maize Seedling Detection Dataset (MSDD): A Curated High-Resolution RGB Dataset for Seedling Maize Detection and Benchmarking with YOLOv9, YOLO11, YOLOv12 and Faster-RCNN",
+        "https://doi.org/10.48550/arXiv.2509.15181"
+      ]
+    ],
+    "dataset": "digits",
+    "variant": 6,
+    "title": "Image pattern classification with simulated blur",
+    "scope": "Use public digit images to test visual features after blur. This is a morphology proxy and does not predict crop disease or segment lesions."
+  },
+  {
+    "id": "F668",
+    "name": "Sen Lin",
+    "selected": [
+      "Two-stage progressive residual learning network for rain streak removal",
+      "https://doi.org/10.1007/s11760-025-04430-y"
+    ],
+    "references": [
+      [
+        "More Than Memory Savings: Zeroth-Order Optimization Mitigates Forgetting in Continual Learning",
+        "https://doi.org/10.48550/arXiv.2510.21019"
+      ],
+      [
+        "Two-stage progressive residual learning network for rain streak removal",
+        "https://doi.org/10.1007/s11760-025-04430-y"
+      ],
+      [
+        "Towards Fast Safe Online Reinforcement Learning via Policy Finetuning",
+        "https://openreview.net/forum?id=1SO7vmLFUq"
+      ]
+    ],
+    "dataset": "pixel",
+    "variant": 2,
+    "title": "Recovery of a center pixel under streak corruption",
+    "scope": "Add stripe noise to neighboring measurements while preserving the target value. This is a limited restoration proxy for rain removal. There are no outdoor photographs, video, or full-frame restoration metrics."
+  },
+  {
+    "id": "F703",
+    "name": "Damla Turgut",
+    "selected": [
+      "Self-Supervised Learning for Organs At Risk and Tumor Segmentation with Uncertainty Quantification",
+      "https://doi.org/10.48550/arXiv.2305.02491"
+    ],
+    "references": [
+      [
+        "Animal monitoring with unmanned aerial vehicle-aided wireless sensor networks",
+        "https://doi.org/10.1109/LCN.2015.7366291"
+      ],
+      [
+        "Self-Supervised Learning for Organs At Risk and Tumor Segmentation with Uncertainty Quantification",
+        "https://doi.org/10.48550/arXiv.2305.02491"
+      ],
+      [
+        "Routing towards a mobile sink using virtual coordinates in a wireless sensor network",
+        "https://doi.org/10.1109/ICC.2014.6883287"
+      ]
+    ],
+    "dataset": "breast",
+    "variant": "occlusion",
+    "title": "Ultrasound image classification with occlusion and noise",
+    "scope": "The paper studies medical segmentation with uncertainty. The experiment tests binary recognition and probability quality after a fixed image perturbation. It does not measure organ contours or clinical uncertainty."
+  }
+]

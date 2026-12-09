@@ -1,0 +1,249 @@
+{
+  "study": {
+    "id": "F408",
+    "name": "Shiri Dori-Hacohen",
+    "selected": [
+      "Automated Controversy Detection on the Web",
+      "https://ciir-publications.cs.umass.edu/getpdf.php?id=1173"
+    ],
+    "references": [
+      [
+        "Automated Controversy Detection on the Web",
+        "https://ciir-publications.cs.umass.edu/getpdf.php?id=1173"
+      ],
+      [
+        "Detecting Controversy on the Web",
+        "https://ciir-publications.cs.umass.edu/pub/web/getpdf.php?id=1118"
+      ],
+      [
+        "Controversy Detection and Stance Analysis",
+        "https://ciir-publications.cs.umass.edu/getpdf.php?id=1202"
+      ]
+    ],
+    "dataset": "news",
+    "variant": "talk.politics.guns",
+    "title": "Recognition of a debate-heavy topic in discussion archives",
+    "scope": "The Web controversy paper motivates text classification. The newsgroup label denotes the discussion topic and has no controversy annotation."
+  },
+  "dataset": {
+    "source": "https://scikit-learn.org/stable/datasets/real_world.html#the-20-newsgroups-text-dataset",
+    "rows": 18253,
+    "features": 1800,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 18253,
+      "class_counts": [
+        17367,
+        886
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 8446,
+        "class_counts": [
+          8036,
+          410
+        ]
+      },
+      "validation": {
+        "rows": 2524,
+        "class_counts": [
+          2402,
+          122
+        ]
+      },
+      "test": {
+        "rows": 7283,
+        "class_counts": [
+          6929,
+          354
+        ]
+      }
+    },
+    "preprocessing_seconds": 20.189235599944368,
+    "file_sha256": {}
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 1,
+    "parameters": 1801,
+    "threshold": 0.7,
+    "test": {
+      "f1": 0.48554913294797686,
+      "precision": 0.4970414201183432,
+      "recall": 0.4745762711864407,
+      "accuracy": 0.9511190443498558,
+      "auroc": 0.899405022532825,
+      "average_precision": 0.443170994703262,
+      "brier": 0.06734794707322155,
+      "confusion": [
+        [
+          6759,
+          170
+        ],
+        [
+          186,
+          168
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.835990888382688,
+      "precision": 0.7841880341880342,
+      "recall": 0.8951219512195122,
+      "accuracy": 0.9829505091167416,
+      "auroc": 0.9943461739246562,
+      "average_precision": 0.8617599354279629,
+      "brier": 0.045869574810037034,
+      "confusion": [
+        [
+          7935,
+          101
+        ],
+        [
+          43,
+          367
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.6666666666666666,
+      "precision": 0.7064220183486238,
+      "recall": 0.6311475409836066,
+      "accuracy": 0.9694928684627575,
+      "auroc": 0.9455747259797165,
+      "average_precision": 0.6976969190819263,
+      "brier": 0.052297572282025646,
+      "confusion": [
+        [
+          2370,
+          32
+        ],
+        [
+          45,
+          77
+        ]
+      ]
+    },
+    "training_seconds": 2.222105500055477,
+    "cpu_seconds": 2.171875,
+    "batch_inference_seconds": 0.10189927997998893,
+    "post_fit_rss_mib": 407.40625,
+    "process_peak_mib": 582.390625
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=1800, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 496001,
+    "epochs_run": 5,
+    "best_epoch": 1,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.95,
+    "test": {
+      "f1": 0.41219768664563616,
+      "precision": 0.32830820770519265,
+      "recall": 0.5536723163841808,
+      "accuracy": 0.9232459151448579,
+      "auroc": 0.8969823463654354,
+      "average_precision": 0.3974509577429152,
+      "brier": 0.19179328430558026,
+      "confusion": [
+        [
+          6528,
+          401
+        ],
+        [
+          158,
+          196
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.6848541862652869,
+      "precision": 0.557427258805513,
+      "recall": 0.8878048780487805,
+      "accuracy": 0.9603362538479754,
+      "auroc": 0.9828758392113538,
+      "average_precision": 0.8366701989369303,
+      "brier": 0.15738184406314906,
+      "confusion": [
+        [
+          7747,
+          289
+        ],
+        [
+          46,
+          364
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.5424836601307189,
+      "precision": 0.45108695652173914,
+      "recall": 0.680327868852459,
+      "accuracy": 0.9445324881141046,
+      "auroc": 0.9322797941606039,
+      "average_precision": 0.6401315373540083,
+      "brier": 0.1675685895874793,
+      "confusion": [
+        [
+          2301,
+          101
+        ],
+        [
+          39,
+          83
+        ]
+      ]
+    },
+    "training_seconds": 13.786397899966687,
+    "cpu_seconds": 8.90625,
+    "batch_inference_seconds": 0.20322533999569714,
+    "post_fit_rss_mib": 474.27734375,
+    "process_peak_mib": 582.390625
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.0733514463023407,
+      "relative_pct": -15.106905012267786
+    },
+    "precision": {
+      "absolute": -0.16873321241315054,
+      "relative_pct": -33.947515354550525
+    },
+    "recall": {
+      "absolute": 0.0790960451977401,
+      "relative_pct": 16.666666666666664
+    },
+    "accuracy": {
+      "absolute": -0.02787312920499796,
+      "relative_pct": -2.930561570665514
+    },
+    "auroc": {
+      "absolute": -0.002422676167389559,
+      "relative_pct": -0.26936431381793186
+    },
+    "average_precision": {
+      "absolute": -0.045720036960346766,
+      "relative_pct": -10.316567985447682
+    },
+    "brier": {
+      "absolute": 0.12444533723235872,
+      "relative_pct": 184.77970397087256
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

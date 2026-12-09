@@ -1,0 +1,251 @@
+{
+  "study": {
+    "id": "F556",
+    "name": "Paul Fodor",
+    "selected": [
+      "MLRegTest: A Benchmark for the Machine Learning of Regular Languages",
+      "https://jmlr.org/papers/v25/23-0518.html"
+    ],
+    "references": [
+      [
+        "Knowledge Authoring for Rule-Based Reasoning",
+        "https://doi.org/10.1007/978-3-030-02671-4_28"
+      ],
+      [
+        "Knowledge Authoring for Rules and Actions",
+        "https://doi.org/10.48550/arXiv.2305.07763"
+      ],
+      [
+        "MLRegTest: A Benchmark for the Machine Learning of Regular Languages",
+        "https://jmlr.org/papers/v25/23-0518.html"
+      ]
+    ],
+    "dataset": "sms",
+    "variant": "shape",
+    "title": "How far can surface patterns classify text?",
+    "scope": "Replace letters and digits with their character categories and retain whitespace and punctuation. This tests form-based prediction on real text rather than formal-language recognition."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+    "rows": 5129,
+    "features": 1197,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 5129,
+      "class_counts": [
+        4509,
+        620
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 3076,
+        "class_counts": [
+          2704,
+          372
+        ]
+      },
+      "validation": {
+        "rows": 770,
+        "class_counts": [
+          677,
+          93
+        ]
+      },
+      "test": {
+        "rows": 1283,
+        "class_counts": [
+          1128,
+          155
+        ]
+      }
+    },
+    "preprocessing_seconds": 1.6948337000794709,
+    "file_sha256": {
+      "uci-sms-228.zip": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=10, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 10,
+    "parameters": 1198,
+    "threshold": 0.725,
+    "test": {
+      "f1": 0.92,
+      "precision": 0.9517241379310345,
+      "recall": 0.8903225806451613,
+      "accuracy": 0.9812938425565082,
+      "auroc": 0.9845515900251659,
+      "average_precision": 0.9601629920868237,
+      "brier": 0.01991696467185639,
+      "confusion": [
+        [
+          1121,
+          7
+        ],
+        [
+          17,
+          138
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.967479674796748,
+      "precision": 0.9754098360655737,
+      "recall": 0.9596774193548387,
+      "accuracy": 0.9921976592977894,
+      "auroc": 0.9977383167907361,
+      "average_precision": 0.9907636716740803,
+      "brier": 0.009638834661691114,
+      "confusion": [
+        [
+          2695,
+          9
+        ],
+        [
+          15,
+          357
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.907103825136612,
+      "precision": 0.9222222222222223,
+      "recall": 0.8924731182795699,
+      "accuracy": 0.977922077922078,
+      "auroc": 0.9801940884039325,
+      "average_precision": 0.9489323874705451,
+      "brier": 0.021223322091091318,
+      "confusion": [
+        [
+          670,
+          7
+        ],
+        [
+          10,
+          83
+        ]
+      ]
+    },
+    "training_seconds": 0.5597557999426499,
+    "cpu_seconds": 0.5625,
+    "batch_inference_seconds": 0.01297635999508202,
+    "post_fit_rss_mib": 288.9765625,
+    "process_peak_mib": 375.23828125
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=1197, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 399521,
+    "epochs_run": 6,
+    "best_epoch": 2,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.675,
+    "test": {
+      "f1": 0.8853503184713376,
+      "precision": 0.8742138364779874,
+      "recall": 0.896774193548387,
+      "accuracy": 0.9719407638347622,
+      "auroc": 0.9840482727064744,
+      "average_precision": 0.9508032374966529,
+      "brier": 0.02741917442708076,
+      "confusion": [
+        [
+          1108,
+          20
+        ],
+        [
+          16,
+          139
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.9448818897637795,
+      "precision": 0.9230769230769231,
+      "recall": 0.967741935483871,
+      "accuracy": 0.9863459037711313,
+      "auroc": 0.9949338296112491,
+      "average_precision": 0.9801075698439777,
+      "brier": 0.015754303419775306,
+      "confusion": [
+        [
+          2674,
+          30
+        ],
+        [
+          12,
+          360
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.900523560209424,
+      "precision": 0.8775510204081632,
+      "recall": 0.9247311827956989,
+      "accuracy": 0.9753246753246754,
+      "auroc": 0.9830053525198138,
+      "average_precision": 0.9482624489580308,
+      "brier": 0.025547622917217974,
+      "confusion": [
+        [
+          665,
+          12
+        ],
+        [
+          7,
+          86
+        ]
+      ]
+    },
+    "training_seconds": 8.936036800034344,
+    "cpu_seconds": 6.578125,
+    "batch_inference_seconds": 0.05118130000773817,
+    "post_fit_rss_mib": 364.39453125,
+    "process_peak_mib": 375.23828125
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.034649681528662435,
+      "relative_pct": -3.7662697313763513
+    },
+    "precision": {
+      "absolute": -0.07751030145304705,
+      "relative_pct": -8.144198341081031
+    },
+    "recall": {
+      "absolute": 0.006451612903225712,
+      "relative_pct": 0.7246376811594096
+    },
+    "accuracy": {
+      "absolute": -0.009353078721745955,
+      "relative_pct": -0.9531374106433725
+    },
+    "auroc": {
+      "absolute": -0.0005033173186914652,
+      "relative_pct": -0.051121477410706335
+    },
+    "average_precision": {
+      "absolute": -0.009359754590170799,
+      "relative_pct": -0.97480893007845
+    },
+    "brier": {
+      "absolute": 0.007502209755224372,
+      "relative_pct": 37.66743516809742
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

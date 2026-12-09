@@ -1,0 +1,252 @@
+{
+  "study": {
+    "id": "F422",
+    "name": "Kelly Caine",
+    "selected": [
+      "Wearable computing: a human-centered view of key concepts, application domains, and quality factors",
+      "https://doi.org/10.1145/2628363.2645669"
+    ],
+    "references": [
+      [
+        "Wearable computing: a human-centered view of key concepts, application domains, and quality factors",
+        "https://doi.org/10.1145/2628363.2645669"
+      ],
+      [
+        "Understanding the wearability of head-mounted devices from a human-centered perspective",
+        "https://doi.org/10.1145/2634317.2634340"
+      ],
+      [
+        "Transparency, Trust, and Security Needs for the Design of Digital News Authentication Tools",
+        "https://doi.org/10.1145/3579534"
+      ]
+    ],
+    "dataset": "har",
+    "variant": 6,
+    "title": "Distinguish lying from other stationary postures",
+    "scope": "The wearable computing paper motivates participant-disjoint sensing evaluation. The benchmark measures recognition rather than comfort or usability. Restrict each split to sitting, standing and lying. This forces the models to distinguish similar stationary states.",
+    "setting": "static_only"
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+    "rows": 10299,
+    "features": 561,
+    "missing_cells_before_imputation": 462013,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 10299,
+      "class_counts": [
+        8355,
+        1944
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 3084,
+        "class_counts": [
+          2011,
+          1073
+        ]
+      },
+      "validation": {
+        "rows": 983,
+        "class_counts": [
+          649,
+          334
+        ]
+      },
+      "test": {
+        "rows": 1560,
+        "class_counts": [
+          1023,
+          537
+        ]
+      }
+    },
+    "preprocessing_seconds": 2.650786600075662,
+    "file_sha256": {
+      "uci-har-240.zip": "2045e435c955214b38145fb5fa00776c72814f01b203fec405152dac7d5bfeb0"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=0.1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 562,
+    "threshold": 0.1,
+    "test": {
+      "f1": 0.9924953095684803,
+      "precision": 1.0,
+      "recall": 0.9851024208566108,
+      "accuracy": 0.9948717948717949,
+      "auroc": 0.9997578961356219,
+      "average_precision": 0.999567205438467,
+      "brier": 0.012649778313792057,
+      "confusion": [
+        [
+          1023,
+          0
+        ],
+        [
+          8,
+          529
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.9907663896583564,
+      "precision": 0.9817017383348582,
+      "recall": 1.0,
+      "accuracy": 0.993514915693904,
+      "auroc": 1.0,
+      "average_precision": 1.0,
+      "brier": 0.0003017741748276347,
+      "confusion": [
+        [
+          1991,
+          20
+        ],
+        [
+          0,
+          1073
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.9955022488755623,
+      "precision": 0.996996996996997,
+      "recall": 0.9940119760479041,
+      "accuracy": 0.9969481180061037,
+      "auroc": 0.9997554967107388,
+      "average_precision": 0.999510695520808,
+      "brier": 0.02069497838458975,
+      "confusion": [
+        [
+          648,
+          1
+        ],
+        [
+          2,
+          332
+        ]
+      ]
+    },
+    "training_seconds": 0.514557900140062,
+    "cpu_seconds": 0.46875,
+    "batch_inference_seconds": 0.009597379993647338,
+    "post_fit_rss_mib": 284.92578125,
+    "process_peak_mib": 405.49609375
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=561, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 297761,
+    "epochs_run": 10,
+    "best_epoch": 6,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.05,
+    "test": {
+      "f1": 0.9615384615384616,
+      "precision": 0.9940357852882704,
+      "recall": 0.931098696461825,
+      "accuracy": 0.9743589743589743,
+      "auroc": 0.9902994624566078,
+      "average_precision": 0.9881330206377558,
+      "brier": 0.02610066396273005,
+      "confusion": [
+        [
+          1020,
+          3
+        ],
+        [
+          37,
+          500
+        ]
+      ]
+    },
+    "train": {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "accuracy": 1.0,
+      "auroc": 1.0,
+      "average_precision": 0.9999999999999999,
+      "brier": 0.0001447072030101884,
+      "confusion": [
+        [
+          2011,
+          0
+        ],
+        [
+          0,
+          1073
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.9228295819935691,
+      "precision": 0.9965277777777778,
+      "recall": 0.8592814371257484,
+      "accuracy": 0.9511698880976602,
+      "auroc": 0.9948654309255142,
+      "average_precision": 0.9909643283185396,
+      "brier": 0.06040253247214938,
+      "confusion": [
+        [
+          648,
+          1
+        ],
+        [
+          47,
+          287
+        ]
+      ]
+    },
+    "training_seconds": 9.155030600028113,
+    "cpu_seconds": 7.28125,
+    "batch_inference_seconds": 0.0430046200286597,
+    "post_fit_rss_mib": 361.96875,
+    "process_peak_mib": 405.49609375
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.030956848030018747,
+      "relative_pct": -3.119092627599242
+    },
+    "precision": {
+      "absolute": -0.005964214711729587,
+      "relative_pct": -0.5964214711729587
+    },
+    "recall": {
+      "absolute": -0.054003724394785846,
+      "relative_pct": -5.4820415879017
+    },
+    "accuracy": {
+      "absolute": -0.02051282051282055,
+      "relative_pct": -2.0618556701030966
+    },
+    "auroc": {
+      "absolute": -0.009458433679014111,
+      "relative_pct": -0.946072415689231
+    },
+    "average_precision": {
+      "absolute": -0.011434184800711233,
+      "relative_pct": -1.1439135596385988
+    },
+    "brier": {
+      "absolute": 0.013450885648937995,
+      "relative_pct": 106.33297529232183
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

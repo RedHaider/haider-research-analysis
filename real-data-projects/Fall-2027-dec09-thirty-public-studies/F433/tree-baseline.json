@@ -1,0 +1,120 @@
+{
+  "study": {
+    "id": "F433",
+    "name": "Abolfazl Razi",
+    "selected": [
+      "FIC-TSC: Learning Time Series Classification with Fisher Information Constraint",
+      "https://openreview.net/forum?id=Dr8msCnFYw"
+    ],
+    "references": [
+      [
+        "Factorized Transport Alignment for Multimodal and Multiview E-commerce Representation Learning",
+        "https://doi.org/10.1145/3773966.3779367"
+      ],
+      [
+        "FIC-TSC: Learning Time Series Classification with Fisher Information Constraint",
+        "https://openreview.net/forum?id=Dr8msCnFYw"
+      ],
+      [
+        "Toward Effective Reinforcement Learning Fine-Tuning for Medical VQA in Vision-Language Models",
+        "https://doi.org/10.48550/arXiv.2505.13973"
+      ]
+    ],
+    "dataset": "gas",
+    "variant": 1,
+    "title": "Gas recognition under drift using transient response features",
+    "scope": "The time-series classification paper motivates robust recognition. This comparator uses precomputed sensor descriptors and does not implement its Fisher constraint. Use transient sensor descriptors and exclude the two steady-state descriptors per sensor. Compare held-out later batches.",
+    "setting": "gas_transient"
+  },
+  "test": {
+    "f1": 0.5046357615894039,
+    "precision": 0.44876325088339225,
+    "recall": 0.5763993948562783,
+    "accuracy": 0.8162162162162162,
+    "auroc": 0.8589747970687187,
+    "average_precision": 0.6448893995350081,
+    "brier": 0.09487287626023298,
+    "confusion": [
+      [
+        2941,
+        468
+      ],
+      [
+        280,
+        381
+      ]
+    ]
+  },
+  "validation": {
+    "f1": 0.9620615604867573,
+    "precision": 0.935933147632312,
+    "recall": 0.9896907216494846,
+    "accuracy": 0.9864346045559252,
+    "auroc": 0.9965768049449497,
+    "average_precision": 0.9823662012464193,
+    "brier": 0.01868172225438092,
+    "confusion": [
+      [
+        3182,
+        46
+      ],
+      [
+        7,
+        672
+      ]
+    ]
+  },
+  "train": {
+    "f1": 0.9656804733727811,
+    "precision": 0.934351145038168,
+    "recall": 0.9991836734693877,
+    "accuracy": 0.9853362548457778,
+    "auroc": 0.9998085759367468,
+    "average_precision": 0.9994798479308568,
+    "brier": 0.004282883888268298,
+    "confusion": [
+      [
+        4622,
+        86
+      ],
+      [
+        1,
+        1224
+      ]
+    ]
+  },
+  "threshold": 0.2,
+  "hyperparameters": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 1,
+    "learning_rate": 0.08,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 70,
+    "max_leaf_nodes": 7,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "validation_leaf_grid": [
+    7,
+    15,
+    31
+  ],
+  "training_seconds": 4.317932900041342,
+  "cpu_seconds": 4.125,
+  "batch_inference_seconds": 0.08604052001610399,
+  "post_fit_rss_mib": 219.24609375,
+  "process_peak_mib": 904.94921875
+}

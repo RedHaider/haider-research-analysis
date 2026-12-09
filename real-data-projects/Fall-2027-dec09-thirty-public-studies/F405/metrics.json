@@ -1,0 +1,139 @@
+{
+  "study": {
+    "id": "F405",
+    "name": "Patrick Breheny",
+    "selected": [
+      "Visualization of Regression Models Using visreg",
+      "https://doi.org/10.32614/RJ-2017-046"
+    ],
+    "references": [
+      [
+        "Visualization of Regression Models Using visreg",
+        "https://doi.org/10.32614/RJ-2017-046"
+      ],
+      [
+        "Feature-specific inference for penalized regression using local false discovery rates",
+        "https://doi.org/10.1002/sim.9678"
+      ],
+      [
+        "Penalized Multimarker vs. Single-Marker Regression Methods for Genome-Wide Association Studies of Quantitative Traits",
+        "https://doi.org/10.1534/genetics.114.167817"
+      ]
+    ],
+    "dataset": "student",
+    "variant": "grade",
+    "title": "Regularized prediction of final mathematics grades",
+    "scope": "The regression visualization paper motivates examining nonlinear fit versus regularized regression. Hold out one school and exclude intermediate grades."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/320/student+performance",
+    "rows": 395,
+    "features": 53,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 395,
+      "class_counts": null
+    },
+    "partitions": {
+      "train": {
+        "rows": 268,
+        "class_counts": null
+      },
+      "validation": {
+        "rows": 81,
+        "class_counts": null
+      },
+      "test": {
+        "rows": 46,
+        "class_counts": null
+      }
+    },
+    "preprocessing_seconds": 0.041285800049081445,
+    "file_sha256": {
+      "student-performance.zip": "82ae9d66437b9808df42e8c89d2bb179c46e9cfbcf06f38abc1d20b3b747e177"
+    }
+  },
+  "baseline": {
+    "architecture": "Ridge(alpha=10)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 10,
+    "parameters": 54,
+    "threshold": null,
+    "test": {
+      "mae": 3.43886661529541,
+      "rmse": 4.47079610824585,
+      "r2": -0.1380234956741333
+    },
+    "train": {
+      "mae": 3.049311399459839,
+      "rmse": 3.9646718502044678,
+      "r2": 0.3018900156021118
+    },
+    "validation": {
+      "mae": 3.065349578857422,
+      "rmse": 4.008239269256592,
+      "r2": 0.07141822576522827
+    },
+    "training_seconds": 0.025902600027620792,
+    "cpu_seconds": 0.015625,
+    "batch_inference_seconds": 0.00027773999609053134,
+    "post_fit_rss_mib": 265.47265625,
+    "process_peak_mib": 265.4765625
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=53, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 216481,
+    "epochs_run": 5,
+    "best_epoch": 1,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": null,
+    "test": {
+      "mae": 4.115341663360596,
+      "rmse": 5.0234222412109375,
+      "r2": -0.4367489814758301
+    },
+    "train": {
+      "mae": 3.4230377674102783,
+      "rmse": 4.292144775390625,
+      "r2": 0.18180251121520996
+    },
+    "validation": {
+      "mae": 3.3895606994628906,
+      "rmse": 4.221235752105713,
+      "r2": -0.029893040657043457
+    },
+    "training_seconds": 12.385874300030991,
+    "cpu_seconds": 4.046875,
+    "batch_inference_seconds": 0.005040099984034896,
+    "post_fit_rss_mib": 338.734375,
+    "process_peak_mib": 340.01171875
+  },
+  "test_delta": {
+    "mae": {
+      "absolute": 0.6764750480651855,
+      "relative_pct": 19.67145352647166
+    },
+    "rmse": {
+      "absolute": 0.5526261329650879,
+      "relative_pct": 12.36079927567788
+    },
+    "r2": {
+      "absolute": -0.2987254858016968,
+      "relative_pct": -216.43089413339666
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

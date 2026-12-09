@@ -1,0 +1,251 @@
+{
+  "study": {
+    "id": "F554",
+    "name": "Tuhin Chakrabarty",
+    "selected": [
+      "AI-Slop to AI-Polish? Aligning Language Models through Edit-Based Writing Rewards and Test-time Computation",
+      "https://doi.org/10.48550/arXiv.2504.07532"
+    ],
+    "references": [
+      [
+        "Creativity Support in the Age of Large Language Models: An Empirical Study Involving Professional Writers",
+        "https://doi.org/10.1145/3635636.3656201"
+      ],
+      [
+        "AI-Slop to AI-Polish? Aligning Language Models through Edit-Based Writing Rewards and Test-time Computation",
+        "https://doi.org/10.48550/arXiv.2504.07532"
+      ],
+      [
+        "How do Humans and Language Models Reason About Creativity? A Comparative Analysis",
+        "https://escholarship.org/uc/item/07x4n2j6"
+      ]
+    ],
+    "dataset": "sms",
+    "variant": "drops",
+    "title": "Classification with reduced lexical evidence",
+    "scope": "Deterministically remove every third word, then deduplicate by the resulting text. Spam classification is an editing-related stress test; the target does not measure writing quality."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+    "rows": 5137,
+    "features": 1536,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 5137,
+      "class_counts": [
+        4510,
+        627
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 3081,
+        "class_counts": [
+          2705,
+          376
+        ]
+      },
+      "validation": {
+        "rows": 771,
+        "class_counts": [
+          677,
+          94
+        ]
+      },
+      "test": {
+        "rows": 1285,
+        "class_counts": [
+          1128,
+          157
+        ]
+      }
+    },
+    "preprocessing_seconds": 1.399760999949649,
+    "file_sha256": {
+      "uci-sms-228.zip": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=10, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 10,
+    "parameters": 1537,
+    "threshold": 0.575,
+    "test": {
+      "f1": 0.8954248366013072,
+      "precision": 0.9194630872483222,
+      "recall": 0.8726114649681529,
+      "accuracy": 0.9750972762645914,
+      "auroc": 0.979327596331933,
+      "average_precision": 0.9527759847968168,
+      "brier": 0.019142271584883318,
+      "confusion": [
+        [
+          1116,
+          12
+        ],
+        [
+          20,
+          137
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.9947089947089947,
+      "precision": 0.9894736842105263,
+      "recall": 1.0,
+      "accuracy": 0.9987017202207076,
+      "auroc": 1.0,
+      "average_precision": 1.0,
+      "brier": 0.004201345570835115,
+      "confusion": [
+        [
+          2701,
+          4
+        ],
+        [
+          0,
+          376
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.9578947368421052,
+      "precision": 0.9479166666666666,
+      "recall": 0.9680851063829787,
+      "accuracy": 0.9896238651102465,
+      "auroc": 0.9988371727584148,
+      "average_precision": 0.9933003713980113,
+      "brier": 0.011536988742493716,
+      "confusion": [
+        [
+          672,
+          5
+        ],
+        [
+          3,
+          91
+        ]
+      ]
+    },
+    "training_seconds": 0.5229430000763386,
+    "cpu_seconds": 0.5,
+    "batch_inference_seconds": 0.01791618000715971,
+    "post_fit_rss_mib": 283.2265625,
+    "process_peak_mib": 395.01171875
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=1536, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 453761,
+    "epochs_run": 5,
+    "best_epoch": 1,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.9,
+    "test": {
+      "f1": 0.8551236749116607,
+      "precision": 0.9603174603174603,
+      "recall": 0.7707006369426752,
+      "accuracy": 0.9680933852140078,
+      "auroc": 0.9644656005782174,
+      "average_precision": 0.9255234066983747,
+      "brier": 0.05148750161566236,
+      "confusion": [
+        [
+          1123,
+          5
+        ],
+        [
+          36,
+          121
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.9222065063649222,
+      "precision": 0.9848942598187311,
+      "recall": 0.8670212765957447,
+      "accuracy": 0.982148653034729,
+      "auroc": 0.9972607857788965,
+      "average_precision": 0.9872845787429682,
+      "brier": 0.03291252384290524,
+      "confusion": [
+        [
+          2700,
+          5
+        ],
+        [
+          50,
+          326
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.967032967032967,
+      "precision": 1.0,
+      "recall": 0.9361702127659575,
+      "accuracy": 0.9922178988326849,
+      "auroc": 0.9984443257173387,
+      "average_precision": 0.9916635869442871,
+      "brier": 0.04125026802535799,
+      "confusion": [
+        [
+          677,
+          0
+        ],
+        [
+          6,
+          88
+        ]
+      ]
+    },
+    "training_seconds": 17.35916230001021,
+    "cpu_seconds": 5.4375,
+    "batch_inference_seconds": 0.053856420004740356,
+    "post_fit_rss_mib": 354.7109375,
+    "process_peak_mib": 395.01171875
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.04030116168964648,
+      "relative_pct": -4.50078667044957
+    },
+    "precision": {
+      "absolute": 0.040854373069138195,
+      "relative_pct": 4.443285830147147
+    },
+    "recall": {
+      "absolute": -0.10191082802547768,
+      "relative_pct": -11.678832116788318
+    },
+    "accuracy": {
+      "absolute": -0.007003891050583633,
+      "relative_pct": -0.7182761372705482
+    },
+    "auroc": {
+      "absolute": -0.014861995753715607,
+      "relative_pct": -1.517571424452976
+    },
+    "average_precision": {
+      "absolute": -0.02725257809844206,
+      "relative_pct": -2.860334279337842
+    },
+    "brier": {
+      "absolute": 0.03234523003077904,
+      "relative_pct": 168.97278824693993
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

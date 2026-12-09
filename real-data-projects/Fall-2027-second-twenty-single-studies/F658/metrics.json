@@ -1,0 +1,249 @@
+{
+  "study": {
+    "id": "F658",
+    "name": "Toni Kazic",
+    "selected": [
+      "HyperTopo-Adapters: Geometry- and Topology-Aware Segmentation of Leaf Lesions on Frozen Encoders",
+      "https://doi.org/10.48550/arXiv.2601.06067"
+    ],
+    "references": [
+      [
+        "HyperTopo-Adapters: Geometry- and Topology-Aware Segmentation of Leaf Lesions on Frozen Encoders",
+        "https://doi.org/10.48550/arXiv.2601.06067"
+      ],
+      [
+        "MaizeStandCounting (MaSC): Automated and Accurate Maize Stand Counting from UAV Imagery Using Image Processing and Deep Learning",
+        "https://doi.org/10.48550/arXiv.2510.07580"
+      ],
+      [
+        "Maize Seedling Detection Dataset (MSDD): A Curated High-Resolution RGB Dataset for Seedling Maize Detection and Benchmarking with YOLOv9, YOLO11, YOLOv12 and Faster-RCNN",
+        "https://doi.org/10.48550/arXiv.2509.15181"
+      ]
+    ],
+    "dataset": "digits",
+    "variant": 6,
+    "title": "Image pattern classification with simulated blur",
+    "scope": "Use public digit images to test visual features after blur. This is a morphology proxy and does not predict crop disease or segment lesions."
+  },
+  "dataset": {
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+    "rows": 1797,
+    "features": 64,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 1797,
+      "class_counts": [
+        1616,
+        181
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 1077,
+        "class_counts": [
+          968,
+          109
+        ]
+      },
+      "validation": {
+        "rows": 270,
+        "class_counts": [
+          243,
+          27
+        ]
+      },
+      "test": {
+        "rows": 450,
+        "class_counts": [
+          405,
+          45
+        ]
+      }
+    },
+    "preprocessing_seconds": 0.025484399986453354,
+    "file_sha256": {}
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=10, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 10,
+    "parameters": 65,
+    "threshold": 0.7,
+    "test": {
+      "f1": 0.945054945054945,
+      "precision": 0.9347826086956522,
+      "recall": 0.9555555555555556,
+      "accuracy": 0.9888888888888889,
+      "auroc": 0.998244170096022,
+      "average_precision": 0.987850929593997,
+      "brier": 0.014907467592166579,
+      "confusion": [
+        [
+          402,
+          3
+        ],
+        [
+          2,
+          43
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.981651376146789,
+      "precision": 0.981651376146789,
+      "recall": 0.981651376146789,
+      "accuracy": 0.9962859795728877,
+      "auroc": 0.999886268860414,
+      "average_precision": 0.9990060314500868,
+      "brier": 0.005784887803153058,
+      "confusion": [
+        [
+          966,
+          2
+        ],
+        [
+          2,
+          107
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "accuracy": 1.0,
+      "auroc": 1.0,
+      "average_precision": 0.9999999999999998,
+      "brier": 0.005687813733653913,
+      "confusion": [
+        [
+          243,
+          0
+        ],
+        [
+          0,
+          27
+        ]
+      ]
+    },
+    "training_seconds": 0.02564789995085448,
+    "cpu_seconds": 0.015625,
+    "batch_inference_seconds": 0.00020066001452505587,
+    "post_fit_rss_mib": 260.48828125,
+    "process_peak_mib": 260.4921875
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 8, 8))\n  (1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (2): GELU(approximate='none')\n  (3): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (4): GELU(approximate='none')\n  (5): AdaptiveAvgPool2d(output_size=3)\n  (6): Flatten(start_dim=1, end_dim=-1)\n  (7): Linear(in_features=576, out_features=192, bias=True)\n  (8): GELU(approximate='none')\n  (9): Dropout(p=0.15, inplace=False)\n  (10): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "parameters": 129793,
+    "epochs_run": 12,
+    "best_epoch": 12,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.825,
+    "test": {
+      "f1": 0.8131868131868132,
+      "precision": 0.8043478260869565,
+      "recall": 0.8222222222222222,
+      "accuracy": 0.9622222222222222,
+      "auroc": 0.9900137174211249,
+      "average_precision": 0.924424269162376,
+      "brier": 0.03174472108991756,
+      "confusion": [
+        [
+          396,
+          9
+        ],
+        [
+          8,
+          37
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.8899082568807339,
+      "precision": 0.8899082568807339,
+      "recall": 0.8899082568807339,
+      "accuracy": 0.9777158774373259,
+      "auroc": 0.9952991128971113,
+      "average_precision": 0.9524950457836466,
+      "brier": 0.022154655992550232,
+      "confusion": [
+        [
+          956,
+          12
+        ],
+        [
+          12,
+          97
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.9285714285714286,
+      "precision": 0.896551724137931,
+      "recall": 0.9629629629629629,
+      "accuracy": 0.9851851851851852,
+      "auroc": 0.9955799420819996,
+      "average_precision": 0.968254496270178,
+      "brier": 0.034041857326041244,
+      "confusion": [
+        [
+          240,
+          3
+        ],
+        [
+          1,
+          26
+        ]
+      ]
+    },
+    "training_seconds": 7.619705299963243,
+    "cpu_seconds": 6.65625,
+    "batch_inference_seconds": 0.042069460009224714,
+    "post_fit_rss_mib": 349.87890625,
+    "process_peak_mib": 350.046875
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.13186813186813184,
+      "relative_pct": -13.953488372093021
+    },
+    "precision": {
+      "absolute": -0.13043478260869568,
+      "relative_pct": -13.953488372093025
+    },
+    "recall": {
+      "absolute": -0.13333333333333341,
+      "relative_pct": -13.95348837209303
+    },
+    "accuracy": {
+      "absolute": -0.026666666666666727,
+      "relative_pct": -2.696629213483152
+    },
+    "auroc": {
+      "absolute": -0.008230452674897082,
+      "relative_pct": -0.8244929368438373
+    },
+    "average_precision": {
+      "absolute": -0.06342666043162104,
+      "relative_pct": -6.420671229989039
+    },
+    "brier": {
+      "absolute": 0.016837253497750983,
+      "relative_pct": 112.94509542719683
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

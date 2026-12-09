@@ -1,0 +1,251 @@
+{
+  "study": {
+    "id": "F512",
+    "name": "Ramana Vinjamuri",
+    "selected": [
+      "Adaptive Learning-Based Haptic Motion Copying for Stroke Rehabilitation Using Gaussian Process Regression",
+      "https://doi.org/10.1109/i-CREATe67590.2025.11478159"
+    ],
+    "references": [
+      [
+        "Adaptive Learning-Based Haptic Motion Copying for Stroke Rehabilitation Using Gaussian Process Regression",
+        "https://doi.org/10.1109/i-CREATe67590.2025.11478159"
+      ],
+      [
+        "Facial Expression Recognition With an Efficient Mix Transformer for Affective Human-Robot Interaction",
+        "https://doi.org/10.1109/TAFFC.2025.3567966"
+      ],
+      [
+        "A Hybrid EEG-EMG Framework for Humanoid Control using Deep Learning Transformers",
+        "https://doi.org/10.1109/ROBIO64047.2024.10907308"
+      ]
+    ],
+    "dataset": "emg",
+    "variant": 3,
+    "title": "Gesture prediction from surface EMG on unseen people",
+    "scope": "The rehabilitation paper motivates movement-related signal modeling. Test a real EMG gesture class with disjoint people. Rehabilitation efficacy and haptic control are outside the benchmark."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/481/emg+data+for+gestures",
+    "rows": 22791,
+    "features": 64,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 22791,
+      "class_counts": [
+        19027,
+        3764
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 14067,
+        "class_counts": [
+          11725,
+          2342
+        ]
+      },
+      "validation": {
+        "rows": 3646,
+        "class_counts": [
+          3060,
+          586
+        ]
+      },
+      "test": {
+        "rows": 5078,
+        "class_counts": [
+          4242,
+          836
+        ]
+      }
+    },
+    "preprocessing_seconds": 7.6954706001561135,
+    "file_sha256": {
+      "emg-gestures.zip": "e82247b6478e5a1c5ad621c1f2cc1bb878547c51f01f4e6226abb2a4819ce4ee"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=0.1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 65,
+    "threshold": 0.5499999999999999,
+    "test": {
+      "f1": 0.5977011494252874,
+      "precision": 0.5133047210300429,
+      "recall": 0.715311004784689,
+      "accuracy": 0.8414730208743599,
+      "auroc": 0.8564370534797842,
+      "average_precision": 0.5755730332940195,
+      "brier": 0.1456209283168464,
+      "confusion": [
+        [
+          3675,
+          567
+        ],
+        [
+          238,
+          598
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.6871758182793776,
+      "precision": 0.5912588488765774,
+      "recall": 0.8202391118701964,
+      "accuracy": 0.8756664534015781,
+      "auroc": 0.9104587226123865,
+      "average_precision": 0.6641129569560165,
+      "brier": 0.12434735250911093,
+      "confusion": [
+        [
+          10397,
+          1328
+        ],
+        [
+          421,
+          1921
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.5912031047865459,
+      "precision": 0.47604166666666664,
+      "recall": 0.7798634812286689,
+      "accuracy": 0.8266593527153044,
+      "auroc": 0.862743425015057,
+      "average_precision": 0.49936021585334395,
+      "brier": 0.1546713476804293,
+      "confusion": [
+        [
+          2557,
+          503
+        ],
+        [
+          129,
+          457
+        ]
+      ]
+    },
+    "training_seconds": 0.2423306000418961,
+    "cpu_seconds": 0.25,
+    "batch_inference_seconds": 0.0033730000257492067,
+    "post_fit_rss_mib": 276.5625,
+    "process_peak_mib": 319.32421875
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=64, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 218241,
+    "epochs_run": 12,
+    "best_epoch": 10,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.85,
+    "test": {
+      "f1": 0.6939461883408071,
+      "precision": 0.6529535864978903,
+      "recall": 0.7404306220095693,
+      "accuracy": 0.8924773532886964,
+      "auroc": 0.9162307208164425,
+      "average_precision": 0.7275918010840593,
+      "brier": 0.10705565399021616,
+      "confusion": [
+        [
+          3913,
+          329
+        ],
+        [
+          217,
+          619
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.8707427164546574,
+      "precision": 0.8380726698262243,
+      "recall": 0.9060631938514091,
+      "accuracy": 0.9552143314139475,
+      "auroc": 0.9863154157236267,
+      "average_precision": 0.9290322060162581,
+      "brier": 0.05488692002344118,
+      "confusion": [
+        [
+          11315,
+          410
+        ],
+        [
+          220,
+          2122
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.6819258089976322,
+      "precision": 0.6343612334801763,
+      "recall": 0.7372013651877133,
+      "accuracy": 0.8894679100383982,
+      "auroc": 0.9160147449195833,
+      "average_precision": 0.7619847009277579,
+      "brier": 0.11347529141962459,
+      "confusion": [
+        [
+          2811,
+          249
+        ],
+        [
+          154,
+          432
+        ]
+      ]
+    },
+    "training_seconds": 27.175299699883908,
+    "cpu_seconds": 25.1875,
+    "batch_inference_seconds": 0.12084553996101022,
+    "post_fit_rss_mib": 346.97265625,
+    "process_peak_mib": 350.640625
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": 0.09624503891551972,
+      "relative_pct": 16.102535357019644
+    },
+    "precision": {
+      "absolute": 0.13964886546784738,
+      "relative_pct": 27.205840847833148
+    },
+    "recall": {
+      "absolute": 0.02511961722488032,
+      "relative_pct": 3.51170568561872
+    },
+    "accuracy": {
+      "absolute": 0.05100433241433644,
+      "relative_pct": 6.061315235197763
+    },
+    "auroc": {
+      "absolute": 0.05979366733665836,
+      "relative_pct": 6.981676831205641
+    },
+    "average_precision": {
+      "absolute": 0.15201876779003975,
+      "relative_pct": 26.41172518455779
+    },
+    "brier": {
+      "absolute": -0.03856527432663023,
+      "relative_pct": -26.48333228773185
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

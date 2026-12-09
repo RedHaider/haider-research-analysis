@@ -1,0 +1,51 @@
+{
+  "test": {
+    "mae": 0.7522582736569077,
+    "rmse": 1.0384884059854305,
+    "r2": 0.1470640637351519
+  },
+  "validation": {
+    "mae": 0.4850238196661034,
+    "rmse": 0.6373997163102492,
+    "r2": 0.7717749611903483
+  },
+  "train": {
+    "mae": 0.23311317017520494,
+    "rmse": 0.33778095337750136,
+    "r2": 0.9059021963404119
+  },
+  "threshold": null,
+  "hyperparameters": {
+    "categorical_features": "from_dtype",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 1,
+    "learning_rate": 0.08,
+    "loss": "squared_error",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 70,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "quantile": null,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "validation_leaf_grid": [
+    7,
+    15,
+    31
+  ],
+  "training_seconds": 0.6231889999471605,
+  "cpu_seconds": 0.609375,
+  "batch_inference_seconds": 0.09178905999287963,
+  "post_fit_rss_mib": 162.203125,
+  "process_peak_mib": 931.60546875
+}

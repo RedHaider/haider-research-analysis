@@ -1,0 +1,252 @@
+{
+  "study": {
+    "id": "F532",
+    "name": "Tianyang Wang",
+    "selected": [
+      "Multi-scale dynamic graph mutual information network for planet bearing health monitoring under imbalanced data",
+      "https://doi.org/10.1016/j.aei.2024.103096"
+    ],
+    "references": [
+      [
+        "A Comprehensive Survey and Guide to Multimodal Large Language Models in Vision-Language Tasks",
+        "https://doi.org/10.48550/arXiv.2411.06284"
+      ],
+      [
+        "Mitigating Image Captioning Hallucinations in Vision-Language Models",
+        "https://doi.org/10.48550/arXiv.2505.03420"
+      ],
+      [
+        "Multi-scale dynamic graph mutual information network for planet bearing health monitoring under imbalanced data",
+        "https://doi.org/10.1016/j.aei.2024.103096"
+      ]
+    ],
+    "dataset": "gas",
+    "variant": 6,
+    "title": "Rare-class sensor recognition with limited positive labels",
+    "scope": "Bearing health monitoring motivates classifying signals under operational drift. Gas sensors substitute for bearing vibration, so the study makes no machinery claims. Use only 120 positive training examples to test a label-scarce sensor-drift task. Validation and test keep their natural class distributions.",
+    "setting": "sparse_gas"
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/224/gas+sensor+array+drift+dataset",
+    "rows": 13910,
+    "features": 128,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 13910,
+      "class_counts": [
+        12077,
+        1833
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 5507,
+        "class_counts": [
+          5387,
+          120
+        ]
+      },
+      "validation": {
+        "rows": 3907,
+        "class_counts": [
+          3321,
+          586
+        ]
+      },
+      "test": {
+        "rows": 4070,
+        "class_counts": [
+          3369,
+          701
+        ]
+      }
+    },
+    "preprocessing_seconds": 1.5498326001688838,
+    "file_sha256": {
+      "gas-sensor-drift.zip": "91e8f466f202e7a093d657673ce47311c3e90416f7df3057966058961c351fe4"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 1,
+    "parameters": 129,
+    "threshold": 0.27499999999999997,
+    "test": {
+      "f1": 0.6581986143187067,
+      "precision": 0.5528612997090203,
+      "recall": 0.8131241084165478,
+      "accuracy": 0.8545454545454545,
+      "auroc": 0.9267344407704892,
+      "average_precision": 0.7702637231868964,
+      "brier": 0.0810169634462307,
+      "confusion": [
+        [
+          2908,
+          461
+        ],
+        [
+          131,
+          570
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.9022556390977443,
+      "precision": 0.821917808219178,
+      "recall": 1.0,
+      "accuracy": 0.9952787361539859,
+      "auroc": 1.0,
+      "average_precision": 0.9999999999999999,
+      "brier": 0.0013380650371800553,
+      "confusion": [
+        [
+          5361,
+          26
+        ],
+        [
+          0,
+          120
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.935226264418811,
+      "precision": 0.9741219963031423,
+      "recall": 0.8993174061433447,
+      "accuracy": 0.9813155874072178,
+      "auroc": 0.9934602740035744,
+      "average_precision": 0.9459657742472142,
+      "brier": 0.03087551383315197,
+      "confusion": [
+        [
+          3307,
+          14
+        ],
+        [
+          59,
+          527
+        ]
+      ]
+    },
+    "training_seconds": 0.2968438998796046,
+    "cpu_seconds": 0.296875,
+    "batch_inference_seconds": 0.004384900024160743,
+    "post_fit_rss_mib": 274.66796875,
+    "process_peak_mib": 309.39453125
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=128, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 228481,
+    "epochs_run": 7,
+    "best_epoch": 3,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.9,
+    "test": {
+      "f1": 0.543509965969859,
+      "precision": 0.41224188790560473,
+      "recall": 0.797432239657632,
+      "accuracy": 0.7692874692874693,
+      "auroc": 0.8210782289982212,
+      "average_precision": 0.35214432499981163,
+      "brier": 0.310546727675321,
+      "confusion": [
+        [
+          2572,
+          797
+        ],
+        [
+          142,
+          559
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.6648199445983379,
+      "precision": 0.4979253112033195,
+      "recall": 1.0,
+      "accuracy": 0.9780279644089341,
+      "auroc": 0.9985690860714064,
+      "average_precision": 0.9128214350876357,
+      "brier": 0.09946122719404053,
+      "confusion": [
+        [
+          5266,
+          121
+        ],
+        [
+          0,
+          120
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.8530120481927711,
+      "precision": 0.8057663125948407,
+      "recall": 0.9061433447098977,
+      "accuracy": 0.9531609930893269,
+      "auroc": 0.9858039592910149,
+      "average_precision": 0.9109522558089854,
+      "brier": 0.18701749148933763,
+      "confusion": [
+        [
+          3193,
+          128
+        ],
+        [
+          55,
+          531
+        ]
+      ]
+    },
+    "training_seconds": 6.967426300048828,
+    "cpu_seconds": 5.765625,
+    "batch_inference_seconds": 0.05022042002528906,
+    "post_fit_rss_mib": 347.0703125,
+    "process_peak_mib": 348.97265625
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.11468864834884773,
+      "relative_pct": -17.424626222824934
+    },
+    "precision": {
+      "absolute": -0.14061941180341558,
+      "relative_pct": -25.434844485845872
+    },
+    "recall": {
+      "absolute": -0.015691868758915817,
+      "relative_pct": -1.9298245614035066
+    },
+    "accuracy": {
+      "absolute": -0.08525798525798522,
+      "relative_pct": -9.976998274870612
+    },
+    "auroc": {
+      "absolute": -0.10565621177226792,
+      "relative_pct": -11.400915637107984
+    },
+    "average_precision": {
+      "absolute": -0.41811939818708477,
+      "relative_pct": -54.28262887120707
+    },
+    "brier": {
+      "absolute": 0.22952976422909027,
+      "relative_pct": 283.3107468677525
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

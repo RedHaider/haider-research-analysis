@@ -1,0 +1,522 @@
+[
+  {
+    "id": "F479",
+    "name": "Abdullah Mueen",
+    "selected": [
+      "DAMP: accurate time series anomaly detection on trillions of datapoints and ultra-fast arriving data streams",
+      "https://doi.org/10.1007/s10618-022-00911-7"
+    ],
+    "references": [
+      [
+        "DAMP: accurate time series anomaly detection on trillions of datapoints and ultra-fast arriving data streams",
+        "https://doi.org/10.1007/s10618-022-00911-7"
+      ],
+      [
+        "Matrix Profile XXIV: Scaling Time Series Anomaly Detection to Trillions of Datapoints and Ultra-fast Arriving Data Streams",
+        "https://doi.org/10.1145/3534678.3539271"
+      ],
+      [
+        "Experimental Comparison and Survey of Twelve Time Series Anomaly Detection Algorithms (Extended Abstract)",
+        "https://doi.org/10.24963/ijcai.2022/801"
+      ]
+    ],
+    "dataset": "spike",
+    "variant": "Appliances:high",
+    "title": "Detection of elevated appliance demand from past readings",
+    "scope": "DAMP motivates time-series anomaly detection. Use the next observed demand crossing a train-derived upper decile as a labeled spike, with ordered train, validation and test windows. This evaluates supervised event forecasting rather than streaming discord discovery."
+  },
+  {
+    "id": "F482",
+    "name": "Antonios Anastasopoulos",
+    "selected": [
+      "Investigating Meta-Learning Algorithms for Low-Resource Natural Language Understanding Tasks",
+      "https://doi.org/10.18653/v1/D19-1112"
+    ],
+    "references": [
+      [
+        "Investigating Meta-Learning Algorithms for Low-Resource Natural Language Understanding Tasks",
+        "https://doi.org/10.18653/v1/D19-1112"
+      ],
+      [
+        "CMULAB: An Open-Source Framework for Training and Deployment of Natural Language Processing Models",
+        "https://doi.org/10.48550/arXiv.2404.02408"
+      ],
+      [
+        "Machine Translation into Low-resource Language Varieties",
+        "https://aclanthology.org/2021.acl-short.16"
+      ]
+    ],
+    "dataset": "audio",
+    "variant": "yes:low",
+    "title": "Speech command recognition with fewer labeled training examples",
+    "scope": "The low-resource NLU paper motivates a limited-label benchmark. Detect the spoken command yes in a fixed speaker-disjoint split. Speech command classification is a proxy for low-resource language understanding."
+  },
+  {
+    "id": "F485",
+    "name": "David Porfirio",
+    "selected": [
+      "Nose Knows: A Human-Centered Robotic Air Quality Monitor",
+      "https://doi.org/10.1145/3776734.3794605"
+    ],
+    "references": [
+      [
+        "Nose Knows: A Human-Centered Robotic Air Quality Monitor",
+        "https://doi.org/10.1145/3776734.3794605"
+      ],
+      [
+        "Uncertainty Expression for Human-Robot Task Communication",
+        "https://dl.acm.org/doi/10.5555/3709347.3743805"
+      ],
+      [
+        "Guidelines for a Human-Robot Interaction Specification Language",
+        "https://doi.org/10.1109/RO-MAN57019.2023.10309563"
+      ]
+    ],
+    "dataset": "gas",
+    "variant": 1,
+    "title": "Gas recognition on later sensor batches",
+    "scope": "Nose Knows motivates interpreting appliance-scale chemical sensing data. Predict a documented gas class across acquisition batches. The result does not validate indoor air-quality sensing or a robot interface."
+  },
+  {
+    "id": "F486",
+    "name": "Jessica Lin",
+    "selected": [
+      "RandomAD: A Random Kernel-Based Anomaly Detector for Time Series",
+      "https://doi.org/10.1007/978-3-032-05962-8_10"
+    ],
+    "references": [
+      [
+        "RandomAD: A Random Kernel-Based Anomaly Detector for Time Series",
+        "https://doi.org/10.1007/978-3-032-05962-8_10"
+      ],
+      [
+        "Developer Productivity for Humans, Part 7: Software Quality",
+        "https://doi.org/10.1109/MS.2023.3324830"
+      ],
+      [
+        "Interactive Dialogue Agents via Reinforcement Learning on Hindsight Regenerations",
+        "https://doi.org/10.48550/arXiv.2411.05194"
+      ]
+    ],
+    "dataset": "spike",
+    "variant": "T_out:low",
+    "title": "Predict low-temperature events on an ordered holdout",
+    "scope": "RandomAD motivates testing unusual sequential behavior. The event is a negative deviation from the mean of the previous six readings, with an early-training tenth-percentile cutoff and ordered holdouts. This is a supervised forecast proxy."
+  },
+  {
+    "id": "F488",
+    "name": "Shuochao Yao",
+    "selected": [
+      "Contrastive Self-Supervised Representation Learning for Sensing Signals from the Time-Frequency Perspective",
+      "https://doi.org/10.1109/ICCCN52240.2021.9522151"
+    ],
+    "references": [
+      [
+        "Contrastive Self-Supervised Representation Learning for Sensing Signals from the Time-Frequency Perspective",
+        "https://doi.org/10.1109/ICCCN52240.2021.9522151"
+      ],
+      [
+        "DeepSense: A Unified Deep Learning Framework for Time-Series Mobile Sensing Data Processing",
+        "https://doi.org/10.1145/3038912.3052577"
+      ],
+      [
+        "STFNets: Learning Sensing Signals from the Time-Frequency Perspective with Short-Time Fourier Neural Networks",
+        "https://doi.org/10.1145/3308558.3313426"
+      ]
+    ],
+    "dataset": "audio",
+    "variant": "up:spectral",
+    "title": "Recognition of an upward voice command using spectral frames",
+    "scope": "Time-frequency sensing work motivates spectral inputs. The test holds out speakers and compares two supervised models. No self-supervised pretraining was used."
+  },
+  {
+    "id": "F493",
+    "name": "Kevin Desai",
+    "selected": [
+      "Applying Computer Vision to Analyze Self-Injurious Behaviors in Children with Autism Spectrum Disorder",
+      "https://doi.org/10.1109/WACVW65960.2025.00007"
+    ],
+    "references": [
+      [
+        "Applying Computer Vision to Analyze Self-Injurious Behaviors in Children with Autism Spectrum Disorder",
+        "https://doi.org/10.1109/WACVW65960.2025.00007"
+      ],
+      [
+        "To Agree or To Be Right? The Grounding-Sycophancy Tradeoff in Medical Vision-Language Models",
+        "https://doi.org/10.48550/arXiv.2603.22623"
+      ],
+      [
+        "Multimodal Data Streaming using Visual IoTs and Wearables for Telerehabilitation and Teletreatment",
+        "https://doi.org/10.23919/WAC50355.2021.9559516"
+      ]
+    ],
+    "dataset": "har",
+    "variant": 5,
+    "title": "Standing activity recognition with partially observed inertial features",
+    "scope": "The paper uses machine perception to analyze behavior. This benchmark uses only the public standing label from adult smartphone recordings. It contains no child or self-injury labels and cannot support behavioral screening claims."
+  },
+  {
+    "id": "F494",
+    "name": "Dhireesha Kudithipudi",
+    "selected": [
+      "Extreme learning machine as a generalizable classification engine",
+      "https://doi.org/10.1109/IJCNN.2017.7966279"
+    ],
+    "references": [
+      [
+        "Extreme learning machine as a generalizable classification engine",
+        "https://doi.org/10.1109/IJCNN.2017.7966279"
+      ],
+      [
+        "NEO: Neuron State Dependent Mechanisms for Efficient Continual Learning",
+        "https://doi.org/10.1145/3584954.3584960"
+      ],
+      [
+        "A current-mode CMOS/memristor hybrid implementation of an extreme learning machine",
+        "https://doi.org/10.1145/2591513.2591572"
+      ]
+    ],
+    "dataset": "forest",
+    "variant": 2,
+    "title": "Forest cover classification across wilderness areas",
+    "scope": "The classification-engine paper motivates a cross-region generalization check. Predict cover type 2 using public cartographic measurements, with wilderness areas separated across splits."
+  },
+  {
+    "id": "F495",
+    "name": "Palden Lama",
+    "selected": [
+      "A Converting Autoencoder Toward Low-latency and Energy-efficient DNN Inference at the Edge",
+      "https://doi.org/10.1109/IPDPSW63119.2024.00117"
+    ],
+    "references": [
+      [
+        "A Converting Autoencoder Toward Low-latency and Energy-efficient DNN Inference at the Edge",
+        "https://doi.org/10.1109/IPDPSW63119.2024.00117"
+      ],
+      [
+        "Bridging Hardware Barriers in Operating Systems Education through Hybrid Cloud Infrastructure",
+        "https://doi.org/10.1145/3770761.3777182"
+      ],
+      [
+        "Performance Isolation of Data-Intensive Scale-out Applications in a Multi-tenant Cloud",
+        "https://doi.org/10.1109/IPDPS.2018.00019"
+      ]
+    ],
+    "dataset": "fashion",
+    "variant": "6:shallow",
+    "title": "Image classification with a compute comparison",
+    "scope": "The edge autoencoder paper motivates measuring fit time, inference time and memory. Predict shirt versus other Fashion-MNIST labels on the official test set. Neither an autoencoder conversion nor target-device performance is evaluated."
+  },
+  {
+    "id": "F496",
+    "name": "Peyman Najafirad",
+    "selected": [
+      "Machine Learning Fairness in House Price Prediction: A Case Study of America's Expanding Metropolises",
+      "https://doi.org/10.48550/arXiv.2505.01591"
+    ],
+    "references": [
+      [
+        "Machine Learning Fairness in House Price Prediction: A Case Study of America's Expanding Metropolises",
+        "https://doi.org/10.48550/arXiv.2505.01591"
+      ],
+      [
+        "ZRG: A High Resolution 3D Residential Rooftop Geometry Dataset for Machine Learning",
+        "https://doi.org/10.48550/arXiv.2304.13219"
+      ],
+      [
+        "Deciphering Textual Authenticity: A Generalized Strategy through the Lens of Large Language Semantics for Detecting Human vs. Machine-Generated Text",
+        "https://www.usenix.org/conference/usenixsecurity24/presentation/bethany"
+      ]
+    ],
+    "dataset": "housing",
+    "variant": 0,
+    "title": "House value regression with geographically separated holdouts",
+    "scope": "The housing-price paper motivates checking geographic generalization. Compare residential value prediction across California latitude bands. Without protected-group labels this does not evaluate fairness."
+  },
+  {
+    "id": "F501",
+    "name": "Mimi Xie",
+    "selected": [
+      "Efficient and Direct Inference of Heart Rate Variability using Both Signal Processing and Machine Learning",
+      "https://doi.org/10.1145/3580252.3586971"
+    ],
+    "references": [
+      [
+        "Efficient and Direct Inference of Heart Rate Variability using Both Signal Processing and Machine Learning",
+        "https://doi.org/10.1145/3580252.3586971"
+      ],
+      [
+        "Deep Learning Based IoT System for Real-time Traffic Risk Notifications",
+        "https://doi.org/10.1109/ISQED60706.2024.10528772"
+      ],
+      [
+        "Autonomous UAV-Assisted IoT Systems with Deep Reinforcement Learning Based Data Ferry",
+        "https://doi.org/10.23919/DATE64628.2025.10993262"
+      ]
+    ],
+    "dataset": "ecg_hr",
+    "variant": 0,
+    "title": "Predict recorded heart rate from selected ECG morphology",
+    "scope": "The cited study estimates heart-rate variability. Predict the recorded heart-rate feature using patient-disjoint PTB-XL folds. Exclude global rate, interval and timing fields by using only lead-specific wave-area features. The target is heart rate rather than beat-to-beat variability."
+  },
+  {
+    "id": "F504",
+    "name": "Latifur Khan",
+    "selected": [
+      "Few-Sample and Adversarial Representation Learning for Continual Stream Mining",
+      "https://doi.org/10.1145/3366423.3380153"
+    ],
+    "references": [
+      [
+        "Few-Sample and Adversarial Representation Learning for Continual Stream Mining",
+        "https://doi.org/10.1145/3366423.3380153"
+      ],
+      [
+        "Few Sample Learning without Data Storage for Lifelong Stream Mining (Student Abstract)",
+        "https://doi.org/10.1609/aaai.v34i10.7253"
+      ],
+      [
+        "CLEAR: Contrastive-Prototype Learning with Drift Estimation for Resource Constrained Stream Mining",
+        "https://doi.org/10.1145/3442381.3449820"
+      ]
+    ],
+    "dataset": "gas",
+    "variant": 6,
+    "title": "Classification of an underrepresented gas under batch drift",
+    "scope": "Continual stream mining motivates a later-batch test. Fit on early gas batches and evaluate one gas type on later observations. No continual updates or adversarial representation learning are performed."
+  },
+  {
+    "id": "F506",
+    "name": "Yapeng Tian",
+    "selected": [
+      "Language-Guided Adaptive Vision Token Pruning for Efficient Multimodal Large Language Models",
+      "https://doi.org/10.1007/978-981-96-8186-0_9"
+    ],
+    "references": [
+      [
+        "Language-Guided Adaptive Vision Token Pruning for Efficient Multimodal Large Language Models",
+        "https://doi.org/10.1007/978-981-96-8186-0_9"
+      ],
+      [
+        "Vision Token Reduction via Attention-Driven Self-Compression for Efficient Multimodal Large Language Models",
+        "https://doi.org/10.48550/arXiv.2602.12618"
+      ],
+      [
+        "Modality-Inconsistent Continual Learning of Multimodal Large Language Models",
+        "https://doi.org/10.48550/arXiv.2412.13050"
+      ]
+    ],
+    "dataset": "fashion",
+    "variant": "8:mask",
+    "title": "Bag recognition after removing image regions",
+    "scope": "Token pruning motivates testing image recognition with reduced input. Compare CNN and linear baselines on images after removing a fixed quadrant. This does not measure token pruning or a multimodal model."
+  },
+  {
+    "id": "F507",
+    "name": "Tejas Gokhale",
+    "selected": [
+      "Towards robust visual understanding: A paradigm shift in computer vision from recognition to reasoning",
+      "https://doi.org/10.1002/aaai.12194"
+    ],
+    "references": [
+      [
+        "Towards robust visual understanding: A paradigm shift in computer vision from recognition to reasoning",
+        "https://doi.org/10.1002/aaai.12194"
+      ],
+      [
+        "Vision beyond Pixels: Visual Reasoning via Blocksworld Abstractions",
+        "https://doi.org/10.24963/ijcai.2019/907"
+      ],
+      [
+        "TripletCLIP: Improving Compositional Reasoning of CLIP via Synthetic Vision-Language Negatives",
+        "https://papers.nips.cc/paper_files/paper/2024/hash/39781da4b5d05bc2908ce08e43bc6404-Abstract-Conference.html"
+      ]
+    ],
+    "dataset": "fashion",
+    "variant": "0:noise",
+    "title": "T-shirt recognition with test-only noise",
+    "scope": "The selected paper motivates robustness beyond standard recognition. Train on clean Fashion-MNIST and apply seeded noise only to test images. Semantic reasoning is outside scope."
+  },
+  {
+    "id": "F511",
+    "name": "Tim Oates",
+    "selected": [
+      "RPM: Representative Pattern Mining for Efficient Time Series Classification",
+      "https://doi.org/10.5441/002/edbt.2016.19"
+    ],
+    "references": [
+      [
+        "RPM: Representative Pattern Mining for Efficient Time Series Classification",
+        "https://doi.org/10.5441/002/edbt.2016.19"
+      ],
+      [
+        "Imaging Time-Series to Improve Classification and Imputation",
+        "https://ijcai.org/Abstract/15/553"
+      ],
+      [
+        "Time Warping Symbolic Aggregation Approximation with Bag-of-Patterns Representation for Time Series Classification",
+        "https://doi.org/10.1109/ICMLA.2014.49"
+      ]
+    ],
+    "dataset": "har",
+    "variant": 2,
+    "title": "Stair-ascent classification for unseen participants",
+    "scope": "Representative pattern mining motivates a sensor classification comparison. The dataset provides precomputed inertial features. This does not evaluate the RPM algorithm."
+  },
+  {
+    "id": "F512",
+    "name": "Ramana Vinjamuri",
+    "selected": [
+      "Adaptive Learning-Based Haptic Motion Copying for Stroke Rehabilitation Using Gaussian Process Regression",
+      "https://doi.org/10.1109/i-CREATe67590.2025.11478159"
+    ],
+    "references": [
+      [
+        "Adaptive Learning-Based Haptic Motion Copying for Stroke Rehabilitation Using Gaussian Process Regression",
+        "https://doi.org/10.1109/i-CREATe67590.2025.11478159"
+      ],
+      [
+        "Facial Expression Recognition With an Efficient Mix Transformer for Affective Human-Robot Interaction",
+        "https://doi.org/10.1109/TAFFC.2025.3567966"
+      ],
+      [
+        "A Hybrid EEG-EMG Framework for Humanoid Control using Deep Learning Transformers",
+        "https://doi.org/10.1109/ROBIO64047.2024.10907308"
+      ]
+    ],
+    "dataset": "emg",
+    "variant": 3,
+    "title": "Gesture prediction from surface EMG on unseen people",
+    "scope": "The rehabilitation paper motivates movement-related signal modeling. Test a real EMG gesture class with disjoint people. Rehabilitation efficacy and haptic control are outside the benchmark."
+  },
+  {
+    "id": "F520",
+    "name": "Jianwu Wang",
+    "selected": [
+      "Deep Learning Approaches for Cloud Property Retrieval: Comparing Foundation Model Fine-Tuning with Training From Scratch",
+      "https://doi.org/10.1109/ICDMW69685.2025.00360"
+    ],
+    "references": [
+      [
+        "Deep Learning Approaches for Cloud Property Retrieval: Comparing Foundation Model Fine-Tuning with Training From Scratch",
+        "https://doi.org/10.1109/ICDMW69685.2025.00360"
+      ],
+      [
+        "A novel model-data-driven sample generation approach for bearing fault diagnosis under imbalanced data conditions",
+        "https://doi.org/10.1016/j.engappai.2026.114718"
+      ],
+      [
+        "Identifying plant disease and severity from leaves: A deep multitask learning framework using triple-branch Swin Transformer and deep supervision",
+        "https://doi.org/10.1016/j.compag.2023.107809"
+      ]
+    ],
+    "dataset": "energy",
+    "variant": "T_out:5",
+    "title": "Short-horizon outdoor temperature forecasting",
+    "scope": "The cloud-retrieval paper motivates comparing learned predictors on environmental measurements. The dataset has household weather observations. No cloud-property or satellite retrieval claims follow."
+  },
+  {
+    "id": "F521",
+    "name": "Mohamed Akrout",
+    "selected": [
+      "Diffusion-Based Data Augmentation for Skin Disease Classification: Impact Across Original Medical Datasets to Fully Synthetic Images",
+      "https://doi.org/10.1007/978-3-031-53767-7_10"
+    ],
+    "references": [
+      [
+        "Diffusion-Based Data Augmentation for Skin Disease Classification: Impact Across Original Medical Datasets to Fully Synthetic Images",
+        "https://doi.org/10.1007/978-3-031-53767-7_10"
+      ],
+      [
+        "Improving Skin Condition Classification with a Visual Symptom Checker Trained Using Reinforcement Learning",
+        "https://doi.org/10.1007/978-3-030-32251-9_60"
+      ],
+      [
+        "Binary Relaxation on Unlabeled Graph Matching: A Twin-VAMP Approach",
+        "https://doi.org/10.1109/IEEECONF60004.2024.10942933"
+      ]
+    ],
+    "dataset": "breast",
+    "variant": 2,
+    "title": "Ultrasound recognition under test-only image noise",
+    "scope": "The selected paper motivates an image robustness comparison. Use the official BreastMNIST split with noise applied to the test images. Skin lesions, diffusion augmentation and clinical validity are outside scope."
+  },
+  {
+    "id": "F522",
+    "name": "Jian Huang",
+    "selected": [
+      "Learning to Predict: Collaborative Cloud-Edge Multi-Time-Scale Attention Model for Industrial Wireless Channel Prediction",
+      "https://doi.org/10.1109/TCCN.2025.3584880"
+    ],
+    "references": [
+      [
+        "Learning to Predict: Collaborative Cloud-Edge Multi-Time-Scale Attention Model for Industrial Wireless Channel Prediction",
+        "https://doi.org/10.1109/TCCN.2025.3584880"
+      ],
+      [
+        "Adaptive cooperation in large-scale MARL via dynamic grouping and cooperation switching",
+        "https://doi.org/10.1016/j.eswa.2026.132180"
+      ],
+      [
+        "Enhancing doctor-patient communication using large language models for pathology report interpretation",
+        "https://doi.org/10.1186/s12911-024-02838-z"
+      ]
+    ],
+    "dataset": "gas",
+    "variant": 4,
+    "title": "Sensor recognition under time-ordered acquisition shift",
+    "scope": "The industrial wireless prediction paper motivates evaluation under temporal change. The public gas sensor label is a measurement-stream proxy. No wireless channels are estimated."
+  },
+  {
+    "id": "F526",
+    "name": "Xiongye Xiao",
+    "selected": [
+      "Neuro-Inspired Information-Theoretic Hierarchical Perception for Multimodal Learning",
+      "https://openreview.net/forum?id=Z9AZsU1Tju"
+    ],
+    "references": [
+      [
+        "Neuro-Inspired Information-Theoretic Hierarchical Perception for Multimodal Learning",
+        "https://openreview.net/forum?id=Z9AZsU1Tju"
+      ],
+      [
+        "Leveraging Reinforcement Learning and Large Language Models for Code Optimization",
+        "https://doi.org/10.48550/arXiv.2312.05657"
+      ],
+      [
+        "End-to-End Learning Framework for Solving Non-Markovian Optimal Control",
+        "https://openreview.net/forum?id=1k4dKH1XOz"
+      ]
+    ],
+    "dataset": "audio",
+    "variant": "stop:mask",
+    "title": "Speech recognition with a masked frequency band",
+    "scope": "Hierarchical perception motivates a limited-view signal task. Detect the stop voice command with one frequency region masked equally for both arms. No multimodal or information-theoretic claim follows."
+  },
+  {
+    "id": "F638",
+    "name": "Christian Skalka",
+    "selected": [
+      "A Genetic Programming Approach to Cost-Sensitive Control in Resource Constrained Sensor Systems",
+      "https://doi.org/10.1145/2739480.2754751"
+    ],
+    "references": [
+      [
+        "A Genetic Programming Approach to Cost-Sensitive Control in Resource Constrained Sensor Systems",
+        "https://doi.org/10.1145/2739480.2754751"
+      ],
+      [
+        "SpartanRPC: Remote Procedure Call Authorization in Wireless Sensor Networks",
+        "https://doi.org/10.1145/2644809"
+      ],
+      [
+        "Methods for Host-based Intrusion Detection with Deep Learning",
+        "https://doi.org/10.1145/3461462"
+      ]
+    ],
+    "dataset": "energy",
+    "variant": "RH_out:12",
+    "title": "Forecast outdoor humidity over the next two hours",
+    "scope": "Resource-constrained sensing work motivates comparing prediction quality and compute on an environmental series. The run evaluates forecasting without implementing sensor control or genetic programming."
+  }
+]

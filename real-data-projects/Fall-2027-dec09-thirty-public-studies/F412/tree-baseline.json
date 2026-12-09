@@ -1,0 +1,120 @@
+{
+  "study": {
+    "id": "F412",
+    "name": "Dongjin Song",
+    "selected": [
+      "Rank Supervised Contrastive Learning for Time Series Classification",
+      "https://doi.org/10.1109/ICDM59182.2024.00102"
+    ],
+    "references": [
+      [
+        "Rank Supervised Contrastive Learning for Time Series Classification",
+        "https://doi.org/10.1109/ICDM59182.2024.00102"
+      ],
+      [
+        "The 11th Mining and Learning from Time Series (MILETS): From Classical Methods to LLMs",
+        "https://doi.org/10.1145/3711896.3737867"
+      ],
+      [
+        "The 10th Mining and Learning from Time Series Workshop: From Classical Methods to LLMs",
+        "https://doi.org/10.1145/3637528.3671489"
+      ]
+    ],
+    "dataset": "gas",
+    "variant": 5,
+    "title": "Gas identification from steady-state features during sensor aging",
+    "scope": "The time-series classification paper motivates stable recognition under data shift. The benchmark uses extracted sensor-response features in ordered batches. Use the first two steady-state summary measurements per sensor. The experiment tests whether compact sensor descriptors survive chronological drift.",
+    "setting": "gas_static"
+  },
+  "test": {
+    "f1": 0.8117953165654813,
+    "precision": 0.9852631578947368,
+    "recall": 0.6902654867256637,
+    "accuracy": 0.9466830466830467,
+    "auroc": 0.9810009757472032,
+    "average_precision": 0.9438874548063517,
+    "brier": 0.03794337509261509,
+    "confusion": [
+      [
+        3385,
+        7
+      ],
+      [
+        210,
+        468
+      ]
+    ]
+  },
+  "validation": {
+    "f1": 0.7667121418826739,
+    "precision": 0.810966810966811,
+    "recall": 0.7270375161707633,
+    "accuracy": 0.9124648067571026,
+    "auroc": 0.9486083443202336,
+    "average_precision": 0.8639725592184255,
+    "brier": 0.06653958704633085,
+    "confusion": [
+      [
+        3003,
+        131
+      ],
+      [
+        211,
+        562
+      ]
+    ]
+  },
+  "train": {
+    "f1": 0.9910141206675225,
+    "precision": 0.9910141206675225,
+    "recall": 0.9910141206675225,
+    "accuracy": 0.9952806337434688,
+    "auroc": 0.9995346414817532,
+    "average_precision": 0.9985291885715077,
+    "brier": 0.004784825658760137,
+    "confusion": [
+      [
+        4361,
+        14
+      ],
+      [
+        14,
+        1544
+      ]
+    ]
+  },
+  "threshold": 0.5499999999999999,
+  "hyperparameters": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 1,
+    "learning_rate": 0.08,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 70,
+    "max_leaf_nodes": 7,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "validation_leaf_grid": [
+    7,
+    15,
+    31
+  ],
+  "training_seconds": 1.8812874997965991,
+  "cpu_seconds": 1.734375,
+  "batch_inference_seconds": 0.04005615999922156,
+  "post_fit_rss_mib": 276.109375,
+  "process_peak_mib": 313.953125
+}

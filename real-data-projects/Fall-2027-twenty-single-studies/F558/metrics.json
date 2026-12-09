@@ -1,0 +1,251 @@
+{
+  "study": {
+    "id": "F558",
+    "name": "Steven Skiena",
+    "selected": [
+      "Chapter Captor: Text Segmentation in Novels",
+      "https://aclanthology.org/2020.emnlp-main.672/"
+    ],
+    "references": [
+      [
+        "Chapter Captor: Text Segmentation in Novels",
+        "https://aclanthology.org/2020.emnlp-main.672/"
+      ],
+      [
+        "Statistical methodology for ribosomal frameshift detection",
+        "https://doi.org/10.1145/3535508.3545529"
+      ],
+      [
+        "Subset Node Representation Learning over Large Dynamic Graphs",
+        "https://doi.org/10.1145/3447548.3467393"
+      ]
+    ],
+    "dataset": "sms",
+    "variant": "prefix",
+    "title": "Classification from a message prefix",
+    "scope": "Retain up to eight words per message and deduplicate before splitting. This measures information loss under truncation. Novel-chapter segmentation is outside the task."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+    "rows": 5054,
+    "features": 1536,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 5054,
+      "class_counts": [
+        4506,
+        548
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 3032,
+        "class_counts": [
+          2703,
+          329
+        ]
+      },
+      "validation": {
+        "rows": 758,
+        "class_counts": [
+          676,
+          82
+        ]
+      },
+      "test": {
+        "rows": 1264,
+        "class_counts": [
+          1127,
+          137
+        ]
+      }
+    },
+    "preprocessing_seconds": 1.3686816999688745,
+    "file_sha256": {
+      "uci-sms-228.zip": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 1,
+    "parameters": 1537,
+    "threshold": 0.675,
+    "test": {
+      "f1": 0.8,
+      "precision": 0.9074074074074074,
+      "recall": 0.7153284671532847,
+      "accuracy": 0.9612341772151899,
+      "auroc": 0.9525968432438033,
+      "average_precision": 0.8522665335416516,
+      "brier": 0.06723306546276789,
+      "confusion": [
+        [
+          1117,
+          10
+        ],
+        [
+          39,
+          98
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.8553054662379421,
+      "precision": 0.9078498293515358,
+      "recall": 0.8085106382978723,
+      "accuracy": 0.9703166226912929,
+      "auroc": 0.991796799008644,
+      "average_precision": 0.9487914375772519,
+      "brier": 0.0557592134827713,
+      "confusion": [
+        [
+          2676,
+          27
+        ],
+        [
+          63,
+          266
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.6973684210526315,
+      "precision": 0.7571428571428571,
+      "recall": 0.6463414634146342,
+      "accuracy": 0.9393139841688655,
+      "auroc": 0.9289038822340886,
+      "average_precision": 0.7660304988698334,
+      "brier": 0.07497295698787967,
+      "confusion": [
+        [
+          659,
+          17
+        ],
+        [
+          29,
+          53
+        ]
+      ]
+    },
+    "training_seconds": 0.6654531999956816,
+    "cpu_seconds": 0.671875,
+    "batch_inference_seconds": 0.017781280004419385,
+    "post_fit_rss_mib": 298.65234375,
+    "process_peak_mib": 407.83203125
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=1536, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 453761,
+    "epochs_run": 5,
+    "best_epoch": 1,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.9,
+    "test": {
+      "f1": 0.7124463519313304,
+      "precision": 0.8645833333333334,
+      "recall": 0.6058394160583942,
+      "accuracy": 0.946993670886076,
+      "auroc": 0.9412496194923542,
+      "average_precision": 0.8136081265552134,
+      "brier": 0.09897462101593654,
+      "confusion": [
+        [
+          1114,
+          13
+        ],
+        [
+          54,
+          83
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.8099173553719008,
+      "precision": 0.8876811594202898,
+      "recall": 0.7446808510638298,
+      "accuracy": 0.9620712401055409,
+      "auroc": 0.9771344908898927,
+      "average_precision": 0.8994800466909724,
+      "brier": 0.08580692190866147,
+      "confusion": [
+        [
+          2672,
+          31
+        ],
+        [
+          84,
+          245
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.6805555555555556,
+      "precision": 0.7903225806451613,
+      "recall": 0.5975609756097561,
+      "accuracy": 0.9393139841688655,
+      "auroc": 0.9115132053687401,
+      "average_precision": 0.7277538890173864,
+      "brier": 0.10986329939208392,
+      "confusion": [
+        [
+          663,
+          13
+        ],
+        [
+          33,
+          49
+        ]
+      ]
+    },
+    "training_seconds": 8.446005099918693,
+    "cpu_seconds": 5.796875,
+    "batch_inference_seconds": 0.05374541999772191,
+    "post_fit_rss_mib": 369.79296875,
+    "process_peak_mib": 407.83203125
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.08755364806866961,
+      "relative_pct": -10.9442060085837
+    },
+    "precision": {
+      "absolute": -0.04282407407407407,
+      "relative_pct": -4.71938775510204
+    },
+    "recall": {
+      "absolute": -0.10948905109489049,
+      "relative_pct": -15.306122448979588
+    },
+    "accuracy": {
+      "absolute": -0.014240506329113889,
+      "relative_pct": -1.4814814814814778
+    },
+    "auroc": {
+      "absolute": -0.011347223751449143,
+      "relative_pct": -1.1911884688604815
+    },
+    "average_precision": {
+      "absolute": -0.03865840698643819,
+      "relative_pct": -4.535952717255076
+    },
+    "brier": {
+      "absolute": 0.031741555553168654,
+      "relative_pct": 47.21122759268859
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

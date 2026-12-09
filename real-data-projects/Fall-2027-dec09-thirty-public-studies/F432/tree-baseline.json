@@ -1,0 +1,120 @@
+{
+  "study": {
+    "id": "F432",
+    "name": "Feng Luo",
+    "selected": [
+      "MHGRL: An Effective Representation Learning Model for Electronic Health Records",
+      "https://aclanthology.org/2024.lrec-main.985"
+    ],
+    "references": [
+      [
+        "Interpretable machine learning based decision-making system for lung adenocarcinoma metastasis: a population-based study with exploration of multi-classification models",
+        "https://doi.org/10.1186/s12911-026-03341-3"
+      ],
+      [
+        "MHGRL: An Effective Representation Learning Model for Electronic Health Records",
+        "https://aclanthology.org/2024.lrec-main.985"
+      ],
+      [
+        "A Large-Scale Dataset for Molecular Structure-Language Description via a Rule-Regularized Method",
+        "https://doi.org/10.48550/arXiv.2602.02320"
+      ]
+    ],
+    "dataset": "ecg",
+    "variant": "STTC",
+    "title": "Recognize ST\u2013T findings from limb-lead morphology",
+    "scope": "The EHR representation paper motivates structured clinical prediction across patients. This uses ECG measurements from one exam and cannot model longitudinal EHR records. Restrict predictors to measurements from the six limb leads. This tests a narrower clinical input set, with separate patients per split.",
+    "setting": "limb_ecg"
+  },
+  "test": {
+    "f1": 0.7296819787985865,
+    "precision": 0.7414721723518851,
+    "recall": 0.7182608695652174,
+    "accuracy": 0.8607825295723385,
+    "auroc": 0.9194952985614401,
+    "average_precision": 0.8052827569352169,
+    "brier": 0.10595634312352858,
+    "confusion": [
+      [
+        1479,
+        144
+      ],
+      [
+        162,
+        413
+      ]
+    ]
+  },
+  "validation": {
+    "f1": 0.7202797202797203,
+    "precision": 0.7253521126760564,
+    "recall": 0.7152777777777778,
+    "accuracy": 0.853412734768667,
+    "auroc": 0.9111763638249326,
+    "average_precision": 0.7827502730885767,
+    "brier": 0.1149545256784567,
+    "confusion": [
+      [
+        1451,
+        156
+      ],
+      [
+        164,
+        412
+      ]
+    ]
+  },
+  "train": {
+    "f1": 0.8149983837948497,
+    "precision": 0.7973856209150327,
+    "recall": 0.8334067871308947,
+    "accuracy": 0.9014238144448272,
+    "auroc": 0.9600498653194967,
+    "average_precision": 0.8908170850505823,
+    "brier": 0.08370938903277159,
+    "confusion": [
+      [
+        11919,
+        961
+      ],
+      [
+        756,
+        3782
+      ]
+    ]
+  },
+  "threshold": 0.65,
+  "hyperparameters": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 1,
+    "learning_rate": 0.08,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 70,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "validation_leaf_grid": [
+    7,
+    15,
+    31
+  ],
+  "training_seconds": 27.232409900054336,
+  "cpu_seconds": 25.625,
+  "batch_inference_seconds": 0.16351226000115276,
+  "post_fit_rss_mib": 264.50390625,
+  "process_peak_mib": 904.94921875
+}

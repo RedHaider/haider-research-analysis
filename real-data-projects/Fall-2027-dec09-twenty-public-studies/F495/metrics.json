@@ -1,0 +1,254 @@
+{
+  "study": {
+    "id": "F495",
+    "name": "Palden Lama",
+    "selected": [
+      "A Converting Autoencoder Toward Low-latency and Energy-efficient DNN Inference at the Edge",
+      "https://doi.org/10.1109/IPDPSW63119.2024.00117"
+    ],
+    "references": [
+      [
+        "A Converting Autoencoder Toward Low-latency and Energy-efficient DNN Inference at the Edge",
+        "https://doi.org/10.1109/IPDPSW63119.2024.00117"
+      ],
+      [
+        "Bridging Hardware Barriers in Operating Systems Education through Hybrid Cloud Infrastructure",
+        "https://doi.org/10.1145/3770761.3777182"
+      ],
+      [
+        "Performance Isolation of Data-Intensive Scale-out Applications in a Multi-tenant Cloud",
+        "https://doi.org/10.1109/IPDPS.2018.00019"
+      ]
+    ],
+    "dataset": "fashion",
+    "variant": "6:shallow",
+    "title": "Image classification with a compute comparison",
+    "scope": "The edge autoencoder paper motivates measuring fit time, inference time and memory. Predict shirt versus other Fashion-MNIST labels on the official test set. Neither an autoencoder conversion nor target-device performance is evaluated."
+  },
+  "dataset": {
+    "source": "https://github.com/zalandoresearch/fashion-mnist",
+    "rows": 8200,
+    "features": 784,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 8200,
+      "class_counts": [
+        7307,
+        893
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 5100,
+        "class_counts": [
+          4547,
+          553
+        ]
+      },
+      "validation": {
+        "rows": 1300,
+        "class_counts": [
+          1156,
+          144
+        ]
+      },
+      "test": {
+        "rows": 1800,
+        "class_counts": [
+          1604,
+          196
+        ]
+      }
+    },
+    "preprocessing_seconds": 1.0437936000525951,
+    "file_sha256": {
+      "train-images-idx3-ubyte.gz": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+      "train-labels-idx1-ubyte.gz": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845",
+      "t10k-images-idx3-ubyte.gz": "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073",
+      "t10k-labels-idx1-ubyte.gz": "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=0.1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 785,
+    "threshold": 0.675,
+    "test": {
+      "f1": 0.5620915032679739,
+      "precision": 0.49049429657794674,
+      "recall": 0.6581632653061225,
+      "accuracy": 0.8883333333333333,
+      "auroc": 0.9111055269988294,
+      "average_precision": 0.5617212933854424,
+      "brier": 0.10510416977595308,
+      "confusion": [
+        [
+          1470,
+          134
+        ],
+        [
+          67,
+          129
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.672463768115942,
+      "precision": 0.5610640870616687,
+      "recall": 0.8390596745027125,
+      "accuracy": 0.9113725490196078,
+      "auroc": 0.9557453178396741,
+      "average_precision": 0.6728940351904351,
+      "brier": 0.09483062867432503,
+      "confusion": [
+        [
+          4184,
+          363
+        ],
+        [
+          89,
+          464
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.6303724928366762,
+      "precision": 0.5365853658536586,
+      "recall": 0.7638888888888888,
+      "accuracy": 0.9007692307692308,
+      "auroc": 0.9403414552095348,
+      "average_precision": 0.6362700290415935,
+      "brier": 0.10166226510671995,
+      "confusion": [
+        [
+          1061,
+          95
+        ],
+        [
+          34,
+          110
+        ]
+      ]
+    },
+    "training_seconds": 6.2100253000389785,
+    "cpu_seconds": 6.046875,
+    "batch_inference_seconds": 0.011547459987923503,
+    "post_fit_rss_mib": 292.54296875,
+    "process_peak_mib": 385.13671875
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 28, 28))\n  (1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (2): GELU(approximate='none')\n  (3): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (4): GELU(approximate='none')\n  (5): AdaptiveAvgPool2d(output_size=3)\n  (6): Flatten(start_dim=1, end_dim=-1)\n  (7): Linear(in_features=576, out_features=192, bias=True)\n  (8): GELU(approximate='none')\n  (9): Dropout(p=0.15, inplace=False)\n  (10): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "parameters": 129793,
+    "epochs_run": 12,
+    "best_epoch": 12,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.7,
+    "test": {
+      "f1": 0.49624060150375937,
+      "precision": 0.39285714285714285,
+      "recall": 0.673469387755102,
+      "accuracy": 0.8511111111111112,
+      "auroc": 0.8915402819481907,
+      "average_precision": 0.4904303669728803,
+      "brier": 0.1479282764900189,
+      "confusion": [
+        [
+          1400,
+          204
+        ],
+        [
+          64,
+          132
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.5101214574898786,
+      "precision": 0.4068891280947255,
+      "recall": 0.6835443037974683,
+      "accuracy": 0.8576470588235294,
+      "auroc": 0.9024530213072944,
+      "average_precision": 0.495490386574471,
+      "brier": 0.14616386602729933,
+      "confusion": [
+        [
+          3996,
+          551
+        ],
+        [
+          175,
+          378
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.5595567867036011,
+      "precision": 0.46543778801843316,
+      "recall": 0.7013888888888888,
+      "accuracy": 0.8776923076923077,
+      "auroc": 0.9116565743944637,
+      "average_precision": 0.5227601955240548,
+      "brier": 0.13933887217155708,
+      "confusion": [
+        [
+          1040,
+          116
+        ],
+        [
+          43,
+          101
+        ]
+      ]
+    },
+    "training_seconds": 150.6030323000159,
+    "cpu_seconds": 145.703125,
+    "batch_inference_seconds": 1.6896341000217945,
+    "post_fit_rss_mib": 448.328125,
+    "process_peak_mib": 500.421875
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.06585090176421449,
+      "relative_pct": -11.715334848749787
+    },
+    "precision": {
+      "absolute": -0.0976371537208039,
+      "relative_pct": -19.905869324473972
+    },
+    "recall": {
+      "absolute": 0.015306122448979553,
+      "relative_pct": 2.325581395348831
+    },
+    "accuracy": {
+      "absolute": -0.03722222222222216,
+      "relative_pct": -4.190118824265158
+    },
+    "auroc": {
+      "absolute": -0.019565245050638724,
+      "relative_pct": -2.147418105901125
+    },
+    "average_precision": {
+      "absolute": -0.07129092641256213,
+      "relative_pct": -12.691512187992428
+    },
+    "brier": {
+      "absolute": 0.042824106714065835,
+      "relative_pct": 40.74444125799433
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

@@ -1,0 +1,796 @@
+[
+  {
+    "id": "F400",
+    "name": "Sharma Chakravarthy",
+    "selected": [
+      "Adapting Stream Processing Framework for Video Analysis",
+      "https://doi.org/10.1016/j.procs.2015.05.372"
+    ],
+    "references": [
+      [
+        "Adapting Stream Processing Framework for Video Analysis",
+        "https://doi.org/10.1016/j.procs.2015.05.372"
+      ],
+      [
+        "Query processing on large graphs: Approaches to scalability and response time trade offs",
+        "https://doi.org/10.1016/j.datak.2019.101736"
+      ],
+      [
+        "Query Processing on Large Graphs: Scalability Through Partitioning",
+        "https://doi.org/10.1007/978-3-319-98539-8_21"
+      ]
+    ],
+    "dataset": "fashion",
+    "variant": "8:clean",
+    "title": "Image triage for streamed frames",
+    "scope": "The video-stream paper motivates low-cost image triage before downstream analysis. Fashion-MNIST provides still frames and cannot measure queueing or video throughput."
+  },
+  {
+    "id": "F401",
+    "name": "Gautam Das",
+    "selected": [
+      "Ranking item features by mining online user-item interactions",
+      "https://doi.org/10.1109/ICDE.2014.6816673"
+    ],
+    "references": [
+      [
+        "Principled Optimization Frameworks for Query Reformulation of Database Queries",
+        "https://doi.org/10.1145/2795218.2795227"
+      ],
+      [
+        "Ranking item features by mining online user-item interactions",
+        "https://doi.org/10.1109/ICDE.2014.6816673"
+      ],
+      [
+        "Exploration and Mining of Web Repositories",
+        "https://comad.in/comad2014/Proceedings/Tutorial3.pdf"
+      ]
+    ],
+    "dataset": "shop",
+    "variant": 0,
+    "title": "Session conversion ranking",
+    "scope": "The interaction-mining paper motivates ranking by observed behavior. This predicts e-commerce conversion from session aggregates instead of ranking product features."
+  },
+  {
+    "id": "F403",
+    "name": "Manfred Huber",
+    "selected": [
+      "Label-Efficient Human Activity Recognition from Wearables via Self-Supervised Representation Learning",
+      "https://doi.org/10.1109/ICMLA66185.2025.00049"
+    ],
+    "references": [
+      [
+        "Label-Efficient Human Activity Recognition from Wearables via Self-Supervised Representation Learning",
+        "https://doi.org/10.1109/ICMLA66185.2025.00049"
+      ],
+      [
+        "Person Identification And Tinetti Score Prediction Using Balance Parameters : A Machine Learning Approach To Determine Fall Risk",
+        "https://doi.org/10.1145/3529190.3529223"
+      ],
+      [
+        "Comparison of the Strengths and Weaknesses of Machine Learning Algorithms and Feature Selection on KEGG Database Microbial Gene Pathway Annotation and Its Effects on Reconstructed Network Topology",
+        "https://doi.org/10.1089/cmb.2022.0370"
+      ]
+    ],
+    "dataset": "har_sparse",
+    "variant": 1,
+    "title": "Walking recognition with limited labels",
+    "scope": "The wearable paper motivates label-efficient recognition. Use a small labeled subset and evaluate on disjoint participants, without claiming self-supervised pretraining."
+  },
+  {
+    "id": "F404",
+    "name": "Chengkai Li",
+    "selected": [
+      "RATSD: Retrieval Augmented Truthfulness Stance Detection from Social Media Posts Toward Factual Claims",
+      "https://aclanthology.org/2025.findings-naacl.187/"
+    ],
+    "references": [
+      [
+        "RATSD: Retrieval Augmented Truthfulness Stance Detection from Social Media Posts Toward Factual Claims",
+        "https://aclanthology.org/2025.findings-naacl.187/"
+      ],
+      [
+        "Comprehensive Analysis of Freebase and Dataset Creation for Robust Evaluation of Knowledge Graph Link Prediction Models",
+        "https://doi.org/10.1007/978-3-031-47243-5_7"
+      ],
+      [
+        "TSD-CT: A Benchmark Dataset for Truthfulness Stance Detection",
+        "https://doi.org/10.1145/3746252.3761622"
+      ]
+    ],
+    "dataset": "news",
+    "variant": "talk.politics.misc",
+    "title": "Political topic detection on held-out Usenet posts",
+    "scope": "RATSD motivates text modeling with factual claims. This evaluates topic detection and cannot assess stance or truthfulness."
+  },
+  {
+    "id": "F405",
+    "name": "Patrick Breheny",
+    "selected": [
+      "Visualization of Regression Models Using visreg",
+      "https://doi.org/10.32614/RJ-2017-046"
+    ],
+    "references": [
+      [
+        "Visualization of Regression Models Using visreg",
+        "https://doi.org/10.32614/RJ-2017-046"
+      ],
+      [
+        "Feature-specific inference for penalized regression using local false discovery rates",
+        "https://doi.org/10.1002/sim.9678"
+      ],
+      [
+        "Penalized Multimarker vs. Single-Marker Regression Methods for Genome-Wide Association Studies of Quantitative Traits",
+        "https://doi.org/10.1534/genetics.114.167817"
+      ]
+    ],
+    "dataset": "student",
+    "variant": "grade",
+    "title": "Regularized prediction of final mathematics grades",
+    "scope": "The regression visualization paper motivates examining nonlinear fit versus regularized regression. Hold out one school and exclude intermediate grades."
+  },
+  {
+    "id": "F406",
+    "name": "Joseph Cavanaugh",
+    "selected": [
+      "Best-subset model selection based on multitudinal assessments of likelihood improvements",
+      "https://doi.org/10.1080/02664763.2019.1645097"
+    ],
+    "references": [
+      [
+        "Bootstrap Approximation of Model Selection Probabilities for Multimodel Inference Frameworks",
+        "https://doi.org/10.3390/e26070599"
+      ],
+      [
+        "Bayesian multiple comparisons and model selection",
+        "https://doi.org/10.1002/wics.1420"
+      ],
+      [
+        "Best-subset model selection based on multitudinal assessments of likelihood improvements",
+        "https://doi.org/10.1080/02664763.2019.1645097"
+      ]
+    ],
+    "dataset": "student",
+    "variant": "pass",
+    "title": "School transfer for student outcome models",
+    "scope": "Best-subset selection motivates evaluating model choice on a separate cohort. Compare predictive models on a held-out school and exclude intermediate grades."
+  },
+  {
+    "id": "F407",
+    "name": "Derek Aguiar",
+    "selected": [
+      "Graph-based multi-modal MRI analysis with probabilistic attention for stroke lesion detection",
+      "https://doi.org/10.1016/j.neucom.2025.131620"
+    ],
+    "references": [
+      [
+        "Graph-based multi-modal MRI analysis with probabilistic attention for stroke lesion detection",
+        "https://doi.org/10.1016/j.neucom.2025.131620"
+      ],
+      [
+        "Case-level prediction of motion outcomes in civil litigation",
+        "https://doi.org/10.1145/3462757.3466101"
+      ],
+      [
+        "Bayesian reconstruction and differential testing of excised introns",
+        "https://doi.org/10.1093/bioinformatics/btaf646"
+      ]
+    ],
+    "dataset": "med",
+    "variant": "organamnist:0:noise",
+    "title": "CT organ recognition under test-time noise",
+    "scope": "The MRI paper motivates medical image analysis under imperfect acquisition. This is organ recognition on 2D CT crops and has no lesion annotations or MRI inputs."
+  },
+  {
+    "id": "F408",
+    "name": "Shiri Dori-Hacohen",
+    "selected": [
+      "Automated Controversy Detection on the Web",
+      "https://ciir-publications.cs.umass.edu/getpdf.php?id=1173"
+    ],
+    "references": [
+      [
+        "Automated Controversy Detection on the Web",
+        "https://ciir-publications.cs.umass.edu/getpdf.php?id=1173"
+      ],
+      [
+        "Detecting Controversy on the Web",
+        "https://ciir-publications.cs.umass.edu/pub/web/getpdf.php?id=1118"
+      ],
+      [
+        "Controversy Detection and Stance Analysis",
+        "https://ciir-publications.cs.umass.edu/getpdf.php?id=1202"
+      ]
+    ],
+    "dataset": "news",
+    "variant": "talk.politics.guns",
+    "title": "Recognition of a debate-heavy topic in discussion archives",
+    "scope": "The Web controversy paper motivates text classification. The newsgroup label denotes the discussion topic and has no controversy annotation."
+  },
+  {
+    "id": "F409",
+    "name": "Suining He",
+    "selected": [
+      "Equity-Aware Cross-Graph Interactive Reinforcement Learning for Bike Station Network Expansion",
+      "https://doi.org/10.1145/3589132.3625588"
+    ],
+    "references": [
+      [
+        "Cross-Modality Graph-based Language and Sensor Data Co-Learning of Human-Mobility Interaction",
+        "https://doi.org/10.1145/3610904"
+      ],
+      [
+        "Equity-Aware Cross-Graph Interactive Reinforcement Learning for Bike Station Network Expansion",
+        "https://doi.org/10.1145/3589132.3625588"
+      ],
+      [
+        "Driver Maneuver Identification with Multi-Representation Learning and Meta Model Update Designs",
+        "https://doi.org/10.1145/3534603"
+      ]
+    ],
+    "dataset": "bike",
+    "variant": "cnt",
+    "title": "Next-hour bike demand under a chronological split",
+    "scope": "The bike-expansion paper motivates demand modeling as a planning input. This uses aggregate rentals and cannot recommend station locations."
+  },
+  {
+    "id": "F411",
+    "name": "Sheida Nabavi",
+    "selected": [
+      "Weakly-supervised deep learning model for prostate cancer diagnosis and Gleason grading of histopathology images",
+      "https://doi.org/10.1016/j.bspc.2024.106351"
+    ],
+    "references": [
+      [
+        "Weakly-supervised deep learning model for prostate cancer diagnosis and Gleason grading of histopathology images",
+        "https://doi.org/10.1016/j.bspc.2024.106351"
+      ],
+      [
+        "scGEMOC, A Graph Embedded Contrastive Learning Single-cell Multiomics Clustering Model",
+        "https://doi.org/10.1109/BIBM58861.2023.10385267"
+      ],
+      [
+        "Robust Training of Deep Learning Models for Mammogram Classification",
+        "https://doi.org/10.1109/ISBI60581.2025.10980787"
+      ]
+    ],
+    "dataset": "med",
+    "variant": "pathmnist:0:mask",
+    "title": "Histology tissue classification with occluded patches",
+    "scope": "The prostate grading paper motivates learning from histology. This benchmark uses colorectal tissue patches and studies patch classification rather than grading.",
+    "stem_stride": 2
+  },
+  {
+    "id": "F412",
+    "name": "Dongjin Song",
+    "selected": [
+      "Rank Supervised Contrastive Learning for Time Series Classification",
+      "https://doi.org/10.1109/ICDM59182.2024.00102"
+    ],
+    "references": [
+      [
+        "Rank Supervised Contrastive Learning for Time Series Classification",
+        "https://doi.org/10.1109/ICDM59182.2024.00102"
+      ],
+      [
+        "The 11th Mining and Learning from Time Series (MILETS): From Classical Methods to LLMs",
+        "https://doi.org/10.1145/3711896.3737867"
+      ],
+      [
+        "The 10th Mining and Learning from Time Series Workshop: From Classical Methods to LLMs",
+        "https://doi.org/10.1145/3637528.3671489"
+      ]
+    ],
+    "dataset": "gas",
+    "variant": 5,
+    "title": "Gas identification from steady-state features during sensor aging",
+    "scope": "The time-series classification paper motivates stable recognition under data shift. The benchmark uses extracted sensor-response features in ordered batches. Use the first two steady-state summary measurements per sensor. The experiment tests whether compact sensor descriptors survive chronological drift.",
+    "setting": "gas_static"
+  },
+  {
+    "id": "F415",
+    "name": "James Clause",
+    "selected": [
+      "SEEDS: a software engineer's energy-optimization decision support framework",
+      "https://doi.org/10.1145/2568225.2568297"
+    ],
+    "references": [
+      [
+        "An empirical study of practitioners' perspectives on green software engineering",
+        "https://doi.org/10.1145/2884781.2884810"
+      ],
+      [
+        "SEEDS: a software engineer's energy-optimization decision support framework",
+        "https://doi.org/10.1145/2568225.2568297"
+      ],
+      [
+        "Supporting software evolution through feedback on executing/skipping energy tests for proposed source code changes",
+        "https://doi.org/10.1002/smr.2155"
+      ]
+    ],
+    "dataset": "energy",
+    "variant": "lights:6",
+    "title": "Predict average lighting demand over one hour",
+    "scope": "Energy-aware decision support motivates a forecast benchmark. Home lighting data cannot quantify software energy savings."
+  },
+  {
+    "id": "F417",
+    "name": "Guoquan Huang",
+    "selected": [
+      "Proprioceptive-only State Estimation for Legged Robots with Set-Coverage Measurements of Learned Dynamics",
+      "https://doi.org/10.48550/arXiv.2603.18308"
+    ],
+    "references": [
+      [
+        "GeoVINS: Geographic-Visual-Inertial Navigation System for Large-Scale Drift-Free Aerial State Estimation",
+        "https://doi.org/10.1109/TRO.2025.3613467"
+      ],
+      [
+        "Proprioceptive-only State Estimation for Legged Robots with Set-Coverage Measurements of Learned Dynamics",
+        "https://doi.org/10.48550/arXiv.2603.18308"
+      ],
+      [
+        "Symmetry and Uncertainty-Aware Object SLAM for 6DoF Object Pose Estimation",
+        "https://doi.org/10.1109/CVPR52688.2022.01448"
+      ]
+    ],
+    "dataset": "har",
+    "variant": 5,
+    "title": "Recognize standing using gyroscope features alone",
+    "scope": "The proprioceptive state estimation paper motivates prediction from body-motion measurements. The wearable benchmark has class labels and cannot estimate robot position. Restrict the wearable inputs to gyroscope features, with separate participants for validation and test.",
+    "setting": "gyro_only"
+  },
+  {
+    "id": "F419",
+    "name": "Christopher Rasmussen",
+    "selected": [
+      "Towards Fine-Grained Recognition: Joint Learning for Object Detection and Fine-Grained Classification",
+      "https://doi.org/10.1007/978-3-030-33723-0_27"
+    ],
+    "references": [
+      [
+        "Towards Fine-Grained Recognition: Joint Learning for Object Detection and Fine-Grained Classification",
+        "https://doi.org/10.1007/978-3-030-33723-0_27"
+      ],
+      [
+        "History-Conditioned Spatio-Temporal Visual Token Pruning for Efficient Vision-Language Navigation",
+        "https://doi.org/10.48550/arXiv.2603.06480"
+      ],
+      [
+        "Infant Video Interaction Recognition Using Monocular Depth Estimation",
+        "https://doi.org/10.1007/978-3-031-77392-1_12"
+      ]
+    ],
+    "dataset": "fashion",
+    "variant": "6:noise",
+    "title": "Identify shirts under test-time pixel noise",
+    "scope": "The fine-grained recognition paper motivates discrimination among similar clothing categories. This benchmark has image labels without object boxes.",
+    "stem_stride": 2
+  },
+  {
+    "id": "F422",
+    "name": "Kelly Caine",
+    "selected": [
+      "Wearable computing: a human-centered view of key concepts, application domains, and quality factors",
+      "https://doi.org/10.1145/2628363.2645669"
+    ],
+    "references": [
+      [
+        "Wearable computing: a human-centered view of key concepts, application domains, and quality factors",
+        "https://doi.org/10.1145/2628363.2645669"
+      ],
+      [
+        "Understanding the wearability of head-mounted devices from a human-centered perspective",
+        "https://doi.org/10.1145/2634317.2634340"
+      ],
+      [
+        "Transparency, Trust, and Security Needs for the Design of Digital News Authentication Tools",
+        "https://doi.org/10.1145/3579534"
+      ]
+    ],
+    "dataset": "har",
+    "variant": 6,
+    "title": "Distinguish lying from other stationary postures",
+    "scope": "The wearable computing paper motivates participant-disjoint sensing evaluation. The benchmark measures recognition rather than comfort or usability. Restrict each split to sitting, standing and lying. This forces the models to distinguish similar stationary states.",
+    "setting": "static_only"
+  },
+  {
+    "id": "F426",
+    "name": "Siyu Huang",
+    "selected": [
+      "A multimodal visual-language foundation model for computational ophthalmology",
+      "https://doi.org/10.1038/s41746-025-01772-2"
+    ],
+    "references": [
+      [
+        "Contour Primitive of Interest Extraction Network Based on One-Shot Learning for Object-Agnostic Vision Measurement",
+        "https://doi.org/10.1109/ICRA48506.2021.9561168"
+      ],
+      [
+        "Making Your First Choice: To Address Cold Start Problem in Vision Active Learning",
+        "https://doi.org/10.48550/arXiv.2210.02442"
+      ],
+      [
+        "A multimodal visual-language foundation model for computational ophthalmology",
+        "https://doi.org/10.1038/s41746-025-01772-2"
+      ]
+    ],
+    "dataset": "med",
+    "variant": "retinamnist:3:noise",
+    "title": "Retinal severity recognition under pixel noise",
+    "scope": "The ophthalmology foundation-model paper motivates image recognition stress tests. This benchmark uses one image modality with a binary severity cutoff.",
+    "stem_stride": 2
+  },
+  {
+    "id": "F429",
+    "name": "Nianyi Li",
+    "selected": [
+      "Artificial Intelligence for Climate Smart Forestry: A Forward Looking Vision",
+      "https://doi.org/10.1109/CogMI58952.2023.00011"
+    ],
+    "references": [
+      [
+        "Artificial Intelligence for Climate Smart Forestry: A Forward Looking Vision",
+        "https://doi.org/10.1109/CogMI58952.2023.00011"
+      ],
+      [
+        "Automatic estimation of knee joint space narrowing by deep learning segmentation algorithms",
+        "https://doi.org/10.1117/12.2551377"
+      ],
+      [
+        "Unsupervised Moving Object Segmentation with Atmospheric Turbulence",
+        "https://doi.org/10.1007/978-3-031-72658-3_2"
+      ]
+    ],
+    "dataset": "forest",
+    "variant": 1,
+    "title": "Transfer dominant forest-cover recognition across wilderness areas",
+    "scope": "The forestry paper motivates testing ecological classifiers beyond their training geography. This uses cartographic data and does not measure tree health. Predict cover type 1. Train in areas 1 and 4, validate in area 3, and test in area 2. No area indicator enters the model.",
+    "setting": "different_wilderness"
+  },
+  {
+    "id": "F432",
+    "name": "Feng Luo",
+    "selected": [
+      "MHGRL: An Effective Representation Learning Model for Electronic Health Records",
+      "https://aclanthology.org/2024.lrec-main.985"
+    ],
+    "references": [
+      [
+        "Interpretable machine learning based decision-making system for lung adenocarcinoma metastasis: a population-based study with exploration of multi-classification models",
+        "https://doi.org/10.1186/s12911-026-03341-3"
+      ],
+      [
+        "MHGRL: An Effective Representation Learning Model for Electronic Health Records",
+        "https://aclanthology.org/2024.lrec-main.985"
+      ],
+      [
+        "A Large-Scale Dataset for Molecular Structure-Language Description via a Rule-Regularized Method",
+        "https://doi.org/10.48550/arXiv.2602.02320"
+      ]
+    ],
+    "dataset": "ecg",
+    "variant": "STTC",
+    "title": "Recognize ST\u2013T findings from limb-lead morphology",
+    "scope": "The EHR representation paper motivates structured clinical prediction across patients. This uses ECG measurements from one exam and cannot model longitudinal EHR records. Restrict predictors to measurements from the six limb leads. This tests a narrower clinical input set, with separate patients per split.",
+    "setting": "limb_ecg"
+  },
+  {
+    "id": "F433",
+    "name": "Abolfazl Razi",
+    "selected": [
+      "FIC-TSC: Learning Time Series Classification with Fisher Information Constraint",
+      "https://openreview.net/forum?id=Dr8msCnFYw"
+    ],
+    "references": [
+      [
+        "Factorized Transport Alignment for Multimodal and Multiview E-commerce Representation Learning",
+        "https://doi.org/10.1145/3773966.3779367"
+      ],
+      [
+        "FIC-TSC: Learning Time Series Classification with Fisher Information Constraint",
+        "https://openreview.net/forum?id=Dr8msCnFYw"
+      ],
+      [
+        "Toward Effective Reinforcement Learning Fine-Tuning for Medical VQA in Vision-Language Models",
+        "https://doi.org/10.48550/arXiv.2505.13973"
+      ]
+    ],
+    "dataset": "gas",
+    "variant": 1,
+    "title": "Gas recognition under drift using transient response features",
+    "scope": "The time-series classification paper motivates robust recognition. This comparator uses precomputed sensor descriptors and does not implement its Fisher constraint. Use transient sensor descriptors and exclude the two steady-state descriptors per sensor. Compare held-out later batches.",
+    "setting": "gas_transient"
+  },
+  {
+    "id": "F435",
+    "name": "Jacob Sorber",
+    "selected": [
+      "Tula: Balancing Energy for Sensing and Communication in a Perpetual Mobile System",
+      "https://doi.org/10.1109/TMC.2012.52"
+    ],
+    "references": [
+      [
+        "Tula: Balancing Energy for Sensing and Communication in a Perpetual Mobile System",
+        "https://doi.org/10.1109/TMC.2012.52"
+      ],
+      [
+        "Time-sensitive Intermittent Computing Meets Legacy Software",
+        "https://doi.org/10.1145/3373376.3378476"
+      ],
+      [
+        "The Future of Sensing is Batteryless, Intermittent, and Awesome",
+        "https://doi.org/10.1145/3131672.3131699"
+      ]
+    ],
+    "dataset": "spike",
+    "variant": "lights:high",
+    "title": "Predict high lighting demand from earlier measurements",
+    "scope": "Energy-aware sensing motivates forecasting demand peaks. Lighting signals provide an energy proxy without measuring intermittent hardware."
+  },
+  {
+    "id": "F440",
+    "name": "Morteza Hashemi",
+    "selected": [
+      "pFedWN: A Personalized Federated Learning Framework for D2D Wireless Networks With Heterogeneous Data",
+      "https://doi.org/10.1109/TON.2026.3662326"
+    ],
+    "references": [
+      [
+        "An Efficient Distributed Multi-Agent Reinforcement Learning for EV Charging Network Control",
+        "https://doi.org/10.1109/Allerton58177.2023.10313469"
+      ],
+      [
+        "pFedWN: A Personalized Federated Learning Framework for D2D Wireless Networks With Heterogeneous Data",
+        "https://doi.org/10.1109/TON.2026.3662326"
+      ],
+      [
+        "Personalized Federated Learning-Driven Beamforming Optimization for Integrated Sensing and Communication Systems",
+        "https://doi.org/10.1109/CCNC65079.2026.11366459"
+      ]
+    ],
+    "dataset": "har",
+    "variant": 2,
+    "title": "Upstairs activity recognition using acceleration-derived features",
+    "scope": "Personalized federated learning motivates group shift evaluation. Training is centralized, so it measures generalization rather than federated personalization. Restrict inputs to acceleration-derived features. The wearable loader also masks a contiguous feature block to represent partial measurement availability.",
+    "setting": "acc_only"
+  },
+  {
+    "id": "F445",
+    "name": "Ashok Samal",
+    "selected": [
+      "FlowerPhenoNet: Automated Flower Detection from Multi-View Image Sequences Using Deep Neural Networks for Temporal Plant Phenotyping Analysis",
+      "https://doi.org/10.3390/rs14246252"
+    ],
+    "references": [
+      [
+        "FlowerPhenoNet: Automated Flower Detection from Multi-View Image Sequences Using Deep Neural Networks for Temporal Plant Phenotyping Analysis",
+        "https://doi.org/10.3390/rs14246252"
+      ],
+      [
+        "Visual Growth Tracking for Automated Leaf Stage Monitoring Based on Image Sequence Analysis",
+        "https://doi.org/10.3390/rs13050961"
+      ],
+      [
+        "Label Distribution-Based Facial Attractiveness Computation by Deep Residual Learning",
+        "https://doi.org/10.1109/TMM.2017.2780762"
+      ]
+    ],
+    "dataset": "fashion",
+    "variant": "1:mask",
+    "title": "Visual category recognition with an occluded region",
+    "scope": "FlowerPhenoNet motivates testing whether partial views suffice for visual recognition. This dataset substitutes clothing images for flower sequences.",
+    "stem_stride": 2
+  },
+  {
+    "id": "F448",
+    "name": "Hongfeng Yu",
+    "selected": [
+      "Ringmo-SenseV2: Remote Sensing Foundation Model for Spatiotemporal Prediction Based on Multisource Heterogeneous Time-Series Data",
+      "https://doi.org/10.1109/TGRS.2025.3565203"
+    ],
+    "references": [
+      [
+        "Uncertainty Analysis and Visualization for Nitrogen Leaching with the Maize-N Model",
+        "https://doi.org/10.1109/BigData50022.2020.9378105"
+      ],
+      [
+        "Ringmo-SenseV2: Remote Sensing Foundation Model for Spatiotemporal Prediction Based on Multisource Heterogeneous Time-Series Data",
+        "https://doi.org/10.1109/TGRS.2025.3565203"
+      ],
+      [
+        "Text-Image Matching for Cross-Modal Remote Sensing Image Retrieval via Graph Neural Network",
+        "https://doi.org/10.1109/JSTARS.2022.3231851"
+      ]
+    ],
+    "dataset": "energy",
+    "variant": "T6:12",
+    "title": "Two-hour outdoor temperature forecasting",
+    "scope": "The remote-sensing paper motivates spatiotemporal forecasting. This experiment forecasts one outdoor sensor and has no satellite imagery."
+  },
+  {
+    "id": "F453",
+    "name": "Jieyang Chen",
+    "selected": [
+      "Scalable Hybrid Learning Techniques for Scientific Data Compression",
+      "https://doi.org/10.1109/TPDS.2025.3623935"
+    ],
+    "references": [
+      [
+        "Scalable Hybrid Learning Techniques for Scientific Data Compression",
+        "https://doi.org/10.1109/TPDS.2025.3623935"
+      ],
+      [
+        "RAPIDS: Reconciling Availability, Accuracy, and Performance in Managing Geo-Distributed Scientific Data",
+        "https://doi.org/10.1145/3588195.3592983"
+      ],
+      [
+        "Improving Progressive Retrieval for HPC Scientific Data using Deep Neural Network",
+        "https://doi.org/10.1109/ICDE55515.2023.00209"
+      ]
+    ],
+    "dataset": "med",
+    "variant": "organamnist:4:blur",
+    "title": "CT image recognition after downsampling",
+    "scope": "Scientific compression motivates checking whether lower image resolution preserves downstream recognition. This measures task performance under downsampling, without measuring codec bitrate."
+  },
+  {
+    "id": "F462",
+    "name": "Sina Khanmohammadi",
+    "selected": [
+      "A Gaussian mixture model based discretization algorithm for associative classification of medical data",
+      "https://doi.org/10.1016/j.eswa.2016.03.046"
+    ],
+    "references": [
+      [
+        "A Gaussian mixture model based discretization algorithm for associative classification of medical data",
+        "https://doi.org/10.1016/j.eswa.2016.03.046"
+      ],
+      [
+        "SINDyG: sparse identification of nonlinear dynamical systems from graph-structured data, with applications to Stuart-Landau oscillator networks",
+        "https://doi.org/10.1093/comnet/cnaf029"
+      ],
+      [
+        "MSGCN: Multiplex Spatial Graph Convolution Network for Interlayer Link Weight Prediction",
+        "https://doi.org/10.48550/arXiv.2504.17749"
+      ]
+    ],
+    "dataset": "ecg",
+    "variant": "AFIB",
+    "title": "Recover recorded atrial fibrillation from ECG timing descriptors",
+    "scope": "Medical data discretization motivates prediction from structured features. This tests ECG morphology with a common split and does not reproduce rule mining. Use waveform timing descriptors and exclude explicit heart rate and amplitude measurements. Evaluation holds out patients.",
+    "setting": "timing_ecg"
+  },
+  {
+    "id": "F465",
+    "name": "Amy McGovern",
+    "selected": [
+      "Comparing Explanation Methods for Traditional Machine Learning Models Part 2: Quantifying Model Explainability Faithfulness and Improvements with Dimensionality Reduction",
+      "https://doi.org/10.48550/arXiv.2211.10378"
+    ],
+    "references": [
+      [
+        "Comparing Explanation Methods for Traditional Machine Learning Models Part 2: Quantifying Model Explainability Faithfulness and Improvements with Dimensionality Reduction",
+        "https://doi.org/10.48550/arXiv.2211.10378"
+      ],
+      [
+        "Day-Ahead Hail Prediction Integrating Machine Learning with Storm-Scale Numerical Weather Models",
+        "https://doi.org/10.1609/aaai.v29i2.19053"
+      ],
+      [
+        "Machine Learning Estimation of Maximum Vertical Velocity from Radar",
+        "https://doi.org/10.48550/arXiv.2310.09392"
+      ]
+    ],
+    "dataset": "bike",
+    "variant": "peak",
+    "title": "Detect high rental demand using historical weather and calendar data",
+    "scope": "The explanation-methods paper motivates comparing simple and nonlinear models of weather-dependent outcomes. This evaluates prediction quality without comparing attribution algorithms."
+  },
+  {
+    "id": "F519",
+    "name": "Nirmalya Roy",
+    "selected": [
+      "Recent trends in machine learning for human activity recognition - A survey",
+      "https://doi.org/10.1002/widm.1254"
+    ],
+    "references": [
+      [
+        "Recent Advancements in Machine Learning for Cybercrime Prediction",
+        "https://doi.org/10.1080/08874417.2023.2270457"
+      ],
+      [
+        "Crime Prediction Using Machine Learning and Deep Learning: A Systematic Review and Future Directions",
+        "https://doi.org/10.1109/ACCESS.2023.3286344"
+      ],
+      [
+        "Recent trends in machine learning for human activity recognition - A survey",
+        "https://doi.org/10.1002/widm.1254"
+      ]
+    ],
+    "dataset": "har",
+    "variant": 3,
+    "title": "Classify stair descent among walking activities",
+    "scope": "The activity recognition survey motivates comparing models under person shift. The benchmark records controlled smartphone activities. Drop all static windows; compare descent with level walking and stair ascent on new participants.",
+    "setting": "walking_only"
+  },
+  {
+    "id": "F532",
+    "name": "Tianyang Wang",
+    "selected": [
+      "Multi-scale dynamic graph mutual information network for planet bearing health monitoring under imbalanced data",
+      "https://doi.org/10.1016/j.aei.2024.103096"
+    ],
+    "references": [
+      [
+        "A Comprehensive Survey and Guide to Multimodal Large Language Models in Vision-Language Tasks",
+        "https://doi.org/10.48550/arXiv.2411.06284"
+      ],
+      [
+        "Mitigating Image Captioning Hallucinations in Vision-Language Models",
+        "https://doi.org/10.48550/arXiv.2505.03420"
+      ],
+      [
+        "Multi-scale dynamic graph mutual information network for planet bearing health monitoring under imbalanced data",
+        "https://doi.org/10.1016/j.aei.2024.103096"
+      ]
+    ],
+    "dataset": "gas",
+    "variant": 6,
+    "title": "Rare-class sensor recognition with limited positive labels",
+    "scope": "Bearing health monitoring motivates classifying signals under operational drift. Gas sensors substitute for bearing vibration, so the study makes no machinery claims. Use only 120 positive training examples to test a label-scarce sensor-drift task. Validation and test keep their natural class distributions.",
+    "setting": "sparse_gas"
+  },
+  {
+    "id": "F540",
+    "name": "Naphtali Rishe",
+    "selected": [
+      "Geographic Boosting Tree: Modeling Non-Stationary Spatial Data",
+      "https://doi.org/10.1109/ICMLA51294.2020.00190"
+    ],
+    "references": [
+      [
+        "Clinico-genomic Decision Support System for Precision Diagnostics and Management",
+        "https://knowledge.amia.org/59310-amia-1.2741865/t005-1.2744350/f005-1.2744351/2245964-1.2745064/2247629-1.2745061"
+      ],
+      [
+        "Prediction of Cognitive Test Scores from Variable Length Multimodal Data in Alzheimer's Disease",
+        "https://doi.org/10.1007/s12559-023-10169-w"
+      ],
+      [
+        "Geographic Boosting Tree: Modeling Non-Stationary Spatial Data",
+        "https://doi.org/10.1109/ICMLA51294.2020.00190"
+      ]
+    ],
+    "dataset": "housing",
+    "variant": "south",
+    "title": "House value regression across latitude bands",
+    "scope": "Geographic boosting motivates spatial holdouts. This trains across the north and evaluates in the south, without implementing geographic boosting."
+  },
+  {
+    "id": "F590",
+    "name": "Ionut Cardei",
+    "selected": [
+      "Predicting Student Success with Heterogeneous Graph Deep Learning and Machine Learning Models",
+      "https://doi.org/10.48550/arXiv.2601.06729"
+    ],
+    "references": [
+      [
+        "Space-time graph path planner for unsignalized intersection management with a V2V agent coordination architecture",
+        "https://doi.org/10.1016/j.tcs.2024.114871"
+      ],
+      [
+        "A Mobile Device Prototype Application for the Detection and Prediction of Node Faults in Wireless Sensor Networks",
+        "https://arxiv.org/abs/1401.5306"
+      ],
+      [
+        "Predicting Student Success with Heterogeneous Graph Deep Learning and Machine Learning Models",
+        "https://doi.org/10.48550/arXiv.2601.06729"
+      ]
+    ],
+    "dataset": "student",
+    "variant": "absence",
+    "title": "Identify chronic absence risk with school transfer",
+    "scope": "Student success modeling motivates evaluation across schools. Coursework is removed and this cross-sectional benchmark cannot establish prospective performance."
+  }
+]

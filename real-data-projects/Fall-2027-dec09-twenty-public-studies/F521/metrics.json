@@ -1,0 +1,251 @@
+{
+  "study": {
+    "id": "F521",
+    "name": "Mohamed Akrout",
+    "selected": [
+      "Diffusion-Based Data Augmentation for Skin Disease Classification: Impact Across Original Medical Datasets to Fully Synthetic Images",
+      "https://doi.org/10.1007/978-3-031-53767-7_10"
+    ],
+    "references": [
+      [
+        "Diffusion-Based Data Augmentation for Skin Disease Classification: Impact Across Original Medical Datasets to Fully Synthetic Images",
+        "https://doi.org/10.1007/978-3-031-53767-7_10"
+      ],
+      [
+        "Improving Skin Condition Classification with a Visual Symptom Checker Trained Using Reinforcement Learning",
+        "https://doi.org/10.1007/978-3-030-32251-9_60"
+      ],
+      [
+        "Binary Relaxation on Unlabeled Graph Matching: A Twin-VAMP Approach",
+        "https://doi.org/10.1109/IEEECONF60004.2024.10942933"
+      ]
+    ],
+    "dataset": "breast",
+    "variant": 2,
+    "title": "Ultrasound recognition under test-only image noise",
+    "scope": "The selected paper motivates an image robustness comparison. Use the official BreastMNIST split with noise applied to the test images. Skin lesions, diffusion augmentation and clinical validity are outside scope."
+  },
+  "dataset": {
+    "source": "https://medmnist.com/",
+    "rows": 780,
+    "features": 784,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 780,
+      "class_counts": [
+        210,
+        570
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 546,
+        "class_counts": [
+          147,
+          399
+        ]
+      },
+      "validation": {
+        "rows": 78,
+        "class_counts": [
+          21,
+          57
+        ]
+      },
+      "test": {
+        "rows": 156,
+        "class_counts": [
+          42,
+          114
+        ]
+      }
+    },
+    "preprocessing_seconds": 0.22682099998928607,
+    "file_sha256": {
+      "breastmnist.npz": "3a22d2a4625e7dd8903f0f59030e81a3d0c222bece2e5e10927456cb50efdec1"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=10, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 10,
+    "parameters": 785,
+    "threshold": 0.525,
+    "test": {
+      "f1": 0.7802690582959642,
+      "precision": 0.7981651376146789,
+      "recall": 0.7631578947368421,
+      "accuracy": 0.6858974358974359,
+      "auroc": 0.6578947368421053,
+      "average_precision": 0.8362979532924261,
+      "brier": 0.2645911243280539,
+      "confusion": [
+        [
+          20,
+          22
+        ],
+        [
+          27,
+          87
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.9860228716645489,
+      "precision": 1.0,
+      "recall": 0.9724310776942355,
+      "accuracy": 0.9798534798534798,
+      "auroc": 0.9997783574582715,
+      "average_precision": 0.9999181958848457,
+      "brier": 0.029645787656592485,
+      "confusion": [
+        [
+          147,
+          0
+        ],
+        [
+          11,
+          388
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.9122807017543859,
+      "precision": 0.9122807017543859,
+      "recall": 0.9122807017543859,
+      "accuracy": 0.8717948717948718,
+      "auroc": 0.8596491228070176,
+      "average_precision": 0.9337621678525827,
+      "brier": 0.11746871806733483,
+      "confusion": [
+        [
+          16,
+          5
+        ],
+        [
+          5,
+          52
+        ]
+      ]
+    },
+    "training_seconds": 0.29740360006690025,
+    "cpu_seconds": 0.296875,
+    "batch_inference_seconds": 0.001163559965789318,
+    "post_fit_rss_mib": 268.1875,
+    "process_peak_mib": 276.38671875
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 28, 28))\n  (1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (2): GELU(approximate='none')\n  (3): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (4): GELU(approximate='none')\n  (5): AdaptiveAvgPool2d(output_size=3)\n  (6): Flatten(start_dim=1, end_dim=-1)\n  (7): Linear(in_features=576, out_features=192, bias=True)\n  (8): GELU(approximate='none')\n  (9): Dropout(p=0.15, inplace=False)\n  (10): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "parameters": 129793,
+    "epochs_run": 12,
+    "best_epoch": 12,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.22499999999999998,
+    "test": {
+      "f1": 0.846441947565543,
+      "precision": 0.738562091503268,
+      "recall": 0.9912280701754386,
+      "accuracy": 0.7371794871794872,
+      "auroc": 0.7729741019214703,
+      "average_precision": 0.8655796288936761,
+      "brier": 0.18317806130401865,
+      "confusion": [
+        [
+          2,
+          40
+        ],
+        [
+          1,
+          113
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.8571428571428571,
+      "precision": 0.7632093933463796,
+      "recall": 0.9774436090225563,
+      "accuracy": 0.7619047619047619,
+      "auroc": 0.7549826948323188,
+      "average_precision": 0.886621225916459,
+      "brier": 0.199053680271225,
+      "confusion": [
+        [
+          26,
+          121
+        ],
+        [
+          9,
+          390
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.890625,
+      "precision": 0.8028169014084507,
+      "recall": 1.0,
+      "accuracy": 0.8205128205128205,
+      "auroc": 0.7786131996658312,
+      "average_precision": 0.8862220571540396,
+      "brier": 0.19256699843806674,
+      "confusion": [
+        [
+          7,
+          14
+        ],
+        [
+          0,
+          57
+        ]
+      ]
+    },
+    "training_seconds": 18.551035899901763,
+    "cpu_seconds": 17.078125,
+    "batch_inference_seconds": 0.10683037997223437,
+    "post_fit_rss_mib": 441.1875,
+    "process_peak_mib": 462.3046875
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": 0.06617288926957887,
+      "relative_pct": 8.480778337423038
+    },
+    "precision": {
+      "absolute": -0.05960304611141087,
+      "relative_pct": -7.467508076027339
+    },
+    "recall": {
+      "absolute": 0.22807017543859642,
+      "relative_pct": 29.88505747126436
+    },
+    "accuracy": {
+      "absolute": 0.05128205128205132,
+      "relative_pct": 7.476635514018698
+    },
+    "auroc": {
+      "absolute": 0.115079365079365,
+      "relative_pct": 17.49206349206348
+    },
+    "average_precision": {
+      "absolute": 0.029281675601250057,
+      "relative_pct": 3.501344883838453
+    },
+    "brier": {
+      "absolute": -0.08141306302403523,
+      "relative_pct": -30.769385492725398
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

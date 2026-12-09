@@ -1,0 +1,139 @@
+{
+  "study": {
+    "id": "F409",
+    "name": "Suining He",
+    "selected": [
+      "Equity-Aware Cross-Graph Interactive Reinforcement Learning for Bike Station Network Expansion",
+      "https://doi.org/10.1145/3589132.3625588"
+    ],
+    "references": [
+      [
+        "Cross-Modality Graph-based Language and Sensor Data Co-Learning of Human-Mobility Interaction",
+        "https://doi.org/10.1145/3610904"
+      ],
+      [
+        "Equity-Aware Cross-Graph Interactive Reinforcement Learning for Bike Station Network Expansion",
+        "https://doi.org/10.1145/3589132.3625588"
+      ],
+      [
+        "Driver Maneuver Identification with Multi-Representation Learning and Meta Model Update Designs",
+        "https://doi.org/10.1145/3534603"
+      ]
+    ],
+    "dataset": "bike",
+    "variant": "cnt",
+    "title": "Next-hour bike demand under a chronological split",
+    "scope": "The bike-expansion paper motivates demand modeling as a planning input. This uses aggregate rentals and cannot recommend station locations."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+    "rows": 17303,
+    "features": 11,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 17303,
+      "class_counts": null
+    },
+    "partitions": {
+      "train": {
+        "rows": 10530,
+        "class_counts": null
+      },
+      "validation": {
+        "rows": 3264,
+        "class_counts": null
+      },
+      "test": {
+        "rows": 3461,
+        "class_counts": null
+      }
+    },
+    "preprocessing_seconds": 0.06973129999823868,
+    "file_sha256": {
+      "bike-sharing.zip": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401"
+    }
+  },
+  "baseline": {
+    "architecture": "Ridge(alpha=0.1)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 12,
+    "threshold": null,
+    "test": {
+      "mae": 144.09584045410156,
+      "rmse": 209.6917266845703,
+      "r2": 0.09311383962631226
+    },
+    "train": {
+      "mae": 85.2538070678711,
+      "rmse": 114.00743865966797,
+      "r2": 0.3084930181503296
+    },
+    "validation": {
+      "mae": 144.38108825683594,
+      "rmse": 199.46363830566406,
+      "r2": 0.13889676332473755
+    },
+    "training_seconds": 0.023440400138497353,
+    "cpu_seconds": 0.015625,
+    "batch_inference_seconds": 0.00014961999841034412,
+    "post_fit_rss_mib": 266.2578125,
+    "process_peak_mib": 274.375
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=11, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 209761,
+    "epochs_run": 9,
+    "best_epoch": 5,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": null,
+    "test": {
+      "mae": 91.32203674316406,
+      "rmse": 131.2052764892578,
+      "r2": 0.644947350025177
+    },
+    "train": {
+      "mae": 39.26060104370117,
+      "rmse": 56.162960052490234,
+      "r2": 0.8321852684020996
+    },
+    "validation": {
+      "mae": 75.64179229736328,
+      "rmse": 105.93623352050781,
+      "r2": 0.7571060061454773
+    },
+    "training_seconds": 13.203791500069201,
+    "cpu_seconds": 11.671875,
+    "batch_inference_seconds": 0.06044363998807967,
+    "post_fit_rss_mib": 339.296875,
+    "process_peak_mib": 340.6953125
+  },
+  "test_delta": {
+    "mae": {
+      "absolute": -52.7738037109375,
+      "relative_pct": -36.62409931100502
+    },
+    "rmse": {
+      "absolute": -78.4864501953125,
+      "relative_pct": -37.42944532731903
+    },
+    "r2": {
+      "absolute": 0.5518335103988647,
+      "relative_pct": 592.6439212618687
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "study": {
+    "id": "F550",
+    "name": "Sujoy Sikdar",
+    "selected": [
+      "Minimizing Time-to-Rank: A Learning and Recommendation Approach",
+      "https://doi.org/10.24963/ijcai.2019/195"
+    ],
+    "references": [
+      [
+        "Optimal Multi-Attribute Decision Making in Social Choice Problems",
+        "https://doi.org/10.24963/ijcai.2018/835"
+      ],
+      [
+        "Optimal Decision Making with CP-nets and PCP-nets",
+        "https://dl.acm.org/citation.cfm?id=3091422"
+      ],
+      [
+        "Minimizing Time-to-Rank: A Learning and Recommendation Approach",
+        "https://doi.org/10.24963/ijcai.2019/195"
+      ]
+    ],
+    "dataset": "shop",
+    "variant": "month",
+    "title": "Seasonal purchase ranking",
+    "scope": "The study asks how well a learned ranking of shopper outcomes travels to a later seasonal segment. This is a proxy for ranking performance; it does not model time-to-rank or social choice."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset",
+    "rows": 12205,
+    "features": 64,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 12205,
+      "class_counts": [
+        10297,
+        1908
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 6520,
+        "class_counts": [
+          5789,
+          731
+        ]
+      },
+      "validation": {
+        "rows": 997,
+        "class_counts": [
+          796,
+          201
+        ]
+      },
+      "test": {
+        "rows": 4688,
+        "class_counts": [
+          3712,
+          976
+        ]
+      }
+    },
+    "preprocessing_seconds": 0.22946329996921122,
+    "file_sha256": {
+      "online_shoppers_intention.csv": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=10, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 10,
+    "parameters": 65,
+    "threshold": 0.575,
+    "test": {
+      "f1": 0.4214613483939287,
+      "precision": 0.32148626817447495,
+      "recall": 0.6116803278688525,
+      "accuracy": 0.6503839590443686,
+      "auroc": 0.6924156590057942,
+      "average_precision": 0.330407655038677,
+      "brier": 0.2371519258813752,
+      "confusion": [
+        [
+          2452,
+          1260
+        ],
+        [
+          379,
+          597
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.33976833976833976,
+      "precision": 0.22851746931067043,
+      "recall": 0.6621067031463749,
+      "accuracy": 0.7115030674846625,
+      "auroc": 0.7649088712282529,
+      "average_precision": 0.2546960172108238,
+      "brier": 0.207319844294308,
+      "confusion": [
+        [
+          4155,
+          1634
+        ],
+        [
+          247,
+          484
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.3594864479315264,
+      "precision": 0.252,
+      "recall": 0.6268656716417911,
+      "accuracy": 0.5496489468405216,
+      "auroc": 0.5883209580239506,
+      "average_precision": 0.24257853388904893,
+      "brier": 0.29702476180276544,
+      "confusion": [
+        [
+          422,
+          374
+        ],
+        [
+          75,
+          126
+        ]
+      ]
+    },
+    "training_seconds": 0.12600120005663484,
+    "cpu_seconds": 0.125,
+    "batch_inference_seconds": 0.0039929000195115805,
+    "post_fit_rss_mib": 263.6875,
+    "process_peak_mib": 287.33984375
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=64, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 218241,
+    "epochs_run": 7,
+    "best_epoch": 3,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.475,
+    "test": {
+      "f1": 0.4174255476249077,
+      "precision": 0.2747003563330094,
+      "recall": 0.8688524590163934,
+      "accuracy": 0.4950938566552901,
+      "auroc": 0.6574609043774732,
+      "average_precision": 0.2939717127422204,
+      "brier": 0.2874611063988824,
+      "confusion": [
+        [
+          1473,
+          2239
+        ],
+        [
+          128,
+          848
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.31901840490797545,
+      "precision": 0.19275734245794127,
+      "recall": 0.9247606019151847,
+      "accuracy": 0.557361963190184,
+      "auroc": 0.8092131428089361,
+      "average_precision": 0.33872286835399845,
+      "brier": 0.23433713282080693,
+      "confusion": [
+        [
+          2958,
+          2831
+        ],
+        [
+          55,
+          676
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.36363636363636365,
+      "precision": 0.22813688212927757,
+      "recall": 0.8955223880597015,
+      "accuracy": 0.36810431293881646,
+      "auroc": 0.6159403985099627,
+      "average_precision": 0.30311373374108674,
+      "brier": 0.3465987966564028,
+      "confusion": [
+        [
+          187,
+          609
+        ],
+        [
+          21,
+          180
+        ]
+      ]
+    },
+    "training_seconds": 22.566694400040433,
+    "cpu_seconds": 9.109375,
+    "batch_inference_seconds": 0.11727383998222649,
+    "post_fit_rss_mib": 339.2578125,
+    "process_peak_mib": 341.4921875
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.004035800769020992,
+      "relative_pct": -0.9575731640399053
+    },
+    "precision": {
+      "absolute": -0.04678591184146558,
+      "relative_pct": -14.55300473862673
+    },
+    "recall": {
+      "absolute": 0.2571721311475409,
+      "relative_pct": 42.0435510887772
+    },
+    "accuracy": {
+      "absolute": -0.15529010238907853,
+      "relative_pct": -23.876680878976718
+    },
+    "auroc": {
+      "absolute": -0.03495475462832098,
+      "relative_pct": -5.048232831491825
+    },
+    "average_precision": {
+      "absolute": -0.03643594229645658,
+      "relative_pct": -11.027572073713442
+    },
+    "brier": {
+      "absolute": 0.050309180517507185,
+      "relative_pct": 21.213903420996097
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

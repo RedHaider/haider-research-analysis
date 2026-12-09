@@ -1,0 +1,251 @@
+{
+  "study": {
+    "id": "F597",
+    "name": "El Kindi Rezig",
+    "selected": [
+      "Horizon: Scalable Dependency-driven Data Cleaning",
+      "https://www.vldb.org/pvldb/vol14/p2546-rezig.pdf"
+    ],
+    "references": [
+      [
+        "Leveraging Structured and Unstructured Data for Tabular Data Cleaning",
+        "https://doi.org/10.1109/BigData62323.2024.10825257"
+      ],
+      [
+        "Horizon: Scalable Dependency-driven Data Cleaning",
+        "https://www.vldb.org/pvldb/vol14/p2546-rezig.pdf"
+      ],
+      [
+        "Data Cleaning in the Era of Data Science: Challenges and Opportunities",
+        "https://vldb.org/cidrdb/2021/data-cleaning-in-the-era-of-data-science-challenges-and-opportunities.html"
+      ]
+    ],
+    "dataset": "shop",
+    "variant": "return",
+    "title": "Customer outcome prediction after field corruption",
+    "scope": "Apply deterministic missingness to several non-target fields, impute from training only, and evaluate by visitor cohort. This exercises a missing-data pipeline without claiming to reproduce Horizon\u2019s dependency discovery."
+  },
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset",
+    "rows": 12205,
+    "features": 56,
+    "missing_cells_before_imputation": 11756,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 12205,
+      "class_counts": [
+        10297,
+        1908
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 1383,
+        "class_counts": [
+          1042,
+          341
+        ]
+      },
+      "validation": {
+        "rows": 391,
+        "class_counts": [
+          294,
+          97
+        ]
+      },
+      "test": {
+        "rows": 10431,
+        "class_counts": [
+          8961,
+          1470
+        ]
+      }
+    },
+    "preprocessing_seconds": 0.06705960002727807,
+    "file_sha256": {
+      "online_shoppers_intention.csv": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=0.1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 57,
+    "threshold": 0.49999999999999994,
+    "test": {
+      "f1": 0.3158733320055766,
+      "precision": 0.22331737538721486,
+      "recall": 0.5394557823129251,
+      "accuracy": 0.6706931262582686,
+      "auroc": 0.674255181371734,
+      "average_precision": 0.24231377499788298,
+      "brier": 0.21626259684952961,
+      "confusion": [
+        [
+          6203,
+          2758
+        ],
+        [
+          677,
+          793
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.49739854318418314,
+      "precision": 0.38548387096774195,
+      "recall": 0.7008797653958945,
+      "accuracy": 0.6507592190889371,
+      "auroc": 0.7358424189889734,
+      "average_precision": 0.4480690626920333,
+      "brier": 0.2103633519512161,
+      "confusion": [
+        [
+          661,
+          381
+        ],
+        [
+          102,
+          239
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.4728682170542636,
+      "precision": 0.37888198757763975,
+      "recall": 0.6288659793814433,
+      "accuracy": 0.6521739130434783,
+      "auroc": 0.6648081913177641,
+      "average_precision": 0.35619387228198707,
+      "brier": 0.227625453358539,
+      "confusion": [
+        [
+          194,
+          100
+        ],
+        [
+          36,
+          61
+        ]
+      ]
+    },
+    "training_seconds": 0.03033689991571009,
+    "cpu_seconds": 0.03125,
+    "batch_inference_seconds": 0.004209120012819767,
+    "post_fit_rss_mib": 268.80078125,
+    "process_peak_mib": 276.26171875
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Linear(in_features=56, out_features=160, bias=True)\n  (1): GELU(approximate='none')\n  (2): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (3): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (4): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (5): ResidualBlock(\n    (layers): Sequential(\n      (0): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=160, out_features=160, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.15, inplace=False)\n      (4): Linear(in_features=160, out_features=160, bias=True)\n    )\n  )\n  (6): LayerNorm((160,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=160, out_features=1, bias=True)\n)",
+    "parameters": 216961,
+    "epochs_run": 12,
+    "best_epoch": 10,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.65,
+    "test": {
+      "f1": 0.28846960167714886,
+      "precision": 0.2084848484848485,
+      "recall": 0.46802721088435373,
+      "accuracy": 0.6746237177643563,
+      "auroc": 0.6446479718993947,
+      "average_precision": 0.199430222820983,
+      "brier": 0.2610795520908231,
+      "confusion": [
+        [
+          6349,
+          2612
+        ],
+        [
+          782,
+          688
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.6551326412918108,
+      "precision": 0.5399239543726235,
+      "recall": 0.8328445747800587,
+      "accuracy": 0.7838033261026753,
+      "auroc": 0.8905330939260726,
+      "average_precision": 0.7279132808037365,
+      "brier": 0.17879742087454362,
+      "confusion": [
+        [
+          800,
+          242
+        ],
+        [
+          57,
+          284
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.488,
+      "precision": 0.39869281045751637,
+      "recall": 0.6288659793814433,
+      "accuracy": 0.6726342710997443,
+      "auroc": 0.6941230100287538,
+      "average_precision": 0.42153932354656987,
+      "brier": 0.2709252046345073,
+      "confusion": [
+        [
+          202,
+          92
+        ],
+        [
+          36,
+          61
+        ]
+      ]
+    },
+    "training_seconds": 5.7628875999944285,
+    "cpu_seconds": 4.5625,
+    "batch_inference_seconds": 0.21374523998238146,
+    "post_fit_rss_mib": 338.86328125,
+    "process_peak_mib": 339.40234375
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": -0.027403730328427744,
+      "relative_pct": -8.675544134869842
+    },
+    "precision": {
+      "absolute": -0.01483252690236636,
+      "relative_pct": -6.641904543543878
+    },
+    "recall": {
+      "absolute": -0.0714285714285714,
+      "relative_pct": -13.240857503152581
+    },
+    "accuracy": {
+      "absolute": 0.003930591506087655,
+      "relative_pct": 0.5860491709548361
+    },
+    "auroc": {
+      "absolute": -0.029607209472339302,
+      "relative_pct": -4.391098547007842
+    },
+    "average_precision": {
+      "absolute": -0.042883552176899986,
+      "relative_pct": -17.69752965025395
+    },
+    "brier": {
+      "absolute": 0.044816955241293505,
+      "relative_pct": 20.723396414441506
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

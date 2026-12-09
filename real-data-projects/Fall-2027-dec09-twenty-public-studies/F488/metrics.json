@@ -1,0 +1,251 @@
+{
+  "study": {
+    "id": "F488",
+    "name": "Shuochao Yao",
+    "selected": [
+      "Contrastive Self-Supervised Representation Learning for Sensing Signals from the Time-Frequency Perspective",
+      "https://doi.org/10.1109/ICCCN52240.2021.9522151"
+    ],
+    "references": [
+      [
+        "Contrastive Self-Supervised Representation Learning for Sensing Signals from the Time-Frequency Perspective",
+        "https://doi.org/10.1109/ICCCN52240.2021.9522151"
+      ],
+      [
+        "DeepSense: A Unified Deep Learning Framework for Time-Series Mobile Sensing Data Processing",
+        "https://doi.org/10.1145/3038912.3052577"
+      ],
+      [
+        "STFNets: Learning Sensing Signals from the Time-Frequency Perspective with Short-Time Fourier Neural Networks",
+        "https://doi.org/10.1145/3308558.3313426"
+      ]
+    ],
+    "dataset": "audio",
+    "variant": "up:spectral",
+    "title": "Recognition of an upward voice command using spectral frames",
+    "scope": "Time-frequency sensing work motivates spectral inputs. The test holds out speakers and compares two supervised models. No self-supervised pretraining was used."
+  },
+  "dataset": {
+    "source": "https://www.tensorflow.org/tutorials/audio/simple_audio",
+    "rows": 4400,
+    "features": 320,
+    "missing_cells_before_imputation": 0,
+    "missing_after_imputation": 0,
+    "total": {
+      "rows": 4400,
+      "class_counts": [
+        3850,
+        550
+      ]
+    },
+    "partitions": {
+      "train": {
+        "rows": 2608,
+        "class_counts": [
+          2301,
+          307
+        ]
+      },
+      "validation": {
+        "rows": 926,
+        "class_counts": [
+          796,
+          130
+        ]
+      },
+      "test": {
+        "rows": 866,
+        "class_counts": [
+          753,
+          113
+        ]
+      }
+    },
+    "preprocessing_seconds": 10.391620399896055,
+    "file_sha256": {
+      "mini-speech-commands.zip": "49650f2341b26d886b46b3f4fb8fed59e30300b17550f1ee4a768b3106cf93a0"
+    }
+  },
+  "baseline": {
+    "architecture": "LogisticRegression(C=0.1, class_weight='balanced', max_iter=550)",
+    "regularization_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "regularization": 0.1,
+    "parameters": 321,
+    "threshold": 0.6,
+    "test": {
+      "f1": 0.5140845070422535,
+      "precision": 0.4269005847953216,
+      "recall": 0.6460176991150443,
+      "accuracy": 0.8406466512702079,
+      "auroc": 0.8487231016935208,
+      "average_precision": 0.4257341961270213,
+      "brier": 0.1390329143069362,
+      "confusion": [
+        [
+          655,
+          98
+        ],
+        [
+          40,
+          73
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.5720876585928489,
+      "precision": 0.44285714285714284,
+      "recall": 0.8078175895765473,
+      "accuracy": 0.8577453987730062,
+      "auroc": 0.9144954679101425,
+      "average_precision": 0.5079637414677626,
+      "brier": 0.1318898536399626,
+      "confusion": [
+        [
+          1989,
+          312
+        ],
+        [
+          59,
+          248
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.5545171339563862,
+      "precision": 0.46596858638743455,
+      "recall": 0.6846153846153846,
+      "accuracy": 0.8455723542116631,
+      "auroc": 0.8689698492462311,
+      "average_precision": 0.419320783941497,
+      "brier": 0.13340153291475887,
+      "confusion": [
+        [
+          694,
+          102
+        ],
+        [
+          41,
+          89
+        ]
+      ]
+    },
+    "training_seconds": 1.0522322999313474,
+    "cpu_seconds": 1.015625,
+    "batch_inference_seconds": 0.0027821199968457223,
+    "post_fit_rss_mib": 282.23828125,
+    "process_peak_mib": 291.7890625
+  },
+  "deep": {
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 16, 20))\n  (1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (2): GELU(approximate='none')\n  (3): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (4): GELU(approximate='none')\n  (5): AdaptiveAvgPool2d(output_size=3)\n  (6): Flatten(start_dim=1, end_dim=-1)\n  (7): Linear(in_features=576, out_features=192, bias=True)\n  (8): GELU(approximate='none')\n  (9): Dropout(p=0.15, inplace=False)\n  (10): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "parameters": 129793,
+    "epochs_run": 12,
+    "best_epoch": 12,
+    "batch_size_limit": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "threshold": 0.65,
+    "test": {
+      "f1": 0.6980392156862745,
+      "precision": 0.6267605633802817,
+      "recall": 0.7876106194690266,
+      "accuracy": 0.9110854503464203,
+      "auroc": 0.9360669416728367,
+      "average_precision": 0.7583338530862229,
+      "brier": 0.10212589458840428,
+      "confusion": [
+        [
+          700,
+          53
+        ],
+        [
+          24,
+          89
+        ]
+      ]
+    },
+    "train": {
+      "f1": 0.6310013717421125,
+      "precision": 0.5450236966824644,
+      "recall": 0.749185667752443,
+      "accuracy": 0.8968558282208589,
+      "auroc": 0.9349256165355099,
+      "average_precision": 0.7121231721459392,
+      "brier": 0.11016464071394685,
+      "confusion": [
+        [
+          2109,
+          192
+        ],
+        [
+          77,
+          230
+        ]
+      ]
+    },
+    "validation": {
+      "f1": 0.6083650190114068,
+      "precision": 0.6015037593984962,
+      "recall": 0.6153846153846154,
+      "accuracy": 0.8887688984881209,
+      "auroc": 0.8912736760726709,
+      "average_precision": 0.6165787437529188,
+      "brier": 0.10474250225157078,
+      "confusion": [
+        [
+          743,
+          53
+        ],
+        [
+          50,
+          80
+        ]
+      ]
+    },
+    "training_seconds": 42.82904689991847,
+    "cpu_seconds": 35.40625,
+    "batch_inference_seconds": 0.22652079998515545,
+    "post_fit_rss_mib": 411.16015625,
+    "process_peak_mib": 412.31640625
+  },
+  "test_delta": {
+    "f1": {
+      "absolute": 0.18395470864402097,
+      "relative_pct": 35.78297072253559
+    },
+    "precision": {
+      "absolute": 0.19985997858496013,
+      "relative_pct": 46.816515531545456
+    },
+    "recall": {
+      "absolute": 0.1415929203539823,
+      "relative_pct": 21.917808219178085
+    },
+    "accuracy": {
+      "absolute": 0.07043879907621242,
+      "relative_pct": 8.379120879120874
+    },
+    "auroc": {
+      "absolute": 0.08734383997931583,
+      "relative_pct": 10.291205671794739
+    },
+    "average_precision": {
+      "absolute": 0.33259965695920163,
+      "relative_pct": 78.12378239401934
+    },
+    "brier": {
+      "absolute": -0.03690701971853193,
+      "relative_pct": -26.54552693691948
+    }
+  },
+  "environment": {
+    "device": "CPU",
+    "threads": 1,
+    "torch": "2.7.1+cpu",
+    "cloud_usd": 0
+  }
+}

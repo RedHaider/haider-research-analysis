@@ -1,0 +1,93 @@
+{
+  "test": {
+    "f1": 0.27904451682953313,
+    "precision": 0.22022279348757498,
+    "recall": 0.38074074074074077,
+    "accuracy": 0.6737100737100737,
+    "auroc": 0.6666974308623793,
+    "average_precision": 0.28962701345627306,
+    "brier": 0.1598961894371485,
+    "confusion": [
+      [
+        2485,
+        910
+      ],
+      [
+        418,
+        257
+      ]
+    ]
+  },
+  "validation": {
+    "f1": 0.3289198606271777,
+    "precision": 0.3586626139817629,
+    "recall": 0.30373230373230375,
+    "accuracy": 0.7535193242897363,
+    "auroc": 0.7098305516835868,
+    "average_precision": 0.4268808528869745,
+    "brier": 0.16758866944058895,
+    "confusion": [
+      [
+        2708,
+        422
+      ],
+      [
+        541,
+        236
+      ]
+    ]
+  },
+  "train": {
+    "f1": 0.6788218793828892,
+    "precision": 0.5138004246284501,
+    "recall": 1.0,
+    "accuracy": 0.9228046519467386,
+    "auroc": 0.9999510866350487,
+    "average_precision": 0.9994522637687983,
+    "brier": 0.005685933369149642,
+    "confusion": [
+      [
+        4991,
+        458
+      ],
+      [
+        0,
+        484
+      ]
+    ]
+  },
+  "threshold": 0.05,
+  "hyperparameters": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 1,
+    "learning_rate": 0.08,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 70,
+    "max_leaf_nodes": 7,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "validation_leaf_grid": [
+    7,
+    15,
+    31
+  ],
+  "training_seconds": 5.945336299948394,
+  "cpu_seconds": 5.359375,
+  "batch_inference_seconds": 0.08144563999958336,
+  "post_fit_rss_mib": 246.89453125,
+  "process_peak_mib": 775.69140625
+}
