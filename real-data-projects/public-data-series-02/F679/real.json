@@ -1,0 +1,189 @@
+{
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+    "notes": [
+      "Exact-message deduplication, spam as positive class. This is a text classification proxy."
+    ],
+    "rows": 5171,
+    "input_columns": 1024,
+    "experiment_missing_cells": 0,
+    "missing_cells_after_preprocessing": 0,
+    "train_rows": 3878,
+    "validation_rows": 0,
+    "test_rows": 1293,
+    "class_counts": {
+      "negative": 4518,
+      "positive": 653
+    },
+    "train_class_counts": {
+      "negative": 3388,
+      "positive": 490
+    },
+    "test_class_counts": {
+      "negative": 1130,
+      "positive": 163
+    },
+    "target_range": [
+      0.0,
+      1.0
+    ],
+    "sha256": {
+      "uci-sms-228.zip": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3"
+    }
+  },
+  "baseline": {
+    "test": {
+      "accuracy": 0.9721577726218097,
+      "precision": 0.9847328244274809,
+      "recall": 0.7914110429447853,
+      "f1": 0.8775510204081632,
+      "roc_auc": 0.9877897822900266,
+      "average_precision": 0.9574431876124472,
+      "brier": 0.025692922745092953,
+      "confusion_matrix": [
+        [
+          1128,
+          2
+        ],
+        [
+          34,
+          129
+        ]
+      ]
+    },
+    "train": {
+      "accuracy": 0.980660134089737,
+      "precision": 0.9952267303102625,
+      "recall": 0.8510204081632653,
+      "f1": 0.9174917491749175,
+      "roc_auc": 0.9963346023179047,
+      "average_precision": 0.9866110227409594,
+      "brier": 0.018680234209893086,
+      "confusion_matrix": [
+        [
+          3386,
+          2
+        ],
+        [
+          73,
+          417
+        ]
+      ]
+    },
+    "parameters": 1025,
+    "architecture": "LogisticRegression(C=1, max_iter=500)",
+    "hyperparameters": {
+      "C": 1,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": null,
+      "max_iter": 500,
+      "multi_class": "deprecated",
+      "n_jobs": null,
+      "penalty": "l2",
+      "random_state": null,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "training_seconds": 0.10180380009114742,
+    "cpu_seconds": 0.125,
+    "batch_inference_seconds": 0.006804420007392764,
+    "rss_mib": 298.0546875,
+    "cumulative_process_peak_mib": 385.77734375
+  },
+  "proposed": {
+    "test": {
+      "accuracy": 0.9837587006960556,
+      "precision": 0.9797297297297297,
+      "recall": 0.8895705521472392,
+      "f1": 0.932475884244373,
+      "roc_auc": 0.9465008958141049,
+      "average_precision": 0.9359733351880892,
+      "brier": 0.016206554848936936,
+      "confusion_matrix": [
+        [
+          1127,
+          3
+        ],
+        [
+          18,
+          145
+        ]
+      ]
+    },
+    "train": {
+      "accuracy": 0.9997421351211965,
+      "precision": 1.0,
+      "recall": 0.9979591836734694,
+      "f1": 0.9989785495403473,
+      "roc_auc": 0.9999825313832735,
+      "average_precision": 0.9998495428417115,
+      "brier": 0.0002579083227362595,
+      "confusion_matrix": [
+        [
+          3388,
+          0
+        ],
+        [
+          1,
+          489
+        ]
+      ]
+    },
+    "parameters": 495361,
+    "architecture": "Sequential(\n  (0): Linear(in_features=1024, out_features=192, bias=True)\n  (1): GELU(approximate='none')\n  (2): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (3): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (4): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (5): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (6): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "hyperparameters": {
+      "epochs": 15,
+      "batch_size_cap": 128,
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.01
+    },
+    "training_seconds": 12.593913799966685,
+    "cpu_seconds": 17.359375,
+    "batch_inference_seconds": 0.06094668000005186,
+    "rss_mib": 372.04296875,
+    "cumulative_process_peak_mib": 385.77734375
+  },
+  "changes": {
+    "accuracy": {
+      "absolute": 0.011600928074245953,
+      "relative_pct": 1.193317422434369
+    },
+    "precision": {
+      "absolute": -0.005003094697751176,
+      "relative_pct": -0.5080662057406233
+    },
+    "recall": {
+      "absolute": 0.09815950920245398,
+      "relative_pct": 12.403100775193797
+    },
+    "f1": {
+      "absolute": 0.05492486383620976,
+      "relative_pct": 6.258879832498322
+    },
+    "roc_auc": {
+      "absolute": -0.04128888647592166,
+      "relative_pct": -4.179926459676495
+    },
+    "average_precision": {
+      "absolute": -0.02146985242435795,
+      "relative_pct": -2.2424152891929596
+    },
+    "brier": {
+      "absolute": -0.009486367896156016,
+      "relative_pct": -36.922104932447986
+    }
+  },
+  "feature_preparation_seconds": 0.34126340004149824,
+  "environment": {
+    "torch": "2.7.1+cpu",
+    "threads": 2,
+    "device": "CPU",
+    "cloud_usd": 0
+  }
+}

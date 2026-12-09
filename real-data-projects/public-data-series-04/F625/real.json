@@ -1,0 +1,130 @@
+{
+  "dataset": {
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html",
+    "rows": 569,
+    "features": 30,
+    "class_counts": [
+      357,
+      212
+    ],
+    "train_counts": [
+      267,
+      159
+    ],
+    "test_counts": [
+      90,
+      53
+    ],
+    "original_missing": 0,
+    "experiment_missing": 2959,
+    "subjects_train": null,
+    "subjects_test": null
+  },
+  "baseline": {
+    "accuracy": 0.972027972027972,
+    "precision": 0.9454545454545454,
+    "recall": 0.9811320754716981,
+    "f1": 0.9629629629629629,
+    "roc_auc": 0.9979035639412998,
+    "average_precision": 0.9965926863059882,
+    "train_auc": 0.9979035639412998,
+    "confusion_matrix": [
+      [
+        87,
+        3
+      ],
+      [
+        1,
+        52
+      ]
+    ],
+    "train_seconds": 0.016083199996501207,
+    "cpu_seconds": 0.015625,
+    "batch_inference_seconds": 0.0006359714149896588,
+    "post_fit_rss_mib": 129.83984375,
+    "process_peak_mib": 129.84375,
+    "threshold": 0.5,
+    "architecture": "Pipeline(steps=[('simpleimputer', SimpleImputer()),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(C=1, class_weight='balanced',\n                                    max_iter=1000))])",
+    "training_label_counts": [
+      267,
+      159
+    ],
+    "feature_count": 30,
+    "feature0_slices": {
+      "lower_feature0": {
+        "n": 64,
+        "f1": 0.8571428571428571
+      },
+      "higher_feature0": {
+        "n": 59,
+        "f1": 0.9743589743589743
+      }
+    }
+  },
+  "proposed": {
+    "accuracy": 0.986013986013986,
+    "precision": 1.0,
+    "recall": 0.9622641509433962,
+    "f1": 0.9807692307692307,
+    "roc_auc": 1.0,
+    "average_precision": 1.0,
+    "train_auc": 1.0,
+    "confusion_matrix": [
+      [
+        90,
+        0
+      ],
+      [
+        2,
+        51
+      ]
+    ],
+    "train_seconds": 0.010057599982246757,
+    "cpu_seconds": 0.015625,
+    "batch_inference_seconds": 0.0010770428593137435,
+    "post_fit_rss_mib": 130.34375,
+    "process_peak_mib": 130.34765625,
+    "threshold": 0.5,
+    "architecture": "Pipeline(steps=[('simpleimputer', SimpleImputer(add_indicator=True)),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(C=1, class_weight='balanced',\n                                    max_iter=1000))])",
+    "training_label_counts": [
+      267,
+      159
+    ],
+    "feature_count": 30,
+    "feature0_slices": {
+      "lower_feature0": {
+        "n": 64,
+        "f1": 1.0
+      },
+      "higher_feature0": {
+        "n": 59,
+        "f1": 0.9866666666666667
+      }
+    }
+  },
+  "relative_change_pct": {
+    "accuracy": 1.4388489208633226,
+    "precision": 5.769230769230771,
+    "recall": -1.9230769230769273,
+    "f1": 1.8491124260355152,
+    "roc_auc": 0.21008403361344463,
+    "average_precision": 0.34189631740539905,
+    "train_seconds": -37.46518115527556,
+    "batch_inference_seconds": 69.35397313906894
+  },
+  "absolute_change": {
+    "accuracy": 0.013986013986014068,
+    "precision": 0.054545454545454564,
+    "recall": -0.018867924528301883,
+    "f1": 0.017806267806267817,
+    "roc_auc": 0.002096436058700246,
+    "average_precision": 0.0034073136940118154,
+    "train_seconds": -0.006025600014254451,
+    "batch_inference_seconds": 0.0004410714443240847
+  },
+  "environment": {
+    "sklearn": "1.7.2",
+    "threads": 1,
+    "cloud_charge_usd": 0
+  }
+}

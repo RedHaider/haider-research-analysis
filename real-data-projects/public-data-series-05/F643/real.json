@@ -1,0 +1,100 @@
+{
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction",
+    "notes": [
+      "Predict the next observation using 24 previous readings. Chronological split with a 24-window gap."
+    ],
+    "rows": 19711,
+    "input_columns": 24,
+    "experiment_missing_cells": 0,
+    "missing_cells_after_preprocessing": 0,
+    "train_rows": 14759,
+    "test_rows": 4928,
+    "class_counts": null,
+    "train_class_counts": null,
+    "test_class_counts": null,
+    "target_range": [
+      10.0,
+      1080.0
+    ],
+    "sha256": {
+      "appliances-energy.csv": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d"
+    }
+  },
+  "baseline": {
+    "test": {
+      "mae": 26.222745686382442,
+      "rmse": 58.43019531773874,
+      "r2": 0.5605471605003415
+    },
+    "train": {
+      "mae": 31.211541527161973,
+      "rmse": 67.65643548477291,
+      "r2": 0.5980826554678955
+    },
+    "parameters": 25,
+    "architecture": "Ridge(alpha=1)",
+    "hyperparameters": {
+      "alpha": 1,
+      "copy_X": true,
+      "fit_intercept": true,
+      "max_iter": null,
+      "positive": false,
+      "random_state": null,
+      "solver": "auto",
+      "tol": 0.0001
+    },
+    "training_seconds": 0.01582790003158152,
+    "cpu_seconds": 0.0,
+    "batch_inference_seconds": 0.00029266001656651496,
+    "rss_mib": 270.53515625,
+    "cumulative_process_peak_mib": 287.83203125
+  },
+  "proposed": {
+    "test": {
+      "mae": 26.039035198750433,
+      "rmse": 58.48487583802117,
+      "r2": 0.5597242724884919
+    },
+    "train": {
+      "mae": 26.80143820760502,
+      "rmse": 55.93726155186141,
+      "r2": 0.7252606129229275
+    },
+    "parameters": 303361,
+    "architecture": "Sequential(\n  (0): Linear(in_features=24, out_features=192, bias=True)\n  (1): GELU(approximate='none')\n  (2): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (3): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (4): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (5): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (6): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "hyperparameters": {
+      "epochs": 18,
+      "batch_size_cap": 128,
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.01
+    },
+    "training_seconds": 31.65721149998717,
+    "cpu_seconds": 57.34375,
+    "batch_inference_seconds": 0.09327958000358194,
+    "rss_mib": 345.203125,
+    "cumulative_process_peak_mib": 345.2109375
+  },
+  "changes": {
+    "mae": {
+      "absolute": -0.18371048763200903,
+      "relative_pct": -0.7005768573174642
+    },
+    "rmse": {
+      "absolute": 0.05468052028242454,
+      "relative_pct": 0.09358264162061453
+    },
+    "r2": {
+      "absolute": -0.0008228880118495985,
+      "relative_pct": -0.1468008527801823
+    }
+  },
+  "feature_preparation_seconds": 0.02113799995277077,
+  "environment": {
+    "torch": "2.7.1+cpu",
+    "threads": 2,
+    "device": "CPU",
+    "cloud_usd": 0
+  }
+}

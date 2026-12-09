@@ -1,0 +1,199 @@
+{
+  "dataset": {
+    "source": "https://medmnist.com/",
+    "notes": [
+      "Official BreastMNIST split, positive class follows source label 1. Fixed test and train occlusion in the same image region."
+    ],
+    "rows": 702,
+    "input_columns": 784,
+    "experiment_missing_cells": 0,
+    "missing_cells_after_preprocessing": 0,
+    "train_rows": 546,
+    "validation_rows": 0,
+    "test_rows": 156,
+    "class_counts": {
+      "negative": 189,
+      "positive": 513
+    },
+    "train_class_counts": {
+      "negative": 147,
+      "positive": 399
+    },
+    "test_class_counts": {
+      "negative": 42,
+      "positive": 114
+    },
+    "target_range": [
+      0.0,
+      1.0
+    ],
+    "sha256": {
+      "breastmnist.npz": "3a22d2a4625e7dd8903f0f59030e81a3d0c222bece2e5e10927456cb50efdec1"
+    }
+  },
+  "baseline": {
+    "weight_quantization_4bit_test": null,
+    "test": {
+      "upper_quartile_log_loss": 1.3365350013088728,
+      "accuracy": 0.782051282051282,
+      "precision": 0.8076923076923077,
+      "recall": 0.9210526315789473,
+      "f1": 0.860655737704918,
+      "roc_auc": 0.8318713450292397,
+      "average_precision": 0.9169213509887431,
+      "brier": 0.14132620174439212,
+      "confusion_matrix": [
+        [
+          17,
+          25
+        ],
+        [
+          9,
+          105
+        ]
+      ]
+    },
+    "train": {
+      "upper_quartile_log_loss": 0.8160166337809095,
+      "accuracy": 0.8864468864468864,
+      "precision": 0.8820861678004536,
+      "recall": 0.974937343358396,
+      "f1": 0.9261904761904762,
+      "roc_auc": 0.9389289550406629,
+      "average_precision": 0.9744877574244655,
+      "brier": 0.09098864902690411,
+      "confusion_matrix": [
+        [
+          95,
+          52
+        ],
+        [
+          10,
+          389
+        ]
+      ]
+    },
+    "parameters": 785,
+    "architecture": "LogisticRegression(C=1, max_iter=500)",
+    "hyperparameters": {
+      "C": 1,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": null,
+      "max_iter": 500,
+      "multi_class": "deprecated",
+      "n_jobs": null,
+      "penalty": "l2",
+      "random_state": null,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "training_seconds": 0.08562080003321171,
+    "cpu_seconds": 0.078125,
+    "batch_inference_seconds": 0.0009525000117719173,
+    "rss_mib": 262.1015625,
+    "cumulative_process_peak_mib": 270.07421875
+  },
+  "proposed": {
+    "weight_quantization_4bit_test": null,
+    "test": {
+      "upper_quartile_log_loss": 0.8870704228810155,
+      "accuracy": 0.717948717948718,
+      "precision": 0.7430555555555556,
+      "recall": 0.9385964912280702,
+      "f1": 0.8294573643410853,
+      "roc_auc": 0.6610275689223056,
+      "average_precision": 0.8342679204808954,
+      "brier": 0.20431559750118108,
+      "confusion_matrix": [
+        [
+          5,
+          37
+        ],
+        [
+          7,
+          107
+        ]
+      ]
+    },
+    "train": {
+      "upper_quartile_log_loss": 0.8584673671335691,
+      "accuracy": 0.7417582417582418,
+      "precision": 0.7559523809523809,
+      "recall": 0.9548872180451128,
+      "f1": 0.8438538205980066,
+      "roc_auc": 0.686972533374252,
+      "average_precision": 0.8558839463169383,
+      "brier": 0.20494166915506506,
+      "confusion_matrix": [
+        [
+          24,
+          123
+        ],
+        [
+          18,
+          381
+        ]
+      ]
+    },
+    "parameters": 115953,
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 28, 28))\n  (1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (2): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)\n  (3): GELU(approximate='none')\n  (4): Conv2d(32, 48, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (5): GELU(approximate='none')\n  (6): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)\n  (7): Conv2d(48, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (8): GELU(approximate='none')\n  (9): AdaptiveAvgPool2d(output_size=3)\n  (10): Flatten(start_dim=1, end_dim=-1)\n  (11): Linear(in_features=576, out_features=128, bias=True)\n  (12): GELU(approximate='none')\n  (13): Dropout(p=0.15, inplace=False)\n  (14): Linear(in_features=128, out_features=1, bias=True)\n)",
+    "hyperparameters": {
+      "epochs": 4,
+      "batch_size_cap": 128,
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.01
+    },
+    "training_seconds": 9.679868799983524,
+    "cpu_seconds": 8.203125,
+    "batch_inference_seconds": 0.16596608001273125,
+    "rss_mib": 455.46875,
+    "cumulative_process_peak_mib": 455.9765625
+  },
+  "changes": {
+    "upper_quartile_log_loss": {
+      "absolute": -0.44946457842785736,
+      "relative_pct": -33.62909149312927
+    },
+    "accuracy": {
+      "absolute": -0.0641025641025641,
+      "relative_pct": -8.19672131147541
+    },
+    "precision": {
+      "absolute": -0.06463675213675213,
+      "relative_pct": -8.002645502645501
+    },
+    "recall": {
+      "absolute": 0.01754385964912286,
+      "relative_pct": 1.9047619047619107
+    },
+    "f1": {
+      "absolute": -0.031198373363832688,
+      "relative_pct": -3.6249538575119886
+    },
+    "roc_auc": {
+      "absolute": -0.17084377610693402,
+      "relative_pct": -20.537283454682406
+    },
+    "average_precision": {
+      "absolute": -0.08265343050784768,
+      "relative_pct": -9.014233382036537
+    },
+    "brier": {
+      "absolute": 0.06298939575678897,
+      "relative_pct": 44.57021768030953
+    }
+  },
+  "feature_preparation_seconds": 0.011470400029793382,
+  "environment": {
+    "torch": "2.7.1+cpu",
+    "threads": 1,
+    "device": "CPU",
+    "cloud_usd": 0
+  }
+}

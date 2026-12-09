@@ -1,0 +1,194 @@
+{
+  "dataset": {
+    "source": "https://github.com/zalandoresearch/fashion-mnist",
+    "notes": [
+      "Seeded subset of official train and test partitions. Fashion labels are proxy labels."
+    ],
+    "rows": 9200,
+    "input_columns": 784,
+    "experiment_missing_cells": 0,
+    "missing_cells_after_preprocessing": 0,
+    "train_rows": 7000,
+    "validation_rows": 0,
+    "test_rows": 2200,
+    "class_counts": {
+      "negative": 6391,
+      "positive": 2809
+    },
+    "train_class_counts": {
+      "negative": 4828,
+      "positive": 2172
+    },
+    "test_class_counts": {
+      "negative": 1563,
+      "positive": 637
+    },
+    "target_range": [
+      0.0,
+      1.0
+    ],
+    "sha256": {
+      "train-images-idx3-ubyte.gz": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+      "train-labels-idx1-ubyte.gz": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845",
+      "t10k-images-idx3-ubyte.gz": "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073",
+      "t10k-labels-idx1-ubyte.gz": "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5"
+    }
+  },
+  "baseline": {
+    "weight_quantization_4bit_test": null,
+    "test": {
+      "accuracy": 0.9990909090909091,
+      "precision": 1.0,
+      "recall": 0.9968602825745683,
+      "f1": 0.9984276729559748,
+      "roc_auc": 0.9999146270053865,
+      "average_precision": 0.9998116524666181,
+      "brier": 0.0011177529673562653,
+      "confusion_matrix": [
+        [
+          1563,
+          0
+        ],
+        [
+          2,
+          635
+        ]
+      ]
+    },
+    "train": {
+      "accuracy": 0.9998571428571429,
+      "precision": 1.0,
+      "recall": 0.9995395948434622,
+      "f1": 0.9997697444163021,
+      "roc_auc": 0.9999998092770684,
+      "average_precision": 0.9999995764441982,
+      "brier": 0.00025670610382967505,
+      "confusion_matrix": [
+        [
+          4828,
+          0
+        ],
+        [
+          1,
+          2171
+        ]
+      ]
+    },
+    "parameters": 785,
+    "architecture": "LogisticRegression(C=1, max_iter=500)",
+    "hyperparameters": {
+      "C": 1,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": null,
+      "max_iter": 500,
+      "multi_class": "deprecated",
+      "n_jobs": null,
+      "penalty": "l2",
+      "random_state": null,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "training_seconds": 0.1774272999027744,
+    "cpu_seconds": 0.296875,
+    "batch_inference_seconds": 0.011220620013773441,
+    "rss_mib": 361.82421875,
+    "cumulative_process_peak_mib": 482.65234375
+  },
+  "proposed": {
+    "weight_quantization_4bit_test": null,
+    "test": {
+      "accuracy": 0.9981818181818182,
+      "precision": 0.9968602825745683,
+      "recall": 0.9968602825745683,
+      "f1": 0.9968602825745683,
+      "roc_auc": 0.999985938565593,
+      "average_precision": 0.9999658835156084,
+      "brier": 0.001368389363481761,
+      "confusion_matrix": [
+        [
+          1561,
+          2
+        ],
+        [
+          2,
+          635
+        ]
+      ]
+    },
+    "train": {
+      "accuracy": 0.9988571428571429,
+      "precision": 0.9977000919963201,
+      "recall": 0.9986187845303868,
+      "f1": 0.9981592268752876,
+      "roc_auc": 0.9999951365652479,
+      "average_precision": 0.999989268910991,
+      "brier": 0.0008140344270708729,
+      "confusion_matrix": [
+        [
+          4823,
+          5
+        ],
+        [
+          3,
+          2169
+        ]
+      ]
+    },
+    "parameters": 115953,
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 28, 28))\n  (1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (2): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)\n  (3): GELU(approximate='none')\n  (4): Conv2d(32, 48, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (5): GELU(approximate='none')\n  (6): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)\n  (7): Conv2d(48, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (8): GELU(approximate='none')\n  (9): AdaptiveAvgPool2d(output_size=3)\n  (10): Flatten(start_dim=1, end_dim=-1)\n  (11): Linear(in_features=576, out_features=128, bias=True)\n  (12): GELU(approximate='none')\n  (13): Dropout(p=0.15, inplace=False)\n  (14): Linear(in_features=128, out_features=1, bias=True)\n)",
+    "hyperparameters": {
+      "epochs": 5,
+      "batch_size_cap": 128,
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.01
+    },
+    "training_seconds": 53.763380800024606,
+    "cpu_seconds": 100.75,
+    "batch_inference_seconds": 1.19939131999854,
+    "rss_mib": 526.765625,
+    "cumulative_process_peak_mib": 558.10546875
+  },
+  "changes": {
+    "accuracy": {
+      "absolute": -0.0009090909090909705,
+      "relative_pct": -0.09099181073703981
+    },
+    "precision": {
+      "absolute": -0.0031397174254317317,
+      "relative_pct": -0.31397174254317317
+    },
+    "recall": {
+      "absolute": 0.0,
+      "relative_pct": 0.0
+    },
+    "f1": {
+      "absolute": -0.0015673903814065193,
+      "relative_pct": -0.1569858712715821
+    },
+    "roc_auc": {
+      "absolute": 7.131156020656615e-05,
+      "relative_pct": 0.007131764880781367
+    },
+    "average_precision": {
+      "absolute": 0.000154231048990372,
+      "relative_pct": 0.015426010350036552
+    },
+    "brier": {
+      "absolute": 0.00025063639612549573,
+      "relative_pct": 22.42323692669827
+    }
+  },
+  "feature_preparation_seconds": 0.10999729996547103,
+  "environment": {
+    "torch": "2.7.1+cpu",
+    "threads": 2,
+    "device": "CPU",
+    "cloud_usd": 0
+  }
+}

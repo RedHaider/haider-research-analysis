@@ -1,0 +1,199 @@
+{
+  "dataset": {
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html",
+    "notes": [
+      "Wisconsin diagnostic cell-nucleus measurements, malignancy as the positive class.",
+      "Residual model uses mean and upper-quartile batch log loss"
+    ],
+    "rows": 569,
+    "input_columns": 30,
+    "experiment_missing_cells": 0,
+    "missing_cells_after_preprocessing": 0,
+    "train_rows": 426,
+    "validation_rows": 0,
+    "test_rows": 143,
+    "class_counts": {
+      "negative": 357,
+      "positive": 212
+    },
+    "train_class_counts": {
+      "negative": 267,
+      "positive": 159
+    },
+    "test_class_counts": {
+      "negative": 90,
+      "positive": 53
+    },
+    "target_range": [
+      0.0,
+      1.0
+    ],
+    "sha256": {}
+  },
+  "baseline": {
+    "weight_quantization_4bit_test": null,
+    "test": {
+      "upper_quartile_log_loss": 0.31069789791486346,
+      "accuracy": 0.965034965034965,
+      "precision": 0.98,
+      "recall": 0.9245283018867925,
+      "f1": 0.9514563106796117,
+      "roc_auc": 0.9962264150943396,
+      "average_precision": 0.9942992040793095,
+      "brier": 0.022440565423721425,
+      "confusion_matrix": [
+        [
+          89,
+          1
+        ],
+        [
+          4,
+          49
+        ]
+      ]
+    },
+    "train": {
+      "upper_quartile_log_loss": 0.20974404563186952,
+      "accuracy": 0.9882629107981221,
+      "precision": 1.0,
+      "recall": 0.9685534591194969,
+      "f1": 0.9840255591054313,
+      "roc_auc": 0.9973853437919582,
+      "average_precision": 0.9967809156950396,
+      "brier": 0.0125427585490412,
+      "confusion_matrix": [
+        [
+          267,
+          0
+        ],
+        [
+          5,
+          154
+        ]
+      ]
+    },
+    "parameters": 31,
+    "architecture": "LogisticRegression(C=1, max_iter=500)",
+    "hyperparameters": {
+      "C": 1,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": null,
+      "max_iter": 500,
+      "multi_class": "deprecated",
+      "n_jobs": null,
+      "penalty": "l2",
+      "random_state": null,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "training_seconds": 0.013304100022651255,
+    "cpu_seconds": 0.03125,
+    "batch_inference_seconds": 0.00025519998744130137,
+    "rss_mib": 258.26953125,
+    "cumulative_process_peak_mib": 258.2734375
+  },
+  "proposed": {
+    "weight_quantization_4bit_test": null,
+    "test": {
+      "upper_quartile_log_loss": 0.8623887116530795,
+      "accuracy": 0.958041958041958,
+      "precision": 0.9607843137254902,
+      "recall": 0.9245283018867925,
+      "f1": 0.9423076923076923,
+      "roc_auc": 0.9874213836477987,
+      "average_precision": 0.984642515441363,
+      "brier": 0.03899863355322783,
+      "confusion_matrix": [
+        [
+          88,
+          2
+        ],
+        [
+          4,
+          49
+        ]
+      ]
+    },
+    "train": {
+      "upper_quartile_log_loss": 0.11481920458852678,
+      "accuracy": 0.9929577464788732,
+      "precision": 1.0,
+      "recall": 0.9811320754716981,
+      "f1": 0.9904761904761905,
+      "roc_auc": 0.9997880008479967,
+      "average_precision": 0.9996591603786612,
+      "brier": 0.005784082024375098,
+      "confusion_matrix": [
+        [
+          267,
+          0
+        ],
+        [
+          3,
+          156
+        ]
+      ]
+    },
+    "parameters": 304513,
+    "architecture": "Sequential(\n  (0): Linear(in_features=30, out_features=192, bias=True)\n  (1): GELU(approximate='none')\n  (2): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (3): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (4): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (5): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (6): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "hyperparameters": {
+      "epochs": 15,
+      "batch_size_cap": 128,
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "loss": "equal mixture of mean BCE and worst 25% batch BCE"
+    },
+    "training_seconds": 5.115548399975523,
+    "cpu_seconds": 4.90625,
+    "batch_inference_seconds": 0.023162560001946986,
+    "rss_mib": 336.83984375,
+    "cumulative_process_peak_mib": 337.25
+  },
+  "changes": {
+    "upper_quartile_log_loss": {
+      "absolute": 0.551690813738216,
+      "relative_pct": 177.56502938728886
+    },
+    "accuracy": {
+      "absolute": -0.006993006993006978,
+      "relative_pct": -0.7246376811594187
+    },
+    "precision": {
+      "absolute": -0.019215686274509758,
+      "relative_pct": -1.9607843137254855
+    },
+    "recall": {
+      "absolute": 0.0,
+      "relative_pct": 0.0
+    },
+    "f1": {
+      "absolute": -0.009148618371919381,
+      "relative_pct": -0.9615384615384656
+    },
+    "roc_auc": {
+      "absolute": -0.008805031446540879,
+      "relative_pct": -0.8838383838383836
+    },
+    "average_precision": {
+      "absolute": -0.009656688637946442,
+      "relative_pct": -0.9712055081939082
+    },
+    "brier": {
+      "absolute": 0.016558068129506404,
+      "relative_pct": 73.78632319131869
+    }
+  },
+  "feature_preparation_seconds": 0.0014961999841034412,
+  "environment": {
+    "torch": "2.7.1+cpu",
+    "threads": 2,
+    "device": "CPU",
+    "cloud_usd": 0
+  }
+}

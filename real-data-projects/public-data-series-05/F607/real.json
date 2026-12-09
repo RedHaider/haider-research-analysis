@@ -1,0 +1,186 @@
+{
+  "dataset": {
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html",
+    "notes": [
+      "Binary malignancy proxy using digitized cell-nucleus features. No discharge outcome is available on this dataset."
+    ],
+    "rows": 569,
+    "input_columns": 30,
+    "experiment_missing_cells": 0,
+    "missing_cells_after_preprocessing": 0,
+    "train_rows": 426,
+    "test_rows": 143,
+    "class_counts": {
+      "negative": 357,
+      "positive": 212
+    },
+    "train_class_counts": {
+      "negative": 267,
+      "positive": 159
+    },
+    "test_class_counts": {
+      "negative": 90,
+      "positive": 53
+    },
+    "target_range": [
+      0.0,
+      1.0
+    ],
+    "sha256": {}
+  },
+  "baseline": {
+    "test": {
+      "accuracy": 0.965034965034965,
+      "precision": 0.98,
+      "recall": 0.9245283018867925,
+      "f1": 0.9514563106796117,
+      "roc_auc": 0.9962264150943396,
+      "average_precision": 0.9942992040793095,
+      "brier": 0.022440565423721425,
+      "confusion_matrix": [
+        [
+          89,
+          1
+        ],
+        [
+          4,
+          49
+        ]
+      ]
+    },
+    "train": {
+      "accuracy": 0.9882629107981221,
+      "precision": 1.0,
+      "recall": 0.9685534591194969,
+      "f1": 0.9840255591054313,
+      "roc_auc": 0.9973853437919582,
+      "average_precision": 0.9967809156950396,
+      "brier": 0.0125427585490412,
+      "confusion_matrix": [
+        [
+          267,
+          0
+        ],
+        [
+          5,
+          154
+        ]
+      ]
+    },
+    "parameters": 31,
+    "architecture": "LogisticRegression(C=1, max_iter=500)",
+    "hyperparameters": {
+      "C": 1,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": null,
+      "max_iter": 500,
+      "multi_class": "deprecated",
+      "n_jobs": null,
+      "penalty": "l2",
+      "random_state": null,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "training_seconds": 0.008281399961560965,
+    "cpu_seconds": 0.015625,
+    "batch_inference_seconds": 0.0002337200101464987,
+    "rss_mib": 258.59375,
+    "cumulative_process_peak_mib": 258.59765625
+  },
+  "proposed": {
+    "test": {
+      "accuracy": 0.958041958041958,
+      "precision": 1.0,
+      "recall": 0.8867924528301887,
+      "f1": 0.94,
+      "roc_auc": 0.9687631027253669,
+      "average_precision": 0.9702598272267265,
+      "brier": 0.04194163078599314,
+      "confusion_matrix": [
+        [
+          90,
+          0
+        ],
+        [
+          6,
+          47
+        ]
+      ]
+    },
+    "train": {
+      "accuracy": 0.9859154929577465,
+      "precision": 0.9811320754716981,
+      "recall": 0.9811320754716981,
+      "f1": 0.9811320754716981,
+      "roc_auc": 0.9984217840906414,
+      "average_precision": 0.9976167757988972,
+      "brier": 0.012168151610266572,
+      "confusion_matrix": [
+        [
+          264,
+          3
+        ],
+        [
+          3,
+          156
+        ]
+      ]
+    },
+    "parameters": 304513,
+    "architecture": "Sequential(\n  (0): Linear(in_features=30, out_features=192, bias=True)\n  (1): GELU(approximate='none')\n  (2): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (3): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (4): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (5): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (6): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "hyperparameters": {
+      "epochs": 18,
+      "batch_size_cap": 128,
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.01
+    },
+    "training_seconds": 8.70227300003171,
+    "cpu_seconds": 6.140625,
+    "batch_inference_seconds": 0.010857419995591044,
+    "rss_mib": 336.53125,
+    "cumulative_process_peak_mib": 336.9453125
+  },
+  "changes": {
+    "accuracy": {
+      "absolute": -0.006993006993006978,
+      "relative_pct": -0.7246376811594187
+    },
+    "precision": {
+      "absolute": 0.020000000000000018,
+      "relative_pct": 2.040816326530614
+    },
+    "recall": {
+      "absolute": -0.037735849056603765,
+      "relative_pct": -4.081632653061224
+    },
+    "f1": {
+      "absolute": -0.011456310679611725,
+      "relative_pct": -1.204081632653069
+    },
+    "roc_auc": {
+      "absolute": -0.027463312368972703,
+      "relative_pct": -2.7567340067340025
+    },
+    "average_precision": {
+      "absolute": -0.02403937685258295,
+      "relative_pct": -2.4177206170895684
+    },
+    "brier": {
+      "absolute": 0.019501065362271714,
+      "relative_pct": 86.90095367052369
+    }
+  },
+  "feature_preparation_seconds": 0.0015157000161707401,
+  "environment": {
+    "torch": "2.7.1+cpu",
+    "threads": 2,
+    "device": "CPU",
+    "cloud_usd": 0
+  }
+}

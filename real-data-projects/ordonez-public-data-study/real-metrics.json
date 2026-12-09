@@ -1,0 +1,126 @@
+{
+  "dataset": {
+    "raw_rows": 12330,
+    "removed_duplicates": 125,
+    "sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+    "source": "https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset",
+    "excluded": [
+      "PageValues"
+    ],
+    "rows": 12205,
+    "class_counts": {
+      "0": 10297,
+      "1": 1908
+    },
+    "test_counts": {
+      "0": 2575,
+      "1": 477
+    },
+    "missing_after_preprocessing": 0,
+    "features": 74
+  },
+  "feature_preparation_seconds": 0.06486220005899668,
+  "results": {
+    "baseline": {
+      "accuracy": 0.6376146788990825,
+      "precision": 0.2692589875275128,
+      "recall": 0.7693920335429769,
+      "f1": 0.39891304347826084,
+      "roc_auc": 0.7452248071482364,
+      "train_auc": 0.759766309731369,
+      "confusion_matrix": [
+        [
+          1579,
+          996
+        ],
+        [
+          110,
+          367
+        ]
+      ],
+      "training_seconds": 0.0627404999686405,
+      "cpu_seconds": 0.046875,
+      "inference_batch_seconds": 0.004557446662026147,
+      "post_fit_rss_mib": 151.203125,
+      "process_peak_working_set_mib": 161.5390625,
+      "model": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(C=1, class_weight='balanced', max_iter=500,\n                                    random_state=42))])",
+      "Weekend_True": {
+        "False": {
+          "n": 2333,
+          "f1": 0.38152011922503726
+        },
+        "True": {
+          "n": 719,
+          "f1": 0.4457831325301205
+        }
+      },
+      "VisitorType_Returning_Visitor": {
+        "False": {
+          "n": 450,
+          "f1": 0.4649122807017544
+        },
+        "True": {
+          "n": 2602,
+          "f1": 0.37716763005780346
+        }
+      }
+    },
+    "proposed": {
+      "accuracy": 0.6903669724770642,
+      "precision": 0.2961672473867596,
+      "recall": 0.7127882599580713,
+      "f1": 0.41846153846153844,
+      "roc_auc": 0.782862958213755,
+      "train_auc": 0.8901697727693536,
+      "confusion_matrix": [
+        [
+          1767,
+          808
+        ],
+        [
+          137,
+          340
+        ]
+      ],
+      "training_seconds": 1.4414564999751747,
+      "cpu_seconds": 1.453125,
+      "inference_batch_seconds": 0.061062540005271636,
+      "post_fit_rss_mib": 151.65234375,
+      "process_peak_working_set_mib": 162.7578125,
+      "model": "HistGradientBoostingClassifier(class_weight='balanced', early_stopping=False,\n                               l2_regularization=1, learning_rate=0.06,\n                               max_iter=200, max_leaf_nodes=15,\n                               min_samples_leaf=30, random_state=42)",
+      "Weekend_True": {
+        "False": {
+          "n": 2333,
+          "f1": 0.40836820083682007
+        },
+        "True": {
+          "n": 719,
+          "f1": 0.44651162790697674
+        }
+      },
+      "VisitorType_Returning_Visitor": {
+        "False": {
+          "n": 450,
+          "f1": 0.5364583333333334
+        },
+        "True": {
+          "n": 2602,
+          "f1": 0.3819500402900886
+        }
+      }
+    }
+  },
+  "relative_change_pct": {
+    "f1": 4.900440159295738,
+    "roc_auc": 5.050576779582672,
+    "training_seconds": 2197.489660897914,
+    "inference_batch_seconds": 1239.8410235727144
+  },
+  "environment": {
+    "python": "3.10.11",
+    "sklearn": "1.7.2",
+    "cpu": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+    "threads": 1,
+    "cloud_charge_usd": 0
+  }
+}

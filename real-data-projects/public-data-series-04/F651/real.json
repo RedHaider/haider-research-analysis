@@ -1,0 +1,130 @@
+{
+  "dataset": {
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html",
+    "rows": 569,
+    "features": 30,
+    "class_counts": [
+      357,
+      212
+    ],
+    "train_counts": [
+      267,
+      159
+    ],
+    "test_counts": [
+      90,
+      53
+    ],
+    "original_missing": 0,
+    "experiment_missing": 0,
+    "subjects_train": null,
+    "subjects_test": null
+  },
+  "baseline": {
+    "accuracy": 0.8251748251748252,
+    "precision": 0.9666666666666667,
+    "recall": 0.5471698113207547,
+    "f1": 0.6987951807228916,
+    "roc_auc": 0.9335429769392034,
+    "average_precision": 0.900724297833672,
+    "train_auc": 0.9466233246178126,
+    "confusion_matrix": [
+      [
+        89,
+        1
+      ],
+      [
+        24,
+        29
+      ]
+    ],
+    "train_seconds": 0.012854699976742268,
+    "cpu_seconds": 0.0,
+    "batch_inference_seconds": 0.0006320999902007836,
+    "post_fit_rss_mib": 130.31640625,
+    "process_peak_mib": 130.3203125,
+    "threshold": 0.5,
+    "architecture": "1 balanced logistic models, C=1",
+    "training_label_counts": [
+      387,
+      39
+    ],
+    "feature_count": 30,
+    "feature0_slices": {
+      "lower_feature0": {
+        "n": 71,
+        "f1": 0.0
+      },
+      "higher_feature0": {
+        "n": 72,
+        "f1": 0.725
+      }
+    }
+  },
+  "proposed": {
+    "accuracy": 0.8531468531468531,
+    "precision": 0.9444444444444444,
+    "recall": 0.6415094339622641,
+    "f1": 0.7640449438202247,
+    "roc_auc": 0.9635220125786164,
+    "average_precision": 0.9381971268283094,
+    "train_auc": 0.9656561373754505,
+    "confusion_matrix": [
+      [
+        88,
+        2
+      ],
+      [
+        19,
+        34
+      ]
+    ],
+    "train_seconds": 0.09217169997282326,
+    "cpu_seconds": 0.09375,
+    "batch_inference_seconds": 0.008762014281403805,
+    "post_fit_rss_mib": 130.66015625,
+    "process_peak_mib": 130.6640625,
+    "threshold": 0.5,
+    "architecture": "15 balanced logistic models, C=1",
+    "training_label_counts": [
+      387,
+      39
+    ],
+    "feature_count": 30,
+    "feature0_slices": {
+      "lower_feature0": {
+        "n": 71,
+        "f1": 0.5
+      },
+      "higher_feature0": {
+        "n": 72,
+        "f1": 0.7764705882352941
+      }
+    }
+  },
+  "relative_change_pct": {
+    "accuracy": 3.3898305084745672,
+    "precision": -2.298850574712652,
+    "recall": 17.24137931034482,
+    "f1": 9.337466098411461,
+    "roc_auc": 3.21131821244105,
+    "average_precision": 4.160299559450431,
+    "train_seconds": 617.0272362605704,
+    "batch_inference_seconds": 1286.175354728386
+  },
+  "absolute_change": {
+    "accuracy": 0.027972027972027913,
+    "precision": -0.022222222222222254,
+    "recall": 0.09433962264150941,
+    "f1": 0.0652497630973331,
+    "roc_auc": 0.029979035639412954,
+    "average_precision": 0.03747282899463733,
+    "train_seconds": 0.079316999996081,
+    "batch_inference_seconds": 0.008129914291203022
+  },
+  "environment": {
+    "sklearn": "1.7.2",
+    "threads": 1,
+    "cloud_charge_usd": 0
+  }
+}

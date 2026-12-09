@@ -1,5 +1,7 @@
 # Public-data research studies
 
+[Browse the additional 78 public-data companion studies](COMPANION-STUDIES.md).
+
 Each study links to its held-out results, dataset source, cited research, and training code. Run instructions are in each batch.
 
 ## [Fall-2027-dec09-thirty-public-studies](Fall-2027-dec09-thirty-public-studies/README.md) · 30 studies

@@ -1,0 +1,130 @@
+{
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+    "rows": 10299,
+    "features": 561,
+    "class_counts": [
+      8355,
+      1944
+    ],
+    "train_counts": [
+      5945,
+      1407
+    ],
+    "test_counts": [
+      2410,
+      537
+    ],
+    "original_missing": 0,
+    "experiment_missing": 0,
+    "subjects_train": 21,
+    "subjects_test": 9
+  },
+  "baseline": {
+    "accuracy": 0.5965388530709196,
+    "precision": 0.1871401151631478,
+    "recall": 0.36312849162011174,
+    "f1": 0.24699176694110198,
+    "roc_auc": 0.5225905406554008,
+    "average_precision": 0.18789077805914445,
+    "train_auc": 0.5057412684265803,
+    "confusion_matrix": [
+      [
+        1563,
+        847
+      ],
+      [
+        342,
+        195
+      ]
+    ],
+    "train_seconds": 0.013907899963669479,
+    "cpu_seconds": 0.015625,
+    "batch_inference_seconds": 0.0013859571523166128,
+    "post_fit_rss_mib": 219.42578125,
+    "process_peak_mib": 273.53125,
+    "threshold": 0.5,
+    "architecture": "Pipeline(steps=[('simpleimputer', SimpleImputer()),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(C=1, class_weight='balanced',\n                                    max_iter=1000))])",
+    "training_label_counts": [
+      5945,
+      1407
+    ],
+    "feature_count": 3,
+    "feature0_slices": {
+      "lower_feature0": {
+        "n": 1488,
+        "f1": 0.2930127723516153
+      },
+      "higher_feature0": {
+        "n": 1459,
+        "f1": 0.0
+      }
+    }
+  },
+  "proposed": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "average_precision": 1.0,
+    "train_auc": 1.0,
+    "confusion_matrix": [
+      [
+        2410,
+        0
+      ],
+      [
+        0,
+        537
+      ]
+    ],
+    "train_seconds": 3.1657675000606105,
+    "cpu_seconds": 3.15625,
+    "batch_inference_seconds": 0.051394728561198075,
+    "post_fit_rss_mib": 265.328125,
+    "process_peak_mib": 277.48828125,
+    "threshold": 0.5,
+    "architecture": "HistGradientBoostingClassifier(class_weight='balanced', l2_regularization=1,\n                               max_leaf_nodes=15, min_samples_leaf=25,\n                               random_state=42)",
+    "training_label_counts": [
+      5945,
+      1407
+    ],
+    "feature_count": 561,
+    "feature0_slices": {
+      "lower_feature0": {
+        "n": 1488,
+        "f1": 1.0
+      },
+      "higher_feature0": {
+        "n": 1459,
+        "f1": 1.0
+      }
+    }
+  },
+  "relative_change_pct": {
+    "accuracy": 67.63367463026167,
+    "precision": 434.3589743589743,
+    "recall": 175.3846153846154,
+    "f1": 304.87179487179486,
+    "roc_auc": 91.35440123846517,
+    "average_precision": 432.22409866503347,
+    "train_seconds": 22662.368929387598,
+    "batch_inference_seconds": 3608.248012955691
+  },
+  "absolute_change": {
+    "accuracy": 0.4034611469290804,
+    "precision": 0.8128598848368522,
+    "recall": 0.6368715083798883,
+    "f1": 0.7530082330588981,
+    "roc_auc": 0.4774094593445992,
+    "average_precision": 0.8121092219408556,
+    "train_seconds": 3.151859600096941,
+    "batch_inference_seconds": 0.050008771408881464
+  },
+  "environment": {
+    "sklearn": "1.7.2",
+    "threads": 1,
+    "cloud_charge_usd": 0
+  }
+}

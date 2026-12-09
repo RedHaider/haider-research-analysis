@@ -1,0 +1,130 @@
+{
+  "dataset": {
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html",
+    "rows": 178,
+    "features": 13,
+    "class_counts": [
+      119,
+      59
+    ],
+    "train_counts": [
+      89,
+      44
+    ],
+    "test_counts": [
+      30,
+      15
+    ],
+    "original_missing": 0,
+    "experiment_missing": 0,
+    "subjects_train": null,
+    "subjects_test": null
+  },
+  "baseline": {
+    "accuracy": 0.9777777777777777,
+    "precision": 0.9375,
+    "recall": 1.0,
+    "f1": 0.967741935483871,
+    "roc_auc": 1.0,
+    "average_precision": 1.0,
+    "train_auc": 1.0,
+    "confusion_matrix": [
+      [
+        29,
+        1
+      ],
+      [
+        0,
+        15
+      ]
+    ],
+    "train_seconds": 0.012345900060608983,
+    "cpu_seconds": 0.0,
+    "batch_inference_seconds": 0.0008081428573599883,
+    "post_fit_rss_mib": 129.32421875,
+    "process_peak_mib": 129.328125,
+    "threshold": 0.5,
+    "architecture": "Pipeline(steps=[('simpleimputer', SimpleImputer()),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(C=1, class_weight='balanced',\n                                    max_iter=1000))])",
+    "training_label_counts": [
+      89,
+      44
+    ],
+    "feature_count": 13,
+    "feature0_slices": {
+      "lower_feature0": {
+        "n": 22,
+        "f1": 0.6666666666666666
+      },
+      "higher_feature0": {
+        "n": 23,
+        "f1": 1.0
+      }
+    }
+  },
+  "proposed": {
+    "accuracy": 0.9777777777777777,
+    "precision": 0.9375,
+    "recall": 1.0,
+    "f1": 0.967741935483871,
+    "roc_auc": 0.9933333333333333,
+    "average_precision": 0.9866269841269841,
+    "train_auc": 0.9997446373850868,
+    "confusion_matrix": [
+      [
+        29,
+        1
+      ],
+      [
+        0,
+        15
+      ]
+    ],
+    "train_seconds": 0.2637947000330314,
+    "cpu_seconds": 0.265625,
+    "batch_inference_seconds": 0.0006900428561493754,
+    "post_fit_rss_mib": 129.94140625,
+    "process_peak_mib": 129.9453125,
+    "threshold": 0.5,
+    "architecture": "GridSearchCV(cv=StratifiedKFold(n_splits=4, random_state=42, shuffle=True),\n             estimator=Pipeline(steps=[('simpleimputer', SimpleImputer()),\n                                       ('standardscaler', StandardScaler()),\n                                       ('logisticregression',\n                                        LogisticRegression(C=1,\n                                                           class_weight='balanced',\n                                                           max_iter=1000))]),\n             n_jobs=1,\n             param_grid={'logisticregression__C': [0.001, 0.01, 0.1, 1, 10,\n                                                   100]},\n             scoring='roc_auc'){'logisticregression__C': 0.1}",
+    "training_label_counts": [
+      89,
+      44
+    ],
+    "feature_count": 13,
+    "feature0_slices": {
+      "lower_feature0": {
+        "n": 22,
+        "f1": 0.6666666666666666
+      },
+      "higher_feature0": {
+        "n": 23,
+        "f1": 1.0
+      }
+    }
+  },
+  "relative_change_pct": {
+    "accuracy": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": -0.666666666666671,
+    "average_precision": -1.337301587301587,
+    "train_seconds": 2036.6988128690493,
+    "batch_inference_seconds": -14.613753018422715
+  },
+  "absolute_change": {
+    "accuracy": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": -0.00666666666666671,
+    "average_precision": -0.01337301587301587,
+    "train_seconds": 0.2514487999724224,
+    "batch_inference_seconds": -0.00011810000121061288
+  },
+  "environment": {
+    "sklearn": "1.7.2",
+    "threads": 1,
+    "cloud_charge_usd": 0
+  }
+}

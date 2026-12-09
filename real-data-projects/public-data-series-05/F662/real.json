@@ -1,0 +1,186 @@
+{
+  "dataset": {
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html",
+    "notes": [
+      "Class-0 probability calibration proxy using chemical assays. No code-generation labels."
+    ],
+    "rows": 178,
+    "input_columns": 13,
+    "experiment_missing_cells": 0,
+    "missing_cells_after_preprocessing": 0,
+    "train_rows": 133,
+    "test_rows": 45,
+    "class_counts": {
+      "negative": 119,
+      "positive": 59
+    },
+    "train_class_counts": {
+      "negative": 89,
+      "positive": 44
+    },
+    "test_class_counts": {
+      "negative": 30,
+      "positive": 15
+    },
+    "target_range": [
+      0.0,
+      1.0
+    ],
+    "sha256": {}
+  },
+  "baseline": {
+    "test": {
+      "accuracy": 0.9777777777777777,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.967741935483871,
+      "roc_auc": 1.0,
+      "average_precision": 1.0,
+      "brier": 0.011350012569687916,
+      "confusion_matrix": [
+        [
+          29,
+          1
+        ],
+        [
+          0,
+          15
+        ]
+      ]
+    },
+    "train": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "average_precision": 1.0,
+      "brier": 0.004520336286821003,
+      "confusion_matrix": [
+        [
+          89,
+          0
+        ],
+        [
+          0,
+          44
+        ]
+      ]
+    },
+    "parameters": 14,
+    "architecture": "LogisticRegression(C=1, max_iter=500)",
+    "hyperparameters": {
+      "C": 1,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": null,
+      "max_iter": 500,
+      "multi_class": "deprecated",
+      "n_jobs": null,
+      "penalty": "l2",
+      "random_state": null,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "training_seconds": 0.008300099987536669,
+    "cpu_seconds": 0.0,
+    "batch_inference_seconds": 0.00019922000356018544,
+    "rss_mib": 258.0078125,
+    "cumulative_process_peak_mib": 258.01171875
+  },
+  "proposed": {
+    "test": {
+      "accuracy": 0.9777777777777777,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.967741935483871,
+      "roc_auc": 1.0,
+      "average_precision": 1.0,
+      "brier": 0.014667765500886835,
+      "confusion_matrix": [
+        [
+          29,
+          1
+        ],
+        [
+          0,
+          15
+        ]
+      ]
+    },
+    "train": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "average_precision": 1.0,
+      "brier": 1.9721054031919992e-07,
+      "confusion_matrix": [
+        [
+          89,
+          0
+        ],
+        [
+          0,
+          44
+        ]
+      ]
+    },
+    "parameters": 301249,
+    "architecture": "Sequential(\n  (0): Linear(in_features=13, out_features=192, bias=True)\n  (1): GELU(approximate='none')\n  (2): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (3): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (4): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (5): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (6): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "hyperparameters": {
+      "epochs": 18,
+      "batch_size_cap": 128,
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.01
+    },
+    "training_seconds": 3.879062299965881,
+    "cpu_seconds": 3.078125,
+    "batch_inference_seconds": 0.0012908600037917495,
+    "rss_mib": 335.42578125,
+    "cumulative_process_peak_mib": 335.4296875
+  },
+  "changes": {
+    "accuracy": {
+      "absolute": 0.0,
+      "relative_pct": 0.0
+    },
+    "precision": {
+      "absolute": 0.0,
+      "relative_pct": 0.0
+    },
+    "recall": {
+      "absolute": 0.0,
+      "relative_pct": 0.0
+    },
+    "f1": {
+      "absolute": 0.0,
+      "relative_pct": 0.0
+    },
+    "roc_auc": {
+      "absolute": 0.0,
+      "relative_pct": 0.0
+    },
+    "average_precision": {
+      "absolute": 0.0,
+      "relative_pct": 0.0
+    },
+    "brier": {
+      "absolute": 0.0033177529311989185,
+      "relative_pct": 29.231270986073845
+    }
+  },
+  "feature_preparation_seconds": 0.0010518000926822424,
+  "environment": {
+    "torch": "2.7.1+cpu",
+    "threads": 2,
+    "device": "CPU",
+    "cloud_usd": 0
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "dataset": {
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+    "notes": [
+      "One-vs-rest digit target 8. Digit identity is a shape-recognition proxy when the paper studies a different modality."
+    ],
+    "rows": 1797,
+    "input_columns": 64,
+    "experiment_missing_cells": 0,
+    "missing_cells_after_preprocessing": 0,
+    "train_rows": 1347,
+    "validation_rows": 0,
+    "test_rows": 450,
+    "class_counts": {
+      "negative": 1623,
+      "positive": 174
+    },
+    "train_class_counts": {
+      "negative": 1217,
+      "positive": 130
+    },
+    "test_class_counts": {
+      "negative": 406,
+      "positive": 44
+    },
+    "target_range": [
+      0.0,
+      1.0
+    ],
+    "sha256": {}
+  },
+  "baseline": {
+    "weight_quantization_4bit_test": null,
+    "test": {
+      "upper_quartile_log_loss": 0.46105228876460724,
+      "accuracy": 0.9622222222222222,
+      "precision": 0.9655172413793104,
+      "recall": 0.6363636363636364,
+      "f1": 0.7671232876712328,
+      "roc_auc": 0.9639498432601881,
+      "average_precision": 0.8594203266962142,
+      "brier": 0.03215122748231643,
+      "confusion_matrix": [
+        [
+          405,
+          1
+        ],
+        [
+          16,
+          28
+        ]
+      ]
+    },
+    "train": {
+      "upper_quartile_log_loss": 0.3141275556084943,
+      "accuracy": 0.9695619896065331,
+      "precision": 0.9587628865979382,
+      "recall": 0.7153846153846154,
+      "f1": 0.8193832599118943,
+      "roc_auc": 0.9886732823462486,
+      "average_precision": 0.9324929716428808,
+      "brier": 0.022726711194520164,
+      "confusion_matrix": [
+        [
+          1213,
+          4
+        ],
+        [
+          37,
+          93
+        ]
+      ]
+    },
+    "parameters": 65,
+    "architecture": "LogisticRegression(C=1, max_iter=500)",
+    "hyperparameters": {
+      "C": 1,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": null,
+      "max_iter": 500,
+      "multi_class": "deprecated",
+      "n_jobs": null,
+      "penalty": "l2",
+      "random_state": null,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "training_seconds": 0.010353200021199882,
+    "cpu_seconds": 0.015625,
+    "batch_inference_seconds": 0.00021893999073654413,
+    "rss_mib": 262.33984375,
+    "cumulative_process_peak_mib": 262.34375
+  },
+  "proposed": {
+    "weight_quantization_4bit_test": null,
+    "test": {
+      "upper_quartile_log_loss": 0.6532210229049102,
+      "accuracy": 0.9022222222222223,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.9469883564711151,
+      "average_precision": 0.6262599963007938,
+      "brier": 0.0647939725569833,
+      "confusion_matrix": [
+        [
+          406,
+          0
+        ],
+        [
+          44,
+          0
+        ]
+      ]
+    },
+    "train": {
+      "upper_quartile_log_loss": 0.6253654920489244,
+      "accuracy": 0.9034892353377877,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.9650148536754947,
+      "average_precision": 0.6784017390850534,
+      "brier": 0.06178769245204419,
+      "confusion_matrix": [
+        [
+          1217,
+          0
+        ],
+        [
+          130,
+          0
+        ]
+      ]
+    },
+    "parameters": 115953,
+    "architecture": "Sequential(\n  (0): Unflatten(dim=1, unflattened_size=(1, 8, 8))\n  (1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (2): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)\n  (3): GELU(approximate='none')\n  (4): Conv2d(32, 48, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (5): GELU(approximate='none')\n  (6): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)\n  (7): Conv2d(48, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n  (8): GELU(approximate='none')\n  (9): AdaptiveAvgPool2d(output_size=3)\n  (10): Flatten(start_dim=1, end_dim=-1)\n  (11): Linear(in_features=576, out_features=128, bias=True)\n  (12): GELU(approximate='none')\n  (13): Dropout(p=0.15, inplace=False)\n  (14): Linear(in_features=128, out_features=1, bias=True)\n)",
+    "hyperparameters": {
+      "epochs": 4,
+      "batch_size_cap": 128,
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.01
+    },
+    "training_seconds": 14.970909399911761,
+    "cpu_seconds": 5.078125,
+    "batch_inference_seconds": 0.06200446002185345,
+    "rss_mib": 352.3203125,
+    "cumulative_process_peak_mib": 352.4296875
+  },
+  "changes": {
+    "upper_quartile_log_loss": {
+      "absolute": 0.192168734140303,
+      "relative_pct": 41.68046419533464
+    },
+    "accuracy": {
+      "absolute": -0.05999999999999994,
+      "relative_pct": -6.235565819861426
+    },
+    "precision": {
+      "absolute": -0.9655172413793104,
+      "relative_pct": -100.0
+    },
+    "recall": {
+      "absolute": -0.6363636363636364,
+      "relative_pct": -100.0
+    },
+    "f1": {
+      "absolute": -0.7671232876712328,
+      "relative_pct": -100.0
+    },
+    "roc_auc": {
+      "absolute": -0.016961486789072944,
+      "relative_pct": -1.7595818815330957
+    },
+    "average_precision": {
+      "absolute": -0.2331603303954204,
+      "relative_pct": -27.12995296396304
+    },
+    "brier": {
+      "absolute": 0.03264274507466687,
+      "relative_pct": 101.52876773560445
+    }
+  },
+  "feature_preparation_seconds": 0.0012130000395700336,
+  "environment": {
+    "torch": "2.7.1+cpu",
+    "threads": 1,
+    "device": "CPU",
+    "cloud_usd": 0
+  }
+}

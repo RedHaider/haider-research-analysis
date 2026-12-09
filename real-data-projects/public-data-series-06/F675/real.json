@@ -1,0 +1,95 @@
+{
+  "dataset": {
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+    "notes": [
+      "Fixed withheld center pixel, one image per split unit. Real images are a spatial interpolation proxy.",
+      "Independent Gaussian noise added only to observed test pixels (sigma 0.12); target retains original scale"
+    ],
+    "rows": 1797,
+    "input_columns": 63,
+    "experiment_missing_cells": 0,
+    "missing_cells_after_preprocessing": 0,
+    "train_rows": 1347,
+    "validation_rows": 0,
+    "test_rows": 450,
+    "class_counts": null,
+    "train_class_counts": null,
+    "test_class_counts": null,
+    "target_range": [
+      0.0,
+      1.0
+    ],
+    "sha256": {}
+  },
+  "baseline": {
+    "weight_quantization_4bit_test": null,
+    "test": {
+      "mae": 0.3600937663451279,
+      "rmse": 0.3961866710784841,
+      "r2": -0.13846271900502183
+    },
+    "train": {
+      "mae": 0.3600966832587798,
+      "rmse": 0.3936374517667772,
+      "r2": -0.12856717508894255
+    },
+    "parameters": 0,
+    "architecture": "Fixed inverse-distance interpolation",
+    "hyperparameters": {
+      "distance_power": 2
+    },
+    "training_seconds": 0.00013910001143813133,
+    "cpu_seconds": 0.0,
+    "batch_inference_seconds": 6.268001161515712e-05,
+    "rss_mib": 261.45703125,
+    "cumulative_process_peak_mib": 261.60546875
+  },
+  "proposed": {
+    "weight_quantization_4bit_test": null,
+    "test": {
+      "mae": 0.13647535151905485,
+      "rmse": 0.1866159659354645,
+      "r2": 0.7474096895601441
+    },
+    "train": {
+      "mae": 0.0935078090486831,
+      "rmse": 0.1266210670748258,
+      "r2": 0.8832258998622782
+    },
+    "parameters": 310849,
+    "architecture": "Sequential(\n  (0): Linear(in_features=63, out_features=192, bias=True)\n  (1): GELU(approximate='none')\n  (2): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (3): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (4): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (5): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (6): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "hyperparameters": {
+      "epochs": 15,
+      "batch_size_cap": 128,
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.01
+    },
+    "training_seconds": 5.386778499931097,
+    "cpu_seconds": 6.421875,
+    "batch_inference_seconds": 0.008964399993419647,
+    "rss_mib": 338.70703125,
+    "cumulative_process_peak_mib": 338.7109375
+  },
+  "changes": {
+    "mae": {
+      "absolute": -0.22361841482607306,
+      "relative_pct": -62.10005163259296
+    },
+    "rmse": {
+      "absolute": -0.2095707051430196,
+      "relative_pct": -52.89696005484846
+    },
+    "r2": {
+      "absolute": 0.8858724085651659,
+      "relative_pct": 639.7912845645019
+    }
+  },
+  "feature_preparation_seconds": 0.0009945000056177378,
+  "environment": {
+    "torch": "2.7.1+cpu",
+    "threads": 2,
+    "device": "CPU",
+    "cloud_usd": 0
+  }
+}

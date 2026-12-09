@@ -1,0 +1,7 @@
+numpy
+pandas
+psutil
+scikit-learn==1.7.2
+scipy
+threadpoolctl
+torch

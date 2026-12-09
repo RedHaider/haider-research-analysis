@@ -1,0 +1,122 @@
+{
+  "dataset": {
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+    "rows": 1797,
+    "features": 64,
+    "class_counts": [
+      1617,
+      180
+    ],
+    "train_counts": [
+      1212,
+      135
+    ],
+    "test_counts": [
+      405,
+      45
+    ],
+    "original_missing": 0,
+    "experiment_missing": 0,
+    "subjects_train": null,
+    "subjects_test": null
+  },
+  "baseline": {
+    "accuracy": 0.9755555555555555,
+    "precision": 0.925,
+    "recall": 0.8222222222222222,
+    "f1": 0.8705882352941177,
+    "roc_auc": 0.9891906721536351,
+    "average_precision": 0.9512249178259293,
+    "train_auc": 0.9947194719471948,
+    "confusion_matrix": [
+      [
+        402,
+        3
+      ],
+      [
+        8,
+        37
+      ]
+    ],
+    "train_seconds": 0.016860999981872737,
+    "cpu_seconds": 0.015625,
+    "batch_inference_seconds": 0.001140328573196062,
+    "post_fit_rss_mib": 134.16015625,
+    "process_peak_mib": 134.1640625,
+    "threshold": 0.5,
+    "architecture": "Pipeline(steps=[('simpleimputer', SimpleImputer()),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(C=1, class_weight='balanced',\n                                    max_iter=1000))])",
+    "training_label_counts": [
+      1212,
+      20
+    ],
+    "feature_count": 64,
+    "feature0_slices": {
+      "lower_feature0": {
+        "n": 450,
+        "f1": 0.8705882352941177
+      }
+    }
+  },
+  "proposed": {
+    "accuracy": 0.98,
+    "precision": 0.9090909090909091,
+    "recall": 0.8888888888888888,
+    "f1": 0.898876404494382,
+    "roc_auc": 0.9891358024691358,
+    "average_precision": 0.9553839503334691,
+    "train_auc": 0.9959601515707126,
+    "confusion_matrix": [
+      [
+        401,
+        4
+      ],
+      [
+        5,
+        40
+      ]
+    ],
+    "train_seconds": 0.014217699994333088,
+    "cpu_seconds": 0.015625,
+    "batch_inference_seconds": 0.0009317000097196017,
+    "post_fit_rss_mib": 134.41796875,
+    "process_peak_mib": 135.78515625,
+    "threshold": 0.5,
+    "architecture": "Pipeline(steps=[('simpleimputer', SimpleImputer()),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(C=1, class_weight='balanced',\n                                    max_iter=1000))])",
+    "training_label_counts": [
+      1212,
+      180
+    ],
+    "feature_count": 64,
+    "feature0_slices": {
+      "lower_feature0": {
+        "n": 450,
+        "f1": 0.898876404494382
+      }
+    }
+  },
+  "relative_change_pct": {
+    "accuracy": 0.4555808656036442,
+    "precision": -1.7199017199017286,
+    "recall": 8.108108108108114,
+    "f1": 3.2493167324628036,
+    "roc_auc": -0.005546927002442192,
+    "average_precision": 0.4372291378831328,
+    "train_seconds": -15.67700605172565,
+    "batch_inference_seconds": -18.29547802101682
+  },
+  "absolute_change": {
+    "accuracy": 0.004444444444444473,
+    "precision": -0.015909090909090984,
+    "recall": 0.06666666666666665,
+    "f1": 0.028288169200264335,
+    "roc_auc": -5.486968449930352e-05,
+    "average_precision": 0.004159032507539795,
+    "train_seconds": -0.002643299987539649,
+    "batch_inference_seconds": -0.00020862856347646024
+  },
+  "environment": {
+    "sklearn": "1.7.2",
+    "threads": 1,
+    "cloud_charge_usd": 0
+  }
+}

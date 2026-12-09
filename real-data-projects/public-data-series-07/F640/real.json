@@ -1,0 +1,200 @@
+{
+  "dataset": {
+    "source": "https://physionet.org/content/ptb-xl/1.0.3/",
+    "notes": [
+      "Patient-disjoint PTB-XL folds. Positive indicates NORM code. Fold 9 reserved. Targets concern normal-code recognition and carry no ADHD inference."
+    ],
+    "rows": 21799,
+    "input_columns": 782,
+    "experiment_missing_cells": 11690,
+    "missing_cells_after_preprocessing": 0,
+    "train_rows": 17418,
+    "validation_rows": 0,
+    "test_rows": 2198,
+    "class_counts": {
+      "negative": 12285,
+      "positive": 9514
+    },
+    "train_class_counts": {
+      "negative": 9822,
+      "positive": 7596
+    },
+    "test_class_counts": {
+      "negative": 1235,
+      "positive": 963
+    },
+    "target_range": [
+      0.0,
+      1.0
+    ],
+    "sha256": {
+      "ptbxl-features.csv": "cd805ec672c305d0d5079bb87c83d629b91cf3534ce18d3717a960998d5e8b29",
+      "ptbxl-records.csv": "7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b"
+    }
+  },
+  "baseline": {
+    "weight_quantization_4bit_test": null,
+    "test": {
+      "upper_quartile_log_loss": 1.205200442842278,
+      "accuracy": 0.8525932666060054,
+      "precision": 0.7834960070984915,
+      "recall": 0.9169262720664589,
+      "f1": 0.8449760765550239,
+      "roc_auc": 0.9279142019919195,
+      "average_precision": 0.8738587770303425,
+      "brier": 0.10506962935533111,
+      "confusion_matrix": [
+        [
+          991,
+          244
+        ],
+        [
+          80,
+          883
+        ]
+      ]
+    },
+    "train": {
+      "upper_quartile_log_loss": 0.8798864604139626,
+      "accuracy": 0.8891376736709151,
+      "precision": 0.8502534932607889,
+      "recall": 0.9052132701421801,
+      "f1": 0.8768730472486131,
+      "roc_auc": 0.9572469204070474,
+      "average_precision": 0.9375688928750247,
+      "brier": 0.08002668255516035,
+      "confusion_matrix": [
+        [
+          8611,
+          1211
+        ],
+        [
+          720,
+          6876
+        ]
+      ]
+    },
+    "parameters": 783,
+    "architecture": "LogisticRegression(C=1, max_iter=500)",
+    "hyperparameters": {
+      "C": 1,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": null,
+      "max_iter": 500,
+      "multi_class": "deprecated",
+      "n_jobs": null,
+      "penalty": "l2",
+      "random_state": null,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "training_seconds": 6.478195099974982,
+    "cpu_seconds": 6.125,
+    "batch_inference_seconds": 0.020351160014979542,
+    "rss_mib": 396.19921875,
+    "cumulative_process_peak_mib": 683.52734375
+  },
+  "proposed": {
+    "weight_quantization_4bit_test": null,
+    "test": {
+      "upper_quartile_log_loss": 1.6812481593800825,
+      "accuracy": 0.8598726114649682,
+      "precision": 0.820136852394917,
+      "recall": 0.8712357217030114,
+      "f1": 0.8449144008056395,
+      "roc_auc": 0.9332929736274547,
+      "average_precision": 0.9054667216468291,
+      "brier": 0.11193236039314398,
+      "confusion_matrix": [
+        [
+          1051,
+          184
+        ],
+        [
+          124,
+          839
+        ]
+      ]
+    },
+    "train": {
+      "upper_quartile_log_loss": 0.3120531626507198,
+      "accuracy": 0.973073831668389,
+      "precision": 0.9678351056846527,
+      "recall": 0.9705107951553449,
+      "f1": 0.9691711036613423,
+      "roc_auc": 0.9961905112690997,
+      "average_precision": 0.995341544880068,
+      "brier": 0.02177837295017921,
+      "confusion_matrix": [
+        [
+          9577,
+          245
+        ],
+        [
+          224,
+          7372
+        ]
+      ]
+    },
+    "parameters": 448897,
+    "architecture": "Sequential(\n  (0): Linear(in_features=782, out_features=192, bias=True)\n  (1): GELU(approximate='none')\n  (2): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (3): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (4): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (5): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (6): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "hyperparameters": {
+      "epochs": 9,
+      "batch_size_cap": 128,
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.01
+    },
+    "training_seconds": 33.559688100009225,
+    "cpu_seconds": 25.78125,
+    "batch_inference_seconds": 0.08274399999063461,
+    "rss_mib": 519.90234375,
+    "cumulative_process_peak_mib": 683.52734375
+  },
+  "changes": {
+    "upper_quartile_log_loss": {
+      "absolute": 0.47604771653780453,
+      "relative_pct": 39.49946412358761
+    },
+    "accuracy": {
+      "absolute": 0.007279344858962755,
+      "relative_pct": 0.8537886872999005
+    },
+    "precision": {
+      "absolute": 0.03664084529642542,
+      "relative_pct": 4.676583538966189
+    },
+    "recall": {
+      "absolute": -0.04569055036344749,
+      "relative_pct": -4.983012457531137
+    },
+    "f1": {
+      "absolute": -6.167574938442666e-05,
+      "relative_pct": -0.007299111903366462
+    },
+    "roc_auc": {
+      "absolute": 0.005378771635535129,
+      "relative_pct": 0.579662605011187
+    },
+    "average_precision": {
+      "absolute": 0.03160794461648653,
+      "relative_pct": 3.617054087835639
+    },
+    "brier": {
+      "absolute": 0.006862731037812875,
+      "relative_pct": 6.531602975969447
+    }
+  },
+  "feature_preparation_seconds": 1.1494037000229582,
+  "environment": {
+    "torch": "2.7.1+cpu",
+    "threads": 1,
+    "device": "CPU",
+    "cloud_usd": 0
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "dataset": {
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+    "rows": 1797,
+    "features": 64,
+    "class_counts": [
+      1617,
+      180
+    ],
+    "train_counts": [
+      1212,
+      135
+    ],
+    "test_counts": [
+      405,
+      45
+    ],
+    "original_missing": 0,
+    "experiment_missing": 0,
+    "subjects_train": null,
+    "subjects_test": null
+  },
+  "baseline": {
+    "accuracy": 0.8644444444444445,
+    "precision": 0.1,
+    "recall": 0.044444444444444446,
+    "f1": 0.06153846153846154,
+    "roc_auc": 0.5643895747599451,
+    "average_precision": 0.11081290492526323,
+    "train_auc": 0.4758159149248258,
+    "confusion_matrix": [
+      [
+        387,
+        18
+      ],
+      [
+        43,
+        2
+      ]
+    ],
+    "train_seconds": 0.001927900011651218,
+    "cpu_seconds": 0.0,
+    "batch_inference_seconds": 0.00010138570464083127,
+    "post_fit_rss_mib": 133.5390625,
+    "process_peak_mib": 133.54296875,
+    "threshold": 1.7784325261870069,
+    "architecture": "Mean squared feature z-score",
+    "training_label_counts": [
+      1212,
+      135
+    ],
+    "feature_count": 64,
+    "feature0_slices": {
+      "lower_feature0": {
+        "n": 450,
+        "f1": 0.06153846153846154
+      }
+    }
+  },
+  "proposed": {
+    "accuracy": 0.8511111111111112,
+    "precision": 0.13333333333333333,
+    "recall": 0.08888888888888889,
+    "f1": 0.10666666666666667,
+    "roc_auc": 0.7165980795610425,
+    "average_precision": 0.16742750270152612,
+    "train_auc": 0.6785356313409119,
+    "confusion_matrix": [
+      [
+        379,
+        26
+      ],
+      [
+        41,
+        4
+      ]
+    ],
+    "train_seconds": 0.2811620000284165,
+    "cpu_seconds": 0.28125,
+    "batch_inference_seconds": 0.016554971425128833,
+    "post_fit_rss_mib": 136.06640625,
+    "process_peak_mib": 136.0703125,
+    "threshold": 0.5319247558343957,
+    "architecture": "IsolationForest(n_estimators=150, n_jobs=1, random_state=42)",
+    "training_label_counts": [
+      1212,
+      135
+    ],
+    "feature_count": 64,
+    "feature0_slices": {
+      "lower_feature0": {
+        "n": 450,
+        "f1": 0.10666666666666667
+      }
+    }
+  },
+  "relative_change_pct": {
+    "accuracy": -1.5424164524421524,
+    "precision": 33.33333333333333,
+    "recall": 100.0,
+    "f1": 73.33333333333334,
+    "roc_auc": 26.968695314019044,
+    "average_precision": 51.09025687436504,
+    "train_seconds": 14483.847623280286,
+    "batch_inference_seconds": 16228.703818527898
+  },
+  "absolute_change": {
+    "accuracy": -0.013333333333333308,
+    "precision": 0.033333333333333326,
+    "recall": 0.044444444444444446,
+    "f1": 0.04512820512820513,
+    "roc_auc": 0.15220850480109738,
+    "average_precision": 0.05661459777626289,
+    "train_seconds": 0.2792341000167653,
+    "batch_inference_seconds": 0.016453585720488002
+  },
+  "environment": {
+    "sklearn": "1.7.2",
+    "threads": 1,
+    "cloud_charge_usd": 0
+  }
+}

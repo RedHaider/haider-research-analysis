@@ -1,0 +1,200 @@
+{
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+    "notes": [
+      "Published participant-disjoint split. Positive activity is 2",
+      "Simulated feature dropouts, replaced by train means and explicit indicators"
+    ],
+    "rows": 10299,
+    "input_columns": 1122,
+    "experiment_missing_cells": 399450,
+    "missing_cells_after_preprocessing": 0,
+    "train_rows": 7352,
+    "validation_rows": 0,
+    "test_rows": 2947,
+    "class_counts": {
+      "negative": 8755,
+      "positive": 1544
+    },
+    "train_class_counts": {
+      "negative": 6279,
+      "positive": 1073
+    },
+    "test_class_counts": {
+      "negative": 2476,
+      "positive": 471
+    },
+    "target_range": [
+      0.0,
+      1.0
+    ],
+    "sha256": {
+      "uci-har-240.zip": "2045e435c955214b38145fb5fa00776c72814f01b203fec405152dac7d5bfeb0"
+    }
+  },
+  "baseline": {
+    "weight_quantization_4bit_test": null,
+    "test": {
+      "upper_quartile_log_loss": 0.4199066941968464,
+      "accuracy": 0.9657278588394977,
+      "precision": 0.9468599033816425,
+      "recall": 0.832271762208068,
+      "f1": 0.8858757062146893,
+      "roc_auc": 0.9939315518146178,
+      "average_precision": 0.9635958593790789,
+      "brier": 0.026687902896079915,
+      "confusion_matrix": [
+        [
+          2454,
+          22
+        ],
+        [
+          79,
+          392
+        ]
+      ]
+    },
+    "train": {
+      "upper_quartile_log_loss": 0.004237372724096543,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "average_precision": 1.0,
+      "brier": 1.4569156251649562e-05,
+      "confusion_matrix": [
+        [
+          6279,
+          0
+        ],
+        [
+          0,
+          1073
+        ]
+      ]
+    },
+    "parameters": 1123,
+    "architecture": "LogisticRegression(C=1, max_iter=500)",
+    "hyperparameters": {
+      "C": 1,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": null,
+      "max_iter": 500,
+      "multi_class": "deprecated",
+      "n_jobs": null,
+      "penalty": "l2",
+      "random_state": null,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "training_seconds": 0.38373200001660734,
+    "cpu_seconds": 0.375,
+    "batch_inference_seconds": 0.017075940012000503,
+    "rss_mib": 314.12890625,
+    "cumulative_process_peak_mib": 491.28515625
+  },
+  "proposed": {
+    "weight_quantization_4bit_test": null,
+    "test": {
+      "upper_quartile_log_loss": 0.6598446158703003,
+      "accuracy": 0.9609772650152698,
+      "precision": 0.8409961685823755,
+      "recall": 0.9320594479830149,
+      "f1": 0.8841893252769386,
+      "roc_auc": 0.9923572023913647,
+      "average_precision": 0.9606084266274252,
+      "brier": 0.0338341514153798,
+      "confusion_matrix": [
+        [
+          2393,
+          83
+        ],
+        [
+          32,
+          439
+        ]
+      ]
+    },
+    "train": {
+      "upper_quartile_log_loss": 0.027596771423232663,
+      "accuracy": 0.9976877040261154,
+      "precision": 0.9844036697247707,
+      "recall": 1.0,
+      "f1": 0.9921405455386038,
+      "roc_auc": 0.9999948050922564,
+      "average_precision": 0.9999693475691455,
+      "brier": 0.0017506294119903722,
+      "confusion_matrix": [
+        [
+          6262,
+          17
+        ],
+        [
+          0,
+          1073
+        ]
+      ]
+    },
+    "parameters": 514177,
+    "architecture": "Sequential(\n  (0): Linear(in_features=1122, out_features=192, bias=True)\n  (1): GELU(approximate='none')\n  (2): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (3): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (4): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (5): Residual(\n    (net): Sequential(\n      (0): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n      (1): Linear(in_features=192, out_features=192, bias=True)\n      (2): GELU(approximate='none')\n      (3): Dropout(p=0.12, inplace=False)\n      (4): Linear(in_features=192, out_features=192, bias=True)\n    )\n  )\n  (6): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n  (7): Linear(in_features=192, out_features=1, bias=True)\n)",
+    "hyperparameters": {
+      "epochs": 10,
+      "batch_size_cap": 128,
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.01
+    },
+    "training_seconds": 17.508601299952716,
+    "cpu_seconds": 11.78125,
+    "batch_inference_seconds": 0.07634497999679297,
+    "rss_mib": 386.10546875,
+    "cumulative_process_peak_mib": 491.28515625
+  },
+  "changes": {
+    "upper_quartile_log_loss": {
+      "absolute": 0.2399379216734539,
+      "relative_pct": 57.14077079251667
+    },
+    "accuracy": {
+      "absolute": -0.004750593824227933,
+      "relative_pct": -0.4919184820801026
+    },
+    "precision": {
+      "absolute": -0.10586373479926703,
+      "relative_pct": -11.180506685432794
+    },
+    "recall": {
+      "absolute": 0.0997876857749469,
+      "relative_pct": 11.989795918367344
+    },
+    "f1": {
+      "absolute": -0.0016863809377506422,
+      "relative_pct": -0.19036315432516818
+    },
+    "roc_auc": {
+      "absolute": -0.0015743494232530741,
+      "relative_pct": -0.1583961612224493
+    },
+    "average_precision": {
+      "absolute": -0.002987432751653696,
+      "relative_pct": -0.3100296376925836
+    },
+    "brier": {
+      "absolute": 0.007146248519299885,
+      "relative_pct": 26.777107767240754
+    }
+  },
+  "feature_preparation_seconds": 0.4214796000160277,
+  "environment": {
+    "torch": "2.7.1+cpu",
+    "threads": 1,
+    "device": "CPU",
+    "cloud_usd": 0
+  }
+}
